@@ -13,8 +13,6 @@ export default function ImagesPage() {
     <QuickGenerate
       title="图片生成"
       description="利用 AI 生成高质量商品图片和营销视觉素材"
-      accentGradient="from-sky-500 to-blue-500"
-      accentColor="text-sky-600 dark:text-sky-400"
       contentTypeOptions={contentTypeOptions}
       defaultContentTypes={["mainImage", "sceneImage"]}
     />

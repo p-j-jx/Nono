@@ -1,6 +1,6 @@
 import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
-import { Plus, Upload, History, LayoutTemplate, ArrowRight } from "lucide-react"
+import { Plus, Upload, History, LayoutTemplate, ArrowRight, Calculator } from "lucide-react"
 
 const actions = [
   {
@@ -34,6 +34,14 @@ const actions = [
     desc: "基于场景模板快速开始，推荐最佳配置",
     iconBg: "bg-sky-500/10",
     iconColor: "text-sky-600 dark:text-sky-400",
+  },
+  {
+    href: "/dashboard/tools",
+    icon: Calculator,
+    title: "经营工具箱",
+    desc: "试算单品利润，检查上架文案",
+    iconBg: "bg-emerald-500/10",
+    iconColor: "text-emerald-700 dark:text-emerald-400",
   },
 ]
 

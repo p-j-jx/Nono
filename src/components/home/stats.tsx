@@ -2,9 +2,9 @@ import { ScrollAnimate } from "@/components/scroll-animate"
 
 const stats = [
   {
-    value: "3+",
+    value: "7",
     label: "覆盖主流电商平台",
-    sub: "Amazon · Shopify · TikTok",
+    sub: "Amazon · Shopify · TikTok Shop · eBay 等",
   },
   {
     value: "8",
@@ -12,9 +12,9 @@ const stats = [
     sub: "中英西德法日葡阿",
   },
   {
-    value: "10s",
-    label: "平均生成耗时",
-    sub: "一次生成多平台版本",
+    value: "12",
+    label: "种商品内容格式",
+    sub: "从标题、卖点到图片提示词",
   },
   {
     value: "100%",

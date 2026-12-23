@@ -15,8 +15,6 @@ export default function CopyPage() {
     <QuickGenerate
       title="文案生成"
       description="为你的商品生成多平台适配的专业文案，支持中英文双语"
-      accentGradient="from-primary to-violet-500"
-      accentColor="text-primary"
       contentTypeOptions={contentTypeOptions}
       defaultContentTypes={["title", "bulletPoints", "shortDesc", "longDesc"]}
     />

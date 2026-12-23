@@ -39,28 +39,6 @@ const platformGuides: Record<string, string> = {
   aliexpress: "AliExpress风格，突出价格优势和跨境物流",
 }
 
-const sampleContents: Record<string, (name: string) => string> = {
-  title: (name) => `高品质${name} - 专业设计 性能卓越 值得信赖`,
-  bulletPoints: (name) =>
-    `• 【核心性能】采用优质材料和先进工艺，确保${name}稳定可靠\n• 【用户体验】精心设计，操作便捷，上手即用\n• 【品质保证】严格质检，经久耐用，性价比出众\n• 【适用广泛】多种场景皆可使用，满足日常需求\n• 【贴心服务】完善的售后保障，让您购物无忧`,
-  shortDesc: (name) =>
-    `【${name}】集品质与实用性于一体，采用优质材料和精湛工艺打造。无论是日常使用还是专业场景，都能为您带来出色的体验。简约时尚的设计，配合人性化的功能布局，让每一次使用都轻松愉悦。`,
-  longDesc: (name) =>
-    `# ${name} - 品质之选 值得拥有\n\n## 产品亮点\n秉承精益求精的理念，从选材到工艺层层把关。每一个细节都经过反复推敲，只为呈现更好的使用体验。\n\n## 品质保障\n采用高标准生产流程，经过多重质量检测。选用优质原材料，确保产品稳定耐用，经得起时间考验。\n\n## 适用场景\n无论是居家、办公还是外出，都能轻松应对。简约大方的设计风格，与各种环境都能完美融合。\n\n## 售后服务\n我们提供完善的售后保障，专业团队随时为您解答疑问。您的满意是我们最大的追求。`,
-  adCopy: (name) =>
-    `【限时特惠】${name}，品质生活从此刻开始！\n✨ 精选优质材料，匠心工艺打造\n💯 严格质检，品质 guaranteed\n🎁 限时折扣 + 包邮，错过等一年\n👉 立即抢购，开启品质生活！`,
-  seoKeywords: (name) =>
-    `${name}, ${name}推荐, ${name}测评, 高品质好物, 居家必备, 送礼佳品, 热门推荐, 2024新品, 性价比之选`,
-  banner: () =>
-    "Product showcase banner with clean white background, professional product photography centered, soft natural lighting, minimalist composition, elegant typography overlay, e-commerce product banner, 1200x628 pixels",
-  socialMediaImage: () =>
-    "Lifestyle product photo for social media, user enjoying the product in a cozy modern home setting, warm ambient lighting, candid style, shallow depth of field, Instagram aesthetic, 1080x1080 pixels",
-  promoPoster: () =>
-    "Promotional sale poster design, bold product placement, vibrant colors, special offer callout, discount badge, dynamic composition, retail promotional poster, high energy, 1200x1500 pixels",
-  brandStory: (name) =>
-    `品牌故事 | ${name}\n\n从一个小小的想法，到如今备受信赖的产品。我们始终相信，好产品源于对品质的执着追求。秉持匠心精神，从选材到工艺，每一个环节都精益求精。\n\n我们的使命：让每一位用户都能享受到优质产品带来的美好体验。\n\n我们的承诺：品质保障、售后无忧、持续创新。\n\n选择${name}，不仅是选择一个产品，更是选择一种生活方式。让我们一起，创造更美好的日常。`,
-}
-
 function buildPrompt(
   project: {
     productName: string
@@ -324,41 +302,40 @@ export async function POST(req: Request) {
       apiKey = process.env.DEEPSEEK_API_KEY
     }
 
-    // Try real AI API first, fall back to mock
-    if (apiKey) {
-      try {
-        const { default: OpenAI } = await import("openai")
-        const openai = new OpenAI({
-          apiKey,
-          baseURL: "https://api.deepseek.com",
-        })
+    if (!apiKey) {
+      return NextResponse.json(
+        { error: "尚未配置文案生成 API 密钥。请在设置中填写 DeepSeek API Key，或联系管理员配置服务。" },
+        { status: 503 },
+      )
+    }
 
-        const { system, user } = buildPrompt(project, contentType)
+    try {
+      const { default: OpenAI } = await import("openai")
+      const openai = new OpenAI({
+        apiKey,
+        baseURL: "https://api.deepseek.com",
+      })
 
-        const response = await openai.chat.completions.create({
-          model: "deepseek-chat",
-          messages: [
-            { role: "system", content: system },
-            { role: "user", content: user },
-          ],
-          temperature: 0.7,
-          max_tokens: 2000,
-        })
+      const { system, user } = buildPrompt(project, contentType)
 
-        content = response.choices[0]?.message?.content || ""
-        if (!content) throw new Error("Empty response")
-      } catch (aiError) {
-        console.error("AI API 调用失败，使用模拟数据:", aiError)
-        const generateFn = sampleContents[contentType]
-        content = generateFn
-          ? generateFn(project.productName)
-          : `已生成${contentTypeLabels[contentType] || contentType}内容`
-      }
-    } else {
-      const generateFn = sampleContents[contentType]
-      content = generateFn
-        ? generateFn(project.productName)
-        : `已生成${contentTypeLabels[contentType] || contentType}内容`
+      const response = await openai.chat.completions.create({
+        model: "deepseek-chat",
+        messages: [
+          { role: "system", content: system },
+          { role: "user", content: user },
+        ],
+        temperature: 0.7,
+        max_tokens: 2000,
+      })
+
+      content = response.choices[0]?.message?.content || ""
+      if (!content) throw new Error("Empty response")
+    } catch (aiError) {
+      console.error("AI API 调用失败:", aiError)
+      return NextResponse.json(
+        { error: "AI 暂时无法完成生成，请检查 API 密钥与余额后重试。" },
+        { status: 502 },
+      )
     }
 
     // For image content types, generate image via aipaiai.cn Images API

@@ -2,6 +2,7 @@ import { Navbar } from "@/components/home/navbar"
 import { Hero } from "@/components/home/hero"
 import { Stats } from "@/components/home/stats"
 import { Platforms } from "@/components/home/platforms"
+import { OperatorToolkit } from "@/components/home/operator-toolkit"
 import { Features } from "@/components/home/features"
 import { OutputShowcase } from "@/components/home/output-showcase"
 import { HowItWorks } from "@/components/home/how-it-works"
@@ -34,6 +35,7 @@ export default async function Home() {
         <Hero />
         <Stats />
         <Platforms />
+        <OperatorToolkit />
         <Features />
         <OutputShowcase />
         <HowItWorks />

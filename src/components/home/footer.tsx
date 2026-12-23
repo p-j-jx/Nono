@@ -14,14 +14,14 @@ const footerLinks = [
     links: [
       { label: "免费注册", href: "/register" },
       { label: "立即登录", href: "/login" },
-      { label: "联系我们", href: "mailto:support@aikuajingtong.com" },
+      { label: "联系我们", href: "mailto:hello@ai-cea.com" },
     ],
   },
   {
-    title: "法律",
+    title: "开源项目",
     links: [
-      { label: "隐私政策", href: "#about" },
-      { label: "服务条款", href: "#about" },
+      { label: "GitHub 仓库", href: "https://github.com/p-j-jx/Nono" },
+      { label: "问题反馈", href: "https://github.com/p-j-jx/Nono/issues" },
     ],
   },
 ]

@@ -15,13 +15,13 @@ export function Hero() {
           {/* Left: Copy */}
           <div>
             <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.12] opacity-0 animate-fade-up">
-              AI 驱动的
+              一份商品信息
               <br />
-              <span className="text-primary">跨境电商内容引擎</span>
+              <span className="text-primary">写好多平台内容</span>
             </h1>
 
             <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-lg leading-relaxed opacity-0 animate-fade-up animation-delay-200">
-              一站式生成 Amazon、Shopify、TikTok Shop 商品文案与营销图片，中英西三语，助力品牌高效出海。
+              为 Amazon、Shopify、TikTok Shop 等平台生成商品文案、营销图片提示词和导出文件。选定目标市场与语言，省去重复整理产品信息的时间。
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row items-start gap-4 opacity-0 animate-fade-up animation-delay-400">
@@ -44,7 +44,7 @@ export function Hero() {
             </div>
 
             <p className="mt-8 text-xs text-muted-foreground/70 opacity-0 animate-fade-in animation-delay-600">
-              Amazon · Shopify · TikTok Shop &nbsp;|&nbsp; 文案 · 图片 · SEO &nbsp;|&nbsp; 中 · 英 · 西
+              Amazon · Shopify · TikTok Shop &nbsp;|&nbsp; 8 种语言 &nbsp;|&nbsp; 文案 · 质检 · 导出
             </p>
           </div>
 
@@ -122,6 +122,27 @@ export function Hero() {
                   </div>
                 </div>
               </div>
+            </div>
+          </div>
+        </div>
+        <div className="mt-10 lg:hidden opacity-0 animate-fade-up animation-delay-300">
+          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-lg shadow-black/5 sm:p-5">
+            <div className="flex items-center justify-between gap-3">
+              <div>
+                <p className="text-xs font-medium text-muted-foreground">生成预览</p>
+                <p className="mt-1 text-sm font-semibold">Amazon 商品标题</p>
+              </div>
+              <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">英文 · Amazon</span>
+            </div>
+            <p className="mt-3 rounded-xl border border-border/50 bg-muted/30 p-3 text-sm leading-relaxed text-foreground/85">
+              Wireless Bluetooth Headphones with Active Noise Cancelling, Foldable Over-Ear Design
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              {["商品信息", "平台模板", "可编辑导出"].map((item) => (
+                <span key={item} className="inline-flex items-center gap-1 rounded-md bg-muted/70 px-2 py-1 text-[11px] text-muted-foreground">
+                  <Check className="size-3 text-primary" />{item}
+                </span>
+              ))}
             </div>
           </div>
         </div>

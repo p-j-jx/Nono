@@ -1,7 +1,6 @@
 "use client"
 
 import { useState } from "react"
-import { useRouter } from "next/navigation"
 import { Loader2, Sparkles, ArrowRight, Check, Copy, Download, Star } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button, buttonVariants } from "@/components/ui/button"
@@ -28,8 +27,6 @@ type ContentTypeOption = {
 type QuickGenerateProps = {
   title: string
   description: string
-  accentGradient: string
-  accentColor: string
   contentTypeOptions: ContentTypeOption[]
   defaultContentTypes: string[]
 }
@@ -37,13 +34,9 @@ type QuickGenerateProps = {
 export function QuickGenerate({
   title,
   description,
-  accentGradient,
-  accentColor,
   contentTypeOptions,
   defaultContentTypes,
 }: QuickGenerateProps) {
-  const router = useRouter()
-
   // Form state
   const [productName, setProductName] = useState("")
   const [features, setFeatures] = useState("")
@@ -64,6 +57,7 @@ export function QuickGenerate({
   }> | null>(null)
   const [currentProjectId, setCurrentProjectId] = useState<string | null>(null)
   const [copiedId, setCopiedId] = useState<string | null>(null)
+  const [generationErrors, setGenerationErrors] = useState<string[]>([])
 
   function toggleType(key: string) {
     setSelectedTypes((prev) => {
@@ -85,29 +79,51 @@ export function QuickGenerate({
     }
 
     setGenerating(true)
-    setResults(null)
+    setGenerationErrors([])
 
     try {
-      // Step 1: Create project
-      const projectRes = await fetch("/api/projects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          productName: productName.trim(),
-          features: features || null,
-          sellingPoints: sellingPoints || null,
-          platform,
-          language,
-        }),
-      })
-      const projectData = await projectRes.json()
-      if (!projectRes.ok) throw new Error(projectData.error)
-      const projectId = projectData.project.id
-      setCurrentProjectId(projectId)
+      let projectId = currentProjectId
+      if (!projectId) {
+        const projectRes = await fetch("/api/projects", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            productName: productName.trim(),
+            features: features || null,
+            sellingPoints: sellingPoints || null,
+            platform,
+            language,
+          }),
+        })
+        const projectData = await projectRes.json()
+        if (!projectRes.ok) throw new Error(projectData.error)
+        projectId = projectData.project.id
+        setCurrentProjectId(projectId)
+      } else {
+        const projectRes = await fetch(`/api/projects/${projectId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            productName: productName.trim(),
+            features: features || null,
+            sellingPoints: sellingPoints || null,
+            platform,
+            language,
+          }),
+        })
+        const projectData = await projectRes.json()
+        if (!projectRes.ok) throw new Error(projectData.error)
+      }
 
       // Step 2: Generate selected content types
-      const newResults: typeof results = []
-      const types = Array.from(selectedTypes)
+      const newResults = [...(results || [])]
+      const selectedContentTypes = Array.from(selectedTypes)
+      const retryingFailedTypes = generationErrors.length > 0
+      const types = retryingFailedTypes
+        ? selectedContentTypes.filter((type) => !newResults.some((record) => record.contentType === type))
+        : selectedContentTypes
+      const errors: string[] = []
+      let completed = 0
 
       for (const contentType of types) {
         try {
@@ -118,21 +134,29 @@ export function QuickGenerate({
           })
           const genData = await genRes.json()
           if (genRes.ok && genData.record) {
-            newResults.push(genData.record)
+            const existingIndex = newResults.findIndex((record) => record.contentType === genData.record.contentType)
+            if (existingIndex >= 0) newResults[existingIndex] = genData.record
+            else newResults.push(genData.record)
+            completed++
+          } else {
+            errors.push(`${contentTypeLabels[contentType] || contentType}：${genData.error || "生成失败"}`)
           }
-        } catch {
-          // continue to next type
+        } catch (error) {
+          errors.push(`${contentTypeLabels[contentType] || contentType}：${error instanceof Error ? error.message : "网络连接失败"}`)
         }
       }
 
       // Sort results to match selectedTypes order
-      newResults.sort((a, b) => types.indexOf(a.contentType) - types.indexOf(b.contentType))
+      newResults.sort((a, b) => selectedContentTypes.indexOf(a.contentType) - selectedContentTypes.indexOf(b.contentType))
       setResults(newResults)
+      setGenerationErrors(errors)
 
       if (newResults.length > 0) {
-        toast.success(`成功生成 ${newResults.length}/${types.length} 项内容`)
+        if (errors.length) toast.warning(`本次成功 ${completed} 项，${errors.length} 项失败`)
+        else if (completed) toast.success(`本次已生成 ${completed} 项内容`)
+        else toast.info("所选内容已完成。调整输入后可再次生成新版本。")
       } else {
-        toast.error("生成失败，请稍后再试")
+        toast.error(errors[0] || "生成失败，请稍后再试")
       }
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "生成失败")
@@ -331,7 +355,7 @@ export function QuickGenerate({
                 </div>
               )}
 
-              {!generating && !results && (
+              {!generating && !results && generationErrors.length === 0 && (
                 <div className="flex flex-col items-center justify-center py-16 text-center">
                   <div className="size-12 rounded-xl bg-muted/50 flex items-center justify-center mb-4">
                     <Sparkles className="size-6 text-muted-foreground/40" />
@@ -340,12 +364,6 @@ export function QuickGenerate({
                   <p className="text-xs text-muted-foreground max-w-xs">
                     填写商品信息并选择生成类型，点击「开始生成」按钮
                   </p>
-                </div>
-              )}
-
-              {!generating && results && results.length === 0 && (
-                <div className="flex flex-col items-center justify-center py-16 text-center">
-                  <p className="text-sm text-muted-foreground">生成失败，请稍后再试</p>
                 </div>
               )}
 
@@ -443,6 +461,15 @@ export function QuickGenerate({
                       </CardContent>
                     </Card>
                   ))}
+                </div>
+              )}
+              {generationErrors.length > 0 && (
+                <div role="alert" className="mt-4 rounded-lg border border-destructive/20 bg-destructive/5 p-4">
+                  <p className="text-sm font-medium text-destructive">{results?.length ? "部分内容未能生成" : "生成未完成"}</p>
+                  <ul className="mt-2 space-y-1 text-xs text-muted-foreground">
+                    {generationErrors.map((error) => <li key={error}>{error}</li>)}
+                  </ul>
+                  <p className="mt-2 text-xs text-muted-foreground">修复配置后再次点击生成，只会重试失败项目。</p>
                 </div>
               )}
             </CardContent>

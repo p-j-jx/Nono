@@ -33,18 +33,61 @@ function generateCsvTemplate(): string {
   return [header, ...rows].join("\n")
 }
 
+function parseCsvRows(text: string): { rows: string[][]; malformed: boolean } {
+  const rows: string[][] = []
+  let row: string[] = []
+  let field = ""
+  let quoted = false
+  let malformed = false
+
+  for (let i = 0; i < text.length; i++) {
+    const character = text[i]
+    if (quoted) {
+      if (character === '"' && text[i + 1] === '"') {
+        field += '"'
+        i++
+      } else if (character === '"') {
+        quoted = false
+      } else {
+        field += character
+      }
+    } else if (character === '"' && field.length === 0) {
+      quoted = true
+    } else if (character === ",") {
+      row.push(field.trim())
+      field = ""
+    } else if (character === "\n" || character === "\r") {
+      if (character === "\r" && text[i + 1] === "\n") i++
+      row.push(field.trim())
+      if (row.some((cell) => cell.length > 0)) rows.push(row)
+      row = []
+      field = ""
+    } else {
+      field += character
+    }
+  }
+
+  if (quoted) malformed = true
+  row.push(field.trim())
+  if (row.some((cell) => cell.length > 0)) rows.push(row)
+  return { rows, malformed }
+}
+
 function parseCSV(text: string): ParseResult {
-  const lines = text.trim().split("\n")
-  if (lines.length < 2) {
+  const parsed = parseCsvRows(text.replace(/^\uFEFF/, ""))
+  if (parsed.malformed) {
+    return { rows: [], errors: ["CSV 中有未闭合的双引号，请修正后再导入"] }
+  }
+  if (parsed.rows.length < 2) {
     return { rows: [], errors: ["CSV 文件至少需要包含表头和一行数据"] }
   }
 
-  const header = lines[0].split(",").map((h) => h.trim())
-  const nameIdx = header.findIndex((h) => h.includes("商品名称") || h.includes("name"))
-  const platformIdx = header.findIndex((h) => h.includes("平台") || h.includes("platform"))
-  const langIdx = header.findIndex((h) => h.includes("语言") || h.includes("language") || h.includes("lang"))
-  const featuresIdx = header.findIndex((h) => h.includes("特点") || h.includes("features"))
-  const sellingIdx = header.findIndex((h) => h.includes("卖点") || h.includes("selling"))
+  const [header, ...dataRows] = parsed.rows
+  const nameIdx = header.findIndex((h) => h.toLowerCase().includes("商品名称") || h.toLowerCase().includes("name"))
+  const platformIdx = header.findIndex((h) => h.toLowerCase().includes("平台") || h.toLowerCase().includes("platform"))
+  const langIdx = header.findIndex((h) => h.toLowerCase().includes("语言") || h.toLowerCase().includes("language") || h.toLowerCase().includes("lang"))
+  const featuresIdx = header.findIndex((h) => h.toLowerCase().includes("特点") || h.toLowerCase().includes("features"))
+  const sellingIdx = header.findIndex((h) => h.toLowerCase().includes("卖点") || h.toLowerCase().includes("selling"))
 
   if (nameIdx === -1 || platformIdx === -1) {
     return { rows: [], errors: ["CSV 表头必须包含「商品名称」和「目标平台」列"] }
@@ -55,9 +98,8 @@ function parseCSV(text: string): ParseResult {
   const validPlatforms = ["amazon", "shopify", "tiktok", "ebay", "etsy", "walmart", "aliexpress"]
   const validLanguages = ["zh", "en", "es", "de", "fr", "ja", "pt", "ar"]
 
-  for (let i = 1; i < lines.length; i++) {
-    // Simple CSV parsing (handles basic cases)
-    const cols = lines[i].split(",").map((c) => c.trim())
+  for (let i = 0; i < dataRows.length; i++) {
+    const cols = dataRows[i]
     const productName = cols[nameIdx] || ""
     const platform = cols[platformIdx]?.toLowerCase() || ""
     const language = cols[langIdx]?.toLowerCase() || "zh"
@@ -71,7 +113,7 @@ function parseCSV(text: string): ParseResult {
       continue
     }
     if (!validLanguages.includes(language)) {
-      errors.push(`第 ${i + 1} 行：「${language}」不是有效语言，已使用默认 zh`)
+      errors.push(`第 ${i + 2} 行：「${language}」不是有效语言，已使用默认 zh`)
     }
 
     rows.push({

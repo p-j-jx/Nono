@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   Shield,
   Calculator,
+  Wrench,
   PanelLeftClose,
   PanelLeftOpen,
 } from "lucide-react"
@@ -47,6 +48,7 @@ const navSections = [
       { label: "竞品分析", href: "/dashboard/competitor", icon: Swords },
       { label: "质量检查", href: "/dashboard/quality", icon: ShieldCheck },
       { label: "税务计算", href: "/dashboard/tax", icon: Calculator },
+      { label: "经营工具箱", href: "/dashboard/tools", icon: Wrench },
     ],
   },
   {

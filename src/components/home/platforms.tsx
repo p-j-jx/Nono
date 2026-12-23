@@ -5,7 +5,7 @@ const platforms = [
   {
     name: "Amazon",
     tag: "Listing 优化",
-    description: "符合 A9 算法的标题、五点描述、Backend Keywords，直接提升搜索排名",
+    description: "围绕商品搜索场景整理标题、五点描述和后台关键词，方便后续上架与优化",
     icon: Package,
     color: "text-platform-amazon",
     bg: "bg-platform-amazon",
