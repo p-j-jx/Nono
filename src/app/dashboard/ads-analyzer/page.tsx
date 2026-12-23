@@ -10,6 +10,7 @@ import {
   TrendingDown,
   Sparkles,
   FileSpreadsheet,
+  Bot,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -64,6 +65,29 @@ export default function AdsAnalyzerPage() {
     setRawCsv(SAMPLE_ADS_CSV)
     setFileName("Amazon_Search_Term_Report_Sample.csv")
     toast.success("已加载 18 条真实模拟 Amazon 广告搜索词报表")
+  }
+
+  function sendReportToCopilot() {
+    if (!analysis) return
+    const bleeders = analysis.rows
+      .filter((r) => r.verdict === "bleeder")
+      .slice(0, 6)
+      .map((r) => `${r.term} (花费 $${r.spend}, 0单)`)
+      .join("；")
+    const winners = analysis.rows
+      .filter((r) => r.verdict === "winner")
+      .slice(0, 6)
+      .map((r) => `${r.term} (${r.orders}单, ACOS ${r.acosPct}%)`)
+      .join("；")
+    const prompt = `请帮我深度诊断这份 Amazon PPC 搜索词报表并给出下周实操调优方案：
+- 整体数据：花费 $${analysis.summary.totalSpend}，销售额 $${analysis.summary.totalSales}，整体 ACOS ${analysis.summary.overallAcosPct}%，ROAS ${analysis.summary.overallRoas}x，CTR ${analysis.summary.overallCtrPct}%，CVR ${analysis.summary.overallCvrPct}%（目标 ACOS ${targetAcos}%）
+- 识别流血浪费金额：$${analysis.summary.wastedSpend}（${analysis.summary.bleederCount} 词）
+- 主要流血词：${bleeders || "无"}
+- 主要黄金出单词：${winners || "无"}
+请按：1) 核心问题诊断；2) 立即否词与分广告组结构建议；3) 预算倾斜策略，给出简洁可落地建议。`
+    window.dispatchEvent(
+      new CustomEvent("open-ai-copilot", { detail: { prompt, autoSend: true } })
+    )
   }
 
   function exportActionList(type: "bleeder" | "winner") {
@@ -312,6 +336,15 @@ export default function AdsAnalyzerPage() {
             </div>
 
             <div className="flex flex-wrap gap-2">
+              <Button
+                size="xs"
+                variant="outline"
+                onClick={sendReportToCopilot}
+                className="gap-1.5 border-primary/30 text-primary hover:bg-primary/5"
+              >
+                <Bot className="size-3.5" />
+                AI 副驾驶深度诊断
+              </Button>
               <Button
                 size="xs"
                 variant="destructive"

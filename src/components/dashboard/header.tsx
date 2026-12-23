@@ -57,7 +57,7 @@ export function DashboardHeader() {
   }, [])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl print:hidden">
       <div className="flex h-13 items-center justify-between px-4 sm:px-6 gap-3">
         {/* Left: mobile hamburger + Live FX Ticker */}
         <div className="flex items-center gap-3 min-w-0">
@@ -126,6 +126,15 @@ export function DashboardHeader() {
             <kbd className="hidden md:inline-flex items-center gap-0.5 rounded border border-border/60 bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               ⌘K
             </kbd>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-ai-copilot"))}
+            aria-label="打开 AI 副驾驶"
+            className="sm:hidden inline-flex items-center justify-center rounded-md size-8 text-primary hover:bg-primary/10 transition-colors"
+          >
+            <Bot className="size-4" />
           </button>
 
           <button

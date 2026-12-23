@@ -1,13 +1,18 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { Suspense, useEffect, useState } from "react"
+import { useSearchParams } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Loader2, Eye, EyeOff } from "lucide-react"
+import { Loader2, Eye, EyeOff, AlertCircle, LogIn } from "lucide-react"
 
-export default function LoginPage() {
+function LoginForm() {
+  const searchParams = useSearchParams()
+  const errorParam = searchParams.get("error")
+  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard"
+
   const [showPassword, setShowPassword] = useState(false)
   const [csrfToken, setCsrfToken] = useState("")
   const [loading, setLoading] = useState(false)
@@ -19,32 +24,44 @@ export default function LoginPage() {
       .catch(() => {})
   }, [])
 
+  const errorMessage =
+    errorParam === "CredentialsSignin"
+      ? "邮箱或密码不正确，请核对后重试"
+      : errorParam
+        ? "登录失败，请检查账号信息或稍后重试"
+        : null
+
   return (
     <div className="w-full max-w-sm animate-scale-in">
-      <div className="rounded-2xl border border-border/40 bg-card/95 backdrop-blur-sm p-8 shadow-xl shadow-black/5">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-violet-600 text-primary-foreground shadow-lg shadow-primary/20">
-            <svg className="size-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
-            </svg>
+      <div className="rounded-2xl border border-white/12 bg-card text-card-foreground p-7 sm:p-8 shadow-2xl shadow-black/40">
+        <div className="mb-7 text-center">
+          <div className="mx-auto mb-3.5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
+            <LogIn className="size-5" />
           </div>
-          <h1 className="text-xl font-semibold">欢迎回来</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            登录你的账户继续使用
+          <h1 className="text-xl font-bold tracking-tight">欢迎回到工作台</h1>
+          <p className="mt-1 text-xs text-muted-foreground">
+            登录你的 AI 跨境通账户，继续高效出海
           </p>
         </div>
+
+        {errorMessage && (
+          <div className="mb-5 flex items-center gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2.5 text-xs text-destructive">
+            <AlertCircle className="size-4 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+        )}
 
         <form
           action="/api/auth/callback/credentials"
           method="POST"
           onSubmit={() => setLoading(true)}
-          className="space-y-5"
+          className="space-y-4"
         >
           <input name="csrfToken" type="hidden" value={csrfToken} />
-          <input name="callbackUrl" type="hidden" value="/dashboard" />
+          <input name="callbackUrl" type="hidden" value={callbackUrl} />
 
-          <div className="space-y-2">
-            <Label htmlFor="email">邮箱</Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="email" className="text-xs">邮箱</Label>
             <Input
               id="email"
               name="email"
@@ -52,12 +69,12 @@ export default function LoginPage() {
               placeholder="your@email.com"
               required
               autoComplete="email"
-              className="h-11"
+              className="h-10"
             />
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="password">密码</Label>
+          <div className="space-y-1.5">
+            <Label htmlFor="password" className="text-xs">密码</Label>
             <div className="relative">
               <Input
                 id="password"
@@ -66,7 +83,7 @@ export default function LoginPage() {
                 placeholder="请输入密码"
                 required
                 autoComplete="current-password"
-                className="h-11 pr-10"
+                className="h-10 pr-10"
               />
               <Button
                 type="button"
@@ -85,22 +102,30 @@ export default function LoginPage() {
             </div>
           </div>
 
-          <Button type="submit" className="w-full h-11" disabled={loading}>
+          <Button type="submit" className="w-full h-10 font-semibold mt-1" disabled={loading}>
             {loading && <Loader2 className="size-4 animate-spin" />}
-            {loading ? "登录中..." : "登录"}
+            {loading ? "登录中..." : "登录进入工作台"}
           </Button>
         </form>
 
-        <p className="mt-8 text-center text-sm text-muted-foreground">
+        <p className="mt-6 text-center text-xs text-muted-foreground">
           还没有账户？{" "}
           <Link
             href="/register"
-            className="font-medium text-primary hover:text-primary/80 transition-colors"
+            className="font-semibold text-primary hover:underline"
           >
-            立即注册
+            免费立即注册
           </Link>
         </p>
       </div>
     </div>
+  )
+}
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<div className="text-xs text-slate-400">加载登录框…</div>}>
+      <LoginForm />
+    </Suspense>
   )
 }

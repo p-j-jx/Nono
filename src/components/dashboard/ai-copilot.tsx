@@ -52,6 +52,8 @@ export function AICopilot() {
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
 
+  const pendingPromptRef = useRef<string | null>(null)
+
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "j") {
@@ -64,9 +66,13 @@ export function AICopilot() {
     }
     function handleOpenEvent(e: Event) {
       setOpen(true)
-      const detail = (e as CustomEvent<{ prompt?: string }>).detail
+      const detail = (e as CustomEvent<{ prompt?: string; autoSend?: boolean }>).detail
       if (detail?.prompt) {
-        setInput(detail.prompt)
+        if (detail.autoSend) {
+          pendingPromptRef.current = detail.prompt
+        } else {
+          setInput(detail.prompt)
+        }
       }
     }
     window.addEventListener("keydown", handleKey)
@@ -75,6 +81,15 @@ export function AICopilot() {
       window.removeEventListener("keydown", handleKey)
       window.removeEventListener("open-ai-copilot", handleOpenEvent)
     }
+  }, [open])
+
+  useEffect(() => {
+    if (open && pendingPromptRef.current && !streaming) {
+      const p = pendingPromptRef.current
+      pendingPromptRef.current = null
+      sendMessage(p)
+    }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
   useEffect(() => {
@@ -194,7 +209,7 @@ export function AICopilot() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="打开 AI 跨境副驾驶 (Ctrl+J)"
-          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all duration-200 cursor-pointer"
+          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all duration-200 cursor-pointer print:hidden"
         >
           <Bot className="size-4" />
           <span>AI 副驾驶</span>
