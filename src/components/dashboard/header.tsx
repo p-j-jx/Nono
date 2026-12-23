@@ -15,6 +15,7 @@ import {
   Menu,
   X,
   Search,
+  Bot,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -62,6 +63,20 @@ export function DashboardHeader() {
 
         {/* Right: actions */}
         <div className="flex items-center gap-2">
+          {/* AI Copilot trigger */}
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-ai-copilot"))}
+            aria-label="打开 AI 副驾驶 (Ctrl+J)"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/8 hover:bg-primary/15 h-8 pl-2.5 pr-2 text-xs font-medium text-primary transition-colors cursor-pointer"
+          >
+            <Bot className="size-3.5" />
+            <span>AI 副驾驶</span>
+            <kbd className="hidden md:inline-flex items-center gap-0.5 rounded border border-primary/20 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] text-primary/80">
+              ⌘J
+            </kbd>
+          </button>
+
           {/* Command palette trigger — discoverable Ctrl+K hint */}
           <button
             type="button"

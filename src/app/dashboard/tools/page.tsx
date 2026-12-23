@@ -16,6 +16,8 @@ import {
   Clock,
   Flame,
   Sparkles,
+  Clapperboard,
+  Box,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -32,6 +34,22 @@ const SELLER_TOOLS = [
     desc: "核算 Amazon FBA / Shopify / TikTok 净利润、ROI、保本 ACOS 与目标利润率反推售价",
     icon: DollarSign,
     iconBg: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400",
+  },
+  {
+    href: "/dashboard/logistics",
+    title: "FBA 尺寸与抛重装箱计算器",
+    badge: "零额度 · 必用",
+    desc: "自动判定 Amazon FBA 尺寸分段与尾程费、快递/空运抛重、海运方数与超重预警",
+    icon: Box,
+    iconBg: "bg-orange-500/10 text-orange-600 dark:text-orange-400",
+  },
+  {
+    href: "/dashboard/video-script",
+    title: "TikTok / Reels 短视频分镜",
+    badge: "AI 导演",
+    desc: "生成带时间轴、镜头指导、3 秒爆款钩子、母语口播与中文字幕的实拍分镜表",
+    icon: Clapperboard,
+    iconBg: "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400",
   },
   {
     href: "/dashboard/keywords",

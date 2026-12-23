@@ -5,6 +5,7 @@ import { DashboardHeader } from "@/components/dashboard/header"
 import { DashboardSidebar } from "@/components/dashboard/sidebar"
 import { SidebarProvider } from "@/components/dashboard/sidebar-context"
 import { CommandPalette } from "@/components/dashboard/command-palette"
+import { AICopilot } from "@/components/dashboard/ai-copilot"
 import { SessionProvider } from "next-auth/react"
 import { PostHogProvider } from "@/components/posthog-provider"
 
@@ -38,6 +39,7 @@ export default async function DashboardLayout({
           </div>
         </div>
         <CommandPalette />
+        <AICopilot />
       </SidebarProvider>
       </PostHogProvider>
     </SessionProvider>
