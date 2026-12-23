@@ -14,7 +14,12 @@ import { SessionProvider } from "next-auth/react"
 import { auth } from "@/lib/auth"
 
 export default async function Home() {
-  const session = await auth()
+  let session = null
+  try {
+    session = await auth()
+  } catch {
+    // Gracefully render public landing page even if AUTH_SECRET is absent in preview
+  }
 
   const serializableSession = session
     ? {

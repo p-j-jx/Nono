@@ -18,6 +18,7 @@ import {
   Wand2,
   Copy,
   Check,
+  Link2,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -58,6 +59,8 @@ export default function CompetitorPage() {
   const [compTitle, setCompTitle] = useState("")
   const [compBullets, setCompBullets] = useState("")
   const [compDesc, setCompDesc] = useState("")
+  const [scrapeUrl, setScrapeUrl] = useState("")
+  const [scraping, setScraping] = useState(false)
   const [report, setReport] = useState<CompetitorReport | null>(null)
   const [analyzing, setAnalyzing] = useState(false)
   const [history, setHistory] = useState<AnalysisHistoryItem[]>([])
@@ -122,6 +125,36 @@ export default function CompetitorPage() {
   }, [recordIdFromUrl, history])
 
   const selectedProject = projects.find((p) => p.id === selectedProjectId)
+
+  async function handleScrapeUrl() {
+    if (!scrapeUrl.trim()) {
+      toast.error("请先粘贴竞品商品页链接")
+      return
+    }
+    setScraping(true)
+    try {
+      const res = await fetch("/api/tools/scrape", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: scrapeUrl.trim() }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        toast.error(data.error || "链接抓取失败")
+        return
+      }
+      if (data.title) setCompTitle(data.title)
+      if (data.bullets) setCompBullets(data.bullets)
+      if (data.description) setCompDesc(data.description)
+      toast.success(
+        `已自动提取竞品信息${data.price ? `（售价 ${data.price}）` : ""}！`
+      )
+    } catch {
+      toast.error("网络异常，抓取失败")
+    } finally {
+      setScraping(false)
+    }
+  }
 
   async function handleAnalyze() {
     if (!selectedProject) {
@@ -394,9 +427,40 @@ export default function CompetitorPage() {
           {/* Competitor input */}
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm">粘贴竞品内容</CardTitle>
+              <CardTitle className="text-sm">一键抓取链接 或 粘贴竞品内容</CardTitle>
             </CardHeader>
             <CardContent className="space-y-3">
+              {/* URL Auto-Scraper */}
+              <div className="rounded-lg border border-primary/25 bg-primary/[0.03] p-2.5 space-y-1.5">
+                <label className="text-[11px] font-medium text-primary flex items-center gap-1">
+                  <Link2 className="size-3" />
+                  粘贴 Shopify / 独立站 / 电商商品链接自动抓取
+                </label>
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={scrapeUrl}
+                    onChange={(e) => setScrapeUrl(e.target.value)}
+                    placeholder="https://store.com/products/..."
+                    className="flex-1 h-8 rounded-md border border-border bg-background px-2.5 text-xs outline-none focus:ring-1 focus:ring-primary"
+                  />
+                  <Button
+                    type="button"
+                    size="xs"
+                    disabled={scraping}
+                    onClick={handleScrapeUrl}
+                    className="h-8 px-3 shrink-0 gap-1"
+                  >
+                    {scraping ? (
+                      <Loader2 className="size-3 animate-spin" />
+                    ) : (
+                      <Link2 className="size-3" />
+                    )}
+                    {scraping ? "抓取中..." : "抓取填充"}
+                  </Button>
+                </div>
+              </div>
+
               <div>
                 <label className="text-xs text-muted-foreground mb-1 block">
                   竞品标题

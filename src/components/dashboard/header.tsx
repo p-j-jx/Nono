@@ -1,5 +1,6 @@
 "use client"
 
+import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { signOut, useSession } from "next-auth/react"
 import Link from "next/link"
@@ -16,6 +17,7 @@ import {
   X,
   Search,
   Bot,
+  TrendingUp,
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import {
@@ -33,12 +35,32 @@ export function DashboardHeader() {
   const { data: session } = useSession()
   const router = useRouter()
   const { open, toggle } = useSidebar()
+  const [fx, setFx] = useState<{ USD: number; EUR: number; GBP: number } | null>(null)
+
+  useEffect(() => {
+    let active = true
+    fetch("/api/tools/fx")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (active && data?.ratesToCny) {
+          setFx({
+            USD: data.ratesToCny.USD,
+            EUR: data.ratesToCny.EUR,
+            GBP: data.ratesToCny.GBP,
+          })
+        }
+      })
+      .catch(() => {})
+    return () => {
+      active = false
+    }
+  }, [])
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-12 items-center justify-between px-4 sm:px-6">
-        {/* Left: mobile hamburger + mobile logo */}
-        <div className="flex items-center gap-2">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/85 backdrop-blur-xl">
+      <div className="flex h-13 items-center justify-between px-4 sm:px-6 gap-3">
+        {/* Left: mobile hamburger + Live FX Ticker */}
+        <div className="flex items-center gap-3 min-w-0">
           <Button
             variant="ghost"
             size="icon-sm"
@@ -50,7 +72,6 @@ export function DashboardHeader() {
             {open ? <X className="size-4" /> : <Menu className="size-4" />}
           </Button>
 
-          {/* Mobile logo (desktop logo is in sidebar) */}
           <Link href="/dashboard" className="flex items-center gap-2 lg:hidden">
             <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
               <Sparkles className="size-3" />
@@ -59,39 +80,54 @@ export function DashboardHeader() {
               AI<span className="text-primary">跨境通</span>
             </span>
           </Link>
+
+          {/* Live cross-border FX ticker */}
+          {fx && (
+            <Link
+              href="/dashboard/quote"
+              title="点击进入实时汇率报价单"
+              className="hidden xl:inline-flex items-center gap-3 rounded-full border border-border/60 bg-muted/40 px-3 py-1 text-[11px] font-mono text-muted-foreground hover:border-primary/30 hover:text-foreground transition-colors"
+            >
+              <span className="inline-flex items-center gap-1 font-sans font-semibold text-primary">
+                <TrendingUp className="size-3" /> 实时牌价
+              </span>
+              <span>USD/CNY <strong className="text-foreground">{fx.USD.toFixed(2)}</strong></span>
+              <span className="text-border">|</span>
+              <span>EUR/CNY <strong className="text-foreground">{fx.EUR.toFixed(2)}</strong></span>
+              <span className="text-border">|</span>
+              <span>GBP/CNY <strong className="text-foreground">{fx.GBP.toFixed(2)}</strong></span>
+            </Link>
+          )}
         </div>
 
         {/* Right: actions */}
         <div className="flex items-center gap-2">
-          {/* AI Copilot trigger */}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-ai-copilot"))}
             aria-label="打开 AI 副驾驶 (Ctrl+J)"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/8 hover:bg-primary/15 h-8 pl-2.5 pr-2 text-xs font-medium text-primary transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 hover:bg-primary/15 h-8 pl-2.5 pr-2 text-xs font-semibold text-primary transition-colors cursor-pointer"
           >
             <Bot className="size-3.5" />
             <span>AI 副驾驶</span>
-            <kbd className="hidden md:inline-flex items-center gap-0.5 rounded border border-primary/20 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] text-primary/80">
+            <kbd className="hidden md:inline-flex items-center gap-0.5 rounded border border-primary/25 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] text-primary/80">
               ⌘J
             </kbd>
           </button>
 
-          {/* Command palette trigger — discoverable Ctrl+K hint */}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
             aria-label="搜索功能 (Ctrl+K)"
-            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted h-8 pl-2.5 pr-2 text-xs text-muted-foreground transition-colors"
+            className="hidden sm:inline-flex items-center gap-2 rounded-lg border border-border/60 bg-muted/30 hover:bg-muted h-8 pl-2.5 pr-2 text-xs text-muted-foreground transition-colors cursor-pointer"
           >
             <Search className="size-3.5" />
-            <span>搜索</span>
+            <span>快速跳转</span>
             <kbd className="hidden md:inline-flex items-center gap-0.5 rounded border border-border/60 bg-background px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
-              <span className="text-[11px]">⌘</span>K
+              ⌘K
             </kbd>
           </button>
 
-          {/* Mobile-only icon-only search */}
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
@@ -112,8 +148,11 @@ export function DashboardHeader() {
           </Button>
 
           <DropdownMenu>
-            <DropdownMenuTrigger className="flex size-10 items-center justify-center rounded-full hover:bg-muted transition-colors outline-none" aria-label="用户菜单">
-              <div className="flex size-8 items-center justify-center rounded-full bg-primary/10 text-primary text-xs font-medium">
+            <DropdownMenuTrigger
+              className="flex size-9 items-center justify-center rounded-full hover:bg-muted transition-colors outline-none cursor-pointer"
+              aria-label="用户菜单"
+            >
+              <div className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xs font-bold shadow-xs">
                 {session?.user?.name?.charAt(0)?.toUpperCase() || "U"}
               </div>
             </DropdownMenuTrigger>
@@ -127,7 +166,7 @@ export function DashboardHeader() {
               <DropdownMenuSeparator />
               <DropdownMenuItem onClick={() => router.push("/dashboard")}>
                 <User className="size-4" />
-                工作台
+                运营总览
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => router.push("/dashboard/history")}>
                 <History className="size-4" />
@@ -135,7 +174,7 @@ export function DashboardHeader() {
               </DropdownMenuItem>
               <DropdownMenuItem onClick={() => router.push("/dashboard/settings")}>
                 <Settings className="size-4" />
-                设置
+                模型与设置
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem

@@ -18,6 +18,9 @@ import {
   Sparkles,
   Clapperboard,
   Box,
+  Crop,
+  BarChart3,
+  FileSpreadsheet,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -27,6 +30,30 @@ import {
 } from "@/lib/marketing-calendar"
 
 const SELLER_TOOLS = [
+  {
+    href: "/dashboard/image-studio",
+    title: "电商商品图合规精修工坊",
+    badge: "Canvas · 零额度",
+    desc: "本地处理 Amazon 2000px 纯白主图、85% 占比居中、卖点角标、WebP 压缩与 4 平台一键套裁",
+    icon: Crop,
+    iconBg: "bg-indigo-500/10 text-indigo-600 dark:text-indigo-400",
+  },
+  {
+    href: "/dashboard/ads-analyzer",
+    title: "Amazon PPC 广告报表诊断仪",
+    badge: "CSV 大数据",
+    desc: "上传 Search Term CSV，自动识别烧钱零转化流血词并导出精确否定词表与黄金扩量词表",
+    icon: BarChart3,
+    iconBg: "bg-rose-500/10 text-rose-600 dark:text-rose-400",
+  },
+  {
+    href: "/dashboard/quote",
+    title: "实时汇率英文商业报价单",
+    badge: "实时汇率 · PDF",
+    desc: "自动拉取实时外汇牌价，填人民币成本与毛利率，一键生成 FOB/CIF/DDP 英文报价单",
+    icon: FileSpreadsheet,
+    iconBg: "bg-teal-500/10 text-teal-600 dark:text-teal-400",
+  },
   {
     href: "/dashboard/profit",
     title: "利润与定价计算器",

@@ -27,6 +27,9 @@ import {
   MessageSquareHeart,
   Clapperboard,
   Box,
+  Crop,
+  BarChart3,
+  FileSpreadsheet,
 } from "lucide-react"
 import type { ComponentType } from "react"
 import { cn } from "@/lib/utils"
@@ -60,6 +63,9 @@ const commands: CommandItem[] = [
 
   // Tools
   { id: "tools-hub", label: "跨境工具箱总览 & 营销日历", description: "聚合所有卖家工具与全球大促节点倒计时", icon: Wrench, href: "/dashboard/tools", keywords: ["tools", "toolbox", "calendar", "工具", "日历", "黑五", "大促"], group: "tool" },
+  { id: "image-studio", label: "电商商品图合规精修工坊", description: "HTML5 Canvas 一键白底 2000px 主图、4 平台套裁与 WebP 压缩", icon: Crop, href: "/dashboard/image-studio", keywords: ["image", "photo", "canvas", "white", "amazon", "主图", "图片", "白底", "套裁", "压缩"], group: "tool" },
+  { id: "ads-analyzer", label: "Amazon PPC 广告报表诊断仪", description: "上传 Search Term CSV 揪出流血词并导出精确否定词表", icon: BarChart3, href: "/dashboard/ads-analyzer", keywords: ["ads", "ppc", "acos", "roas", "csv", "广告", "否定词", "报表", "流血"], group: "tool" },
+  { id: "quote", label: "实时汇率英文商业报价单", description: "FOB/CIF/DDP 报价单与 Proforma Invoice 打印导出", icon: FileSpreadsheet, href: "/dashboard/quote", keywords: ["quote", "invoice", "pi", "fob", "fx", "汇率", "报价单", "发票"], group: "tool" },
   { id: "profit", label: "利润与定价计算器", description: "实时核算 FBA/独立站净利、ROI、保本 ACOS 与建议售价", icon: DollarSign, href: "/dashboard/profit", keywords: ["profit", "pricing", "fba", "roi", "acos", "利润", "定价", "计算器"], group: "tool" },
   { id: "logistics", label: "FBA 尺寸与抛重装箱计算器", description: "判定 Amazon US FBA 尺寸分段、快递空运抛重与装柜数", icon: Box, href: "/dashboard/logistics", keywords: ["fba", "logistics", "cbm", "weight", "carton", "抛重", "体积重", "装箱", "物流"], group: "tool" },
   { id: "video-script", label: "TikTok / Reels 短视频分镜脚本", description: "一键生成 3 秒黄金钩子、分镜镜头与多语言口播台词", icon: Clapperboard, href: "/dashboard/video-script", keywords: ["tiktok", "video", "script", "reels", "短视频", "分镜", "脚本", "带货"], group: "tool" },
