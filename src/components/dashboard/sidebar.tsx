@@ -27,64 +27,60 @@ import {
   MessageSquareHeart,
   Clapperboard,
   Box,
+  BarChart3,
+  FileSpreadsheet,
+  Crop,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
 
 const navSections = [
   {
-    label: "总览",
+    label: "指挥舱",
     items: [
-      { label: "仪表盘", href: "/dashboard", icon: LayoutDashboard },
+      { label: "运营总览", href: "/dashboard", icon: LayoutDashboard },
+      { label: "工具箱 & 日历", href: "/dashboard/tools", icon: Wrench },
     ],
   },
   {
-    label: "内容生成",
+    label: "硬核效率工具",
+    items: [
+      { label: "商品图合规工坊", href: "/dashboard/image-studio", icon: Crop, badge: "新" },
+      { label: "广告 CSV 诊断", href: "/dashboard/ads-analyzer", icon: BarChart3, badge: "新" },
+      { label: "利润与定价", href: "/dashboard/profit", icon: DollarSign },
+      { label: "FBA 抛重装箱", href: "/dashboard/logistics", icon: Box },
+      { label: "英文报价单", href: "/dashboard/quote", icon: FileSpreadsheet, badge: "新" },
+      { label: "关键词 250-Byte", href: "/dashboard/keywords", icon: KeyRound },
+    ],
+  },
+  {
+    label: "AI 内容创作",
     items: [
       { label: "新建项目", href: "/dashboard/new", icon: Plus },
       { label: "文案生成", href: "/dashboard/copy", icon: FileText },
-      { label: "图片生成", href: "/dashboard/images", icon: ImageIcon },
-      { label: "批量生成", href: "/dashboard/batch", icon: Upload },
-    ],
-  },
-  {
-    label: "跨境工具箱",
-    items: [
-      { label: "工具箱总览", href: "/dashboard/tools", icon: Wrench },
-      { label: "利润与定价", href: "/dashboard/profit", icon: DollarSign },
-      { label: "FBA 抛重装箱", href: "/dashboard/logistics", icon: Box },
-      { label: "关键词工具", href: "/dashboard/keywords", icon: KeyRound },
+      { label: "AI 生图", href: "/dashboard/images", icon: ImageIcon },
       { label: "短视频分镜", href: "/dashboard/video-script", icon: Clapperboard },
-      { label: "客服与差评回复", href: "/dashboard/support", icon: MessageSquareHeart },
+      { label: "客服差评回复", href: "/dashboard/support", icon: MessageSquareHeart },
+      { label: "批量生成", href: "/dashboard/batch", icon: Upload },
     ],
   },
   {
     label: "分析与合规",
     items: [
-      { label: "竞品分析", href: "/dashboard/competitor", icon: Swords },
-      { label: "质量检查", href: "/dashboard/quality", icon: ShieldCheck },
-      { label: "税务计算", href: "/dashboard/tax", icon: Calculator },
+      { label: "竞品抓取对比", href: "/dashboard/competitor", icon: Swords },
+      { label: "质检与修复", href: "/dashboard/quality", icon: ShieldCheck },
+      { label: "12国税务测算", href: "/dashboard/tax", icon: Calculator },
     ],
   },
   {
-    label: "资产管理",
+    label: "资产与设置",
     items: [
       { label: "项目列表", href: "/dashboard/projects", icon: FolderKanban },
+      { label: "平台模板", href: "/dashboard/templates", icon: LayoutTemplate },
       { label: "历史记录", href: "/dashboard/history", icon: History },
       { label: "收藏内容", href: "/dashboard/favorites", icon: Star },
       { label: "导出中心", href: "/dashboard/exports", icon: Download },
-    ],
-  },
-  {
-    label: "模板中心",
-    items: [
-      { label: "平台模板", href: "/dashboard/templates", icon: LayoutTemplate },
-    ],
-  },
-  {
-    label: "设置",
-    items: [
-      { label: "个人设置", href: "/dashboard/settings", icon: Settings },
+      { label: "模型与设置", href: "/dashboard/settings", icon: Settings },
     ],
   },
 ]
@@ -93,6 +89,7 @@ function NavLink({
   href,
   icon: Icon,
   label,
+  badge,
   active,
   collapsed,
   onClick,
@@ -100,6 +97,7 @@ function NavLink({
   href: string
   icon: typeof LayoutDashboard
   label: string
+  badge?: string
   active: boolean
   collapsed: boolean
   onClick?: () => void
@@ -110,19 +108,32 @@ function NavLink({
       onClick={onClick}
       title={collapsed ? label : undefined}
       className={cn(
-        "flex items-center gap-2.5 rounded-lg text-sm font-medium transition-all duration-200",
-        collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5",
+        "group relative flex items-center gap-2.5 rounded-lg text-[13px] font-medium transition-all duration-150",
+        collapsed ? "justify-center px-2 py-2" : "px-2.5 py-2",
         active
-          ? "bg-primary/10 text-primary shadow-sm"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          ? "bg-emerald-400/15 text-emerald-300 shadow-xs ring-1 ring-emerald-400/20"
+          : "text-slate-400 hover:bg-white/[0.06] hover:text-slate-100"
       )}
     >
-      <Icon className="size-4 shrink-0" />
+      <Icon
+        className={cn(
+          "size-4 shrink-0 transition-colors",
+          active ? "text-emerald-400" : "text-slate-400 group-hover:text-slate-200"
+        )}
+      />
       {!collapsed && (
         <>
-          <span>{label}</span>
+          <span className="truncate">{label}</span>
+          {badge && !active && (
+            <span className="ml-auto rounded bg-emerald-400/15 px-1.5 py-0.5 text-[9px] font-bold text-emerald-300">
+              {badge}
+            </span>
+          )}
           {active && (
-            <div aria-hidden className="ml-auto size-1.5 rounded-full bg-primary" />
+            <span
+              aria-hidden
+              className="ml-auto size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]"
+            />
           )}
         </>
       )}
@@ -142,7 +153,7 @@ function NavSection({
   return (
     <div>
       {!collapsed && (
-        <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">
+        <p className="px-2.5 pb-1.5 text-[10px] font-semibold uppercase tracking-widest text-slate-500">
           {label}
         </p>
       )}
@@ -160,28 +171,32 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
     return pathname.startsWith(href)
   }
 
-  // Mobile drawer always shows expanded view regardless of desktop collapsed state
   function renderContent(forceExpanded = false) {
     const isCollapsed = forceExpanded ? false : collapsed
     return (
-      <div className="flex h-full flex-col py-4 gap-6">
-        {/* Logo */}
+      <div className="flex h-full flex-col py-4 gap-5 bg-[#0B101B] text-slate-200">
+        {/* Brand Logo */}
         <Link
           href="/dashboard"
           className={cn(
-            "flex items-center gap-2",
-            isCollapsed ? "justify-center px-2" : "px-6"
+            "flex items-center gap-2.5",
+            isCollapsed ? "justify-center px-2" : "px-4"
           )}
           onClick={close}
           title={isCollapsed ? "AI 跨境通" : undefined}
         >
-          <div className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shrink-0">
-            <Sparkles className="size-3.5" />
+          <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-[#07110E] shadow-lg shadow-emerald-500/20 shrink-0">
+            <Sparkles className="size-4" />
           </div>
           {!isCollapsed && (
-            <span className="text-sm font-bold">
-              AI<span className="text-primary">跨境通</span>
-            </span>
+            <div className="flex items-center gap-1.5 min-w-0">
+              <span className="text-sm font-extrabold tracking-tight text-white truncate">
+                AI<span className="text-emerald-400">跨境通</span>
+              </span>
+              <span className="rounded bg-emerald-400/15 border border-emerald-400/25 px-1 py-0.5 font-mono text-[9px] font-bold text-emerald-300">
+                PRO
+              </span>
+            </div>
           )}
         </Link>
 
@@ -189,7 +204,7 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
         <nav
           className={cn(
             "flex-1 flex flex-col gap-5 overflow-y-auto",
-            isCollapsed ? "px-2" : "px-3"
+            isCollapsed ? "px-2" : "px-2.5"
           )}
         >
           {navSections.map((section) => (
@@ -207,19 +222,19 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
           ))}
         </nav>
 
-        {/* Admin entry — only visible to admin users */}
+        {/* Admin entry */}
         {isAdmin && (
-          <div className={cn("border-t border-border/40 pt-3", isCollapsed ? "px-2" : "px-3")}>
+          <div className={cn("border-t border-white/10 pt-3", isCollapsed ? "px-2" : "px-2.5")}>
             <Link
               href="/admin"
               onClick={close}
               title={isCollapsed ? "管理后台" : undefined}
               className={cn(
-                "flex items-center gap-2.5 rounded-lg text-sm font-medium transition-all duration-200",
-                isCollapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5",
+                "flex items-center gap-2.5 rounded-lg text-xs font-medium transition-all duration-200",
+                isCollapsed ? "justify-center px-2 py-2" : "px-2.5 py-2",
                 pathname.startsWith("/admin")
-                  ? "bg-amber-500/10 text-amber-700 dark:text-amber-400 shadow-sm"
-                  : "text-amber-600/70 dark:text-amber-500/70 hover:bg-amber-500/10 hover:text-amber-700 dark:hover:text-amber-400"
+                  ? "bg-amber-400/15 text-amber-300"
+                  : "text-amber-400/75 hover:bg-amber-400/10 hover:text-amber-300"
               )}
             >
               <Shield className="size-4 shrink-0" />
@@ -228,21 +243,26 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
           </div>
         )}
 
-        {/* Collapse toggle — desktop only, hidden on mobile drawer */}
+        {/* Collapse toggle */}
         {!forceExpanded && (
-          <div className={cn("hidden lg:flex border-t border-border/40 pt-3", isCollapsed ? "px-2 justify-center" : "px-3 justify-end")}>
+          <div
+            className={cn(
+              "hidden lg:flex border-t border-white/10 pt-3",
+              isCollapsed ? "px-2 justify-center" : "px-3 justify-end"
+            )}
+          >
             <button
               type="button"
               onClick={toggleCollapsed}
               title={isCollapsed ? "展开侧栏 (Ctrl+B)" : "折叠侧栏 (Ctrl+B)"}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md p-1.5 text-slate-400 hover:bg-white/8 hover:text-white transition-colors cursor-pointer"
             >
               {isCollapsed ? (
                 <PanelLeftOpen className="size-4" />
               ) : (
                 <>
                   <PanelLeftClose className="size-4" />
-                  <span className="text-xs">折叠</span>
+                  <span className="text-xs">收起栏</span>
                 </>
               )}
             </button>
@@ -254,27 +274,24 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
 
   return (
     <>
-      {/* Desktop sidebar */}
+      {/* Desktop dark-obsidian sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-border/40 bg-background/80 backdrop-blur-xl transition-[width] duration-200",
-          collapsed ? "lg:w-16" : "lg:w-56"
+          "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-white/10 bg-[#0B101B] transition-[width] duration-200",
+          collapsed ? "lg:w-16" : "lg:w-60"
         )}
       >
         {renderContent()}
       </aside>
 
-      {/* Mobile overlay */}
+      {/* Mobile overlay drawer */}
       {open && (
         <div
-          className="fixed inset-0 z-50 bg-black/20 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-50 lg:hidden flex bg-black/60 backdrop-blur-xs"
           onClick={close}
-          role="dialog"
-          aria-modal="true"
-          aria-label="导航菜单"
         >
           <aside
-            className="fixed inset-y-0 left-0 z-50 w-60 bg-background border-r border-border/40 shadow-xl"
+            className="w-64 max-w-[82vw] h-full border-r border-white/10 bg-[#0B101B] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             {renderContent(true)}

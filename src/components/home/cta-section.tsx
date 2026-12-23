@@ -1,51 +1,59 @@
-import { Button } from "@/components/ui/button"
-import { ArrowRight, Check } from "lucide-react"
+import Link from "next/link"
+import { ArrowRight, Check, Sparkles } from "lucide-react"
 
 export function CTASection() {
   return (
-    <section className="relative overflow-hidden border-t border-border/30 py-20 sm:py-28">
+    <section className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-2xl bg-primary px-6 py-16 sm:px-16 sm:py-20 lg:px-24">
-          {/* Subtle texture */}
-          <div aria-hidden className="absolute inset-0 opacity-[0.06] bg-[radial-gradient(circle,rgba(255,255,255,0.4)_0.5px,transparent_0.5px)] bg-[length:24px_24px]" />
+        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#070B14] px-6 py-16 sm:px-16 sm:py-20 lg:px-24 text-white shadow-2xl">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[640px] rounded-full bg-gradient-to-r from-emerald-500/25 via-teal-400/20 to-indigo-500/25 blur-[100px]"
+          />
 
           <div className="relative z-10 mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl leading-[1.15]">
-              准备好提升
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 mb-5">
+              <Sparkles className="size-3.5" />
+              全链路跨境卖家工具站
+            </span>
+
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12]">
+              把繁琐的跨境日常
               <br />
-              跨境运营效率了吗？
+              <span className="bg-gradient-to-r from-emerald-300 to-indigo-300 bg-clip-text text-transparent">
+                全部交给 AI 跨境通
+              </span>
             </h2>
 
-            <p className="mt-5 text-base sm:text-lg text-primary-foreground/70 max-w-lg mx-auto leading-relaxed">
-              注册即可免费使用，体验 AI 带来的效率革命
+            <p className="mt-5 text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
+              商品图合规精修、广告 CSV 诊断、FBA 利润抛重、英文报价单、250-Byte 关键词与多模型 AI 创作，注册即可免费使用。
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-primary-foreground/60">
-              {["无需信用卡", "7 天免费试用", "随时取消"].map((feature) => (
-                <span key={feature} className="inline-flex items-center gap-1.5">
-                  <Check className="size-4 text-primary-foreground/40" />
-                  {feature}
-                </span>
-              ))}
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
+              {["本地工具零额度不限次", "支持自带 6 大 AI 密钥", "导出表格兼容 Excel & 亚马逊"].map(
+                (feature) => (
+                  <span key={feature} className="inline-flex items-center gap-1.5">
+                    <Check className="size-3.5 text-emerald-400" />
+                    {feature}
+                  </span>
+                )
+              )}
             </div>
 
-            <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button
-                size="lg"
-                className="h-12 px-8 text-base gap-2 w-full sm:w-auto bg-conversion text-conversion-foreground hover:bg-conversion/90 shadow-lg shadow-black/15 transition-all duration-300"
-                render={<a href="/register" />}
+            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <Link
+                href="/register"
+                className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-400 px-8 text-sm sm:text-base font-bold text-[#07110E] hover:bg-emerald-300 transition-colors shadow-xl shadow-emerald-400/20"
               >
-                免费开始使用
+                免费开启工作台
                 <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="h-12 px-8 text-base w-full sm:w-auto border-primary-foreground/25 text-primary-foreground hover:bg-primary-foreground/10 hover:border-primary-foreground/40 transition-all duration-300"
-                render={<a href="/login" />}
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-xl border border-white/15 bg-white/5 px-8 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition-colors"
               >
-                登录账户
-              </Button>
+                已有账号直接登录
+              </Link>
             </div>
           </div>
         </div>
