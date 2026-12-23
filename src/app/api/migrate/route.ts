@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
+import { isAdminEmail } from "@/lib/admin"
 
 const REQUIRED_COLUMNS: Record<string, { name: string; def: string }[]> = {
   GenerationRecord: [
@@ -32,6 +33,9 @@ export async function GET() {
   const session = await auth()
   if (!session?.user?.id) {
     return NextResponse.json({ error: "未授权" }, { status: 401 })
+  }
+  if (!isAdminEmail(session.user.email)) {
+    return NextResponse.json({ error: "仅管理员可执行数据库迁移" }, { status: 403 })
   }
 
   const results: Record<string, string> = {}

@@ -21,6 +21,10 @@ import {
   Sparkles,
   X,
   CornerDownLeft,
+  Wrench,
+  DollarSign,
+  KeyRound,
+  MessageSquareHeart,
 } from "lucide-react"
 import type { ComponentType } from "react"
 import { cn } from "@/lib/utils"
@@ -53,9 +57,13 @@ const commands: CommandItem[] = [
   { id: "batch", label: "批量生成", icon: Upload, href: "/dashboard/batch", keywords: ["batch", "bulk", "批量"], group: "create" },
 
   // Tools
-  { id: "competitor", label: "竞品分析", description: "对比竞品关键词缺口", icon: Swords, href: "/dashboard/competitor", keywords: ["competitor", "竞品", "分析"], group: "tool" },
-  { id: "quality", label: "质量检查", description: "Listing 合规性检测", icon: ShieldCheck, href: "/dashboard/quality", keywords: ["quality", "质量", "检查", "合规"], group: "tool" },
-  { id: "tax", label: "税务计算", description: "跨境税率查询", icon: Calculator, href: "/dashboard/tax", keywords: ["tax", "税", "税务", "vat"], group: "tool" },
+  { id: "tools-hub", label: "跨境工具箱总览 & 营销日历", description: "聚合所有卖家工具与全球大促节点倒计时", icon: Wrench, href: "/dashboard/tools", keywords: ["tools", "toolbox", "calendar", "工具", "日历", "黑五", "大促"], group: "tool" },
+  { id: "profit", label: "利润与定价计算器", description: "实时核算 FBA/独立站净利、ROI、保本 ACOS 与建议售价", icon: DollarSign, href: "/dashboard/profit", keywords: ["profit", "pricing", "fba", "roi", "acos", "利润", "定价", "计算器"], group: "tool" },
+  { id: "keywords", label: "关键词 & 250-Byte 工具箱", description: "Search Terms 250字节去重、词根词频、EPA违禁词扫描与AI拓词", icon: KeyRound, href: "/dashboard/keywords", keywords: ["keywords", "seo", "search terms", "250", "关键词", "词频", "违禁词"], group: "tool" },
+  { id: "support", label: "多语言客服与差评回复", description: "母语级差评挽回、退换协商与合规模板库", icon: MessageSquareHeart, href: "/dashboard/support", keywords: ["support", "reply", "review", "email", "客服", "差评", "邮件", "售后"], group: "tool" },
+  { id: "competitor", label: "竞品分析", description: "对比竞品关键词缺口并一键 AI 重写", icon: Swords, href: "/dashboard/competitor", keywords: ["competitor", "竞品", "分析"], group: "tool" },
+  { id: "quality", label: "质量检查", description: "Listing 合规性检测与 AI 一键修复", icon: ShieldCheck, href: "/dashboard/quality", keywords: ["quality", "质量", "检查", "合规"], group: "tool" },
+  { id: "tax", label: "税务计算", description: "12 国跨境关税、VAT 与落地成本测算", icon: Calculator, href: "/dashboard/tax", keywords: ["tax", "税", "税务", "vat"], group: "tool" },
 ]
 
 const groupLabels: Record<CommandItem["group"], string> = {

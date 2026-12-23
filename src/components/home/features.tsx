@@ -1,148 +1,155 @@
 import { ScrollAnimate } from "@/components/scroll-animate"
-import { FileText, ImageIcon, Languages, Sparkles, LayoutDashboard, History } from "lucide-react"
-
-const features = [
-  {
-    icon: FileText,
-    title: "智能文案生成",
-    description: "一键生成商品标题、要点描述、短描述和长描述，针对不同平台智能优化",
-    tags: ["标题优化", "要点描述", "SEO 文案"],
-    span: "lg:col-span-7",
-    size: "large" as const,
-  },
-  {
-    icon: ImageIcon,
-    title: "AI 商品图生成",
-    description: "自动生成专业商品主图和场景图，无需摄影棚和模特",
-    span: "lg:col-span-5",
-    size: "medium" as const,
-  },
-  {
-    icon: Languages,
-    title: "多语言适配",
-    description: "中、英、西语一键切换",
-    span: "",
-    size: "small" as const,
-  },
-  {
-    icon: Sparkles,
-    title: "多平台优化",
-    description: "Amazon · Shopify · TikTok",
-    span: "",
-    size: "small" as const,
-  },
-  {
-    icon: LayoutDashboard,
-    title: "项目化管理",
-    description: "以产品为单位管理所有生成内容，清晰有序，方便复用和迭代",
-    span: "",
-    size: "medium" as const,
-  },
-  {
-    icon: History,
-    title: "历史记录",
-    description: "搜索、筛选和收藏所有生成记录，方便复用和迭代优化",
-    span: "",
-    size: "medium" as const,
-  },
-]
+import {
+  FileText,
+  DollarSign,
+  KeyRound,
+  MessageSquareHeart,
+  Globe,
+  ShieldCheck,
+  CalendarDays,
+  Swords,
+} from "lucide-react"
 
 export function Features() {
   return (
-    <section id="features" className="relative overflow-hidden border-t border-border/30 py-20 sm:py-28">
+    <section
+      id="features"
+      className="relative overflow-hidden border-t border-border/30 py-20 sm:py-28"
+    >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollAnimate>
           <div className="mx-auto max-w-2xl text-center mb-16">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              强大而简洁的运营工具
+              不止于生成文案，更是全能跨境工具助手
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              从文案到图片，从生成到管理，全方位覆盖跨境运营需求
+              集 AI 内容创作、所见即所得前台预览、利润定价、关键词优化、合规修复与多语言客服于一体
             </p>
           </div>
         </ScrollAnimate>
 
-        {/* Row 1: Hero feature + secondary */}
+        {/* Row 1: Hero feature + Storefront Preview & Localization */}
         <div className="grid gap-px lg:grid-cols-12 rounded-2xl border border-border/50 bg-border/50 overflow-hidden mb-px">
-          {/* 智能文案生成 — hero card */}
           <ScrollAnimate className="lg:col-span-7">
             <div className="bg-card p-8 h-full">
               <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 mb-5">
                 <FileText className="size-6 text-primary" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">智能文案生成</h3>
+              <h3 className="text-xl font-semibold mb-3">
+                多模型 AI 内容引擎 & 平台前台实时预览
+              </h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-5 max-w-lg">
-                AI 一键生成高质量商品标题、要点描述、短描述和长描述，针对不同平台智能优化，持续提升转化率
+                自由切换 DeepSeek、OpenAI、Gemini、通义千问等 6 大模型引擎；一键生成 7 大平台 Listing 与商品视觉图，并实时预览 Amazon PDP、Google SERP 与 TikTok 移动端效果
               </p>
               <div className="flex flex-wrap gap-2 text-xs">
-                {["标题优化", "要点描述", "SEO 文案"].map((tag) => (
-                  <span key={tag} className="rounded-md bg-primary/8 px-2.5 py-1 text-primary font-medium">
-                    {tag}
-                  </span>
-                ))}
+                {["6 大 AI 引擎", "Amazon/Shopify/TikTok 预览", "多站点一键本地化"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md bg-primary/8 px-2.5 py-1 text-primary font-medium"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
               </div>
             </div>
           </ScrollAnimate>
 
-          {/* AI 商品图 */}
           <ScrollAnimate className="lg:col-span-5" delay={100}>
             <div className="bg-card p-8 h-full">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-platform-tiktok/10 mb-5">
-                <ImageIcon className="size-6 text-platform-tiktok" />
+              <div className="flex size-12 items-center justify-center rounded-xl bg-emerald-500/10 mb-5">
+                <DollarSign className="size-6 text-emerald-600 dark:text-emerald-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">AI 商品图生成</h3>
+              <h3 className="text-lg font-semibold mb-2">
+                跨境利润定价 & 12 国税务落地测算
+              </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                自动生成专业商品主图和场景图，无需摄影棚和模特
+                实时核算 FBA/独立站单件净利、ROI、保本 ACOS 与目标利润率反推建议售价，联动 12 国关税与 VAT 成本评估，选品定价心中有数
               </p>
             </div>
           </ScrollAnimate>
         </div>
 
-        {/* Row 2: Two small cards */}
-        <div className="grid gap-px grid-cols-2 rounded-2xl border border-border/50 bg-border/50 overflow-hidden mb-px">
-          <ScrollAnimate delay={200}>
+        {/* Row 2: Three core seller utilities */}
+        <div className="grid gap-px sm:grid-cols-3 rounded-2xl border border-border/50 bg-border/50 overflow-hidden mb-px">
+          <ScrollAnimate delay={150}>
             <div className="bg-card p-6 h-full">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-platform-shopify/10 mb-3">
-                <Languages className="size-5 text-platform-shopify" />
+              <div className="flex size-10 items-center justify-center rounded-lg bg-sky-500/10 mb-3">
+                <KeyRound className="size-5 text-sky-600 dark:text-sky-400" />
               </div>
-              <h3 className="font-semibold text-sm mb-1">多语言适配</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">中、英、西语一键切换</p>
-            </div>
-          </ScrollAnimate>
-
-          <ScrollAnimate delay={300}>
-            <div className="bg-card p-6 h-full">
-              <div className="flex size-10 items-center justify-center rounded-lg bg-platform-amazon/10 mb-3">
-                <Sparkles className="size-5 text-platform-amazon" />
-              </div>
-              <h3 className="font-semibold text-sm mb-1">多平台优化</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">Amazon · Shopify · TikTok</p>
-            </div>
-          </ScrollAnimate>
-        </div>
-
-        {/* Row 3: Two medium cards */}
-        <div className="grid gap-px sm:grid-cols-2 rounded-2xl border border-border/50 bg-border/50 overflow-hidden">
-          <ScrollAnimate delay={400}>
-            <div className="bg-card p-8 h-full">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-primary/10 mb-5">
-                <LayoutDashboard className="size-6 text-primary" />
-              </div>
-              <h3 className="text-lg font-semibold mb-2">项目化管理</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                以产品为单位管理所有生成内容，每个项目独立管理文案记录、图片版本和历史
+              <h3 className="font-semibold text-sm mb-1">
+                250-Byte Search Terms & 词频工具
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                UTF-8 精准字节计数、自动去重与 EPA/FDA 违禁词扫描，一键 AI 拓展长尾词与 PPC 否定词
               </p>
             </div>
           </ScrollAnimate>
 
-          <ScrollAnimate delay={500}>
-            <div className="bg-card p-8 h-full">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-platform-tiktok/10 mb-5">
-                <History className="size-6 text-platform-tiktok" />
+          <ScrollAnimate delay={220}>
+            <div className="bg-card p-6 h-full">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-rose-500/10 mb-3">
+                <MessageSquareHeart className="size-5 text-rose-600 dark:text-rose-400" />
               </div>
-              <h3 className="text-lg font-semibold mb-2">历史记录</h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                搜索、筛选和收藏所有生成记录，方便复用和迭代优化
+              <h3 className="font-semibold text-sm mb-1">
+                多语言客服与差评回复助手
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                粘贴买家消息或差评，生成母语级礼貌回复 + 中文对照翻译 + 平台合规避坑提醒
+              </p>
+            </div>
+          </ScrollAnimate>
+
+          <ScrollAnimate delay={290}>
+            <div className="bg-card p-6 h-full">
+              <div className="flex size-10 items-center justify-center rounded-lg bg-amber-500/10 mb-3">
+                <CalendarDays className="size-5 text-amber-600 dark:text-amber-400" />
+              </div>
+              <h3 className="font-semibold text-sm mb-1">
+                全球跨境营销节点日历
+              </h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Prime Day、黑五网一、返校季等大促实时倒计时与 FBA 入仓提醒，一键带入节日场景建项目
+              </p>
+            </div>
+          </ScrollAnimate>
+        </div>
+
+        {/* Row 3: AI Closed-Loop Optimization & Localization */}
+        <div className="grid gap-px sm:grid-cols-3 rounded-2xl border border-border/50 bg-border/50 overflow-hidden">
+          <ScrollAnimate delay={350}>
+            <div className="bg-card p-7 h-full">
+              <div className="flex size-11 items-center justify-center rounded-xl bg-teal-500/10 mb-4">
+                <ShieldCheck className="size-5 text-teal-600 dark:text-teal-400" />
+              </div>
+              <h3 className="text-base font-semibold mb-2">质检 → AI 一键合规修复</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                规则引擎检测违禁词、字数上限与关键词覆盖后，直接由 AI 原地重写生成合规新版本
+              </p>
+            </div>
+          </ScrollAnimate>
+
+          <ScrollAnimate delay={420}>
+            <div className="bg-card p-7 h-full">
+              <div className="flex size-11 items-center justify-center rounded-xl bg-platform-amazon/10 mb-4">
+                <Swords className="size-5 text-platform-amazon" />
+              </div>
+              <h3 className="text-base font-semibold mb-2">竞品诊断 → 一键融合反超</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                中英文混合分词对比竞品关键词缺口与卖点差异，一键吸收高价值词根重写标题与五点
+              </p>
+            </div>
+          </ScrollAnimate>
+
+          <ScrollAnimate delay={490}>
+            <div className="bg-card p-7 h-full">
+              <div className="flex size-11 items-center justify-center rounded-xl bg-platform-shopify/10 mb-4">
+                <Globe className="size-5 text-platform-shopify" />
+              </div>
+              <h3 className="text-base font-semibold mb-2">一键多站点本地化出海</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                将美国站 Listing 一键克隆并地道本地化至德/法/日/西语及多平台格式导出（TSV/CSV/MD）
               </p>
             </div>
           </ScrollAnimate>

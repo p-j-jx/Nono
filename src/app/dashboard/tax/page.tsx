@@ -36,7 +36,20 @@ type CalcResult = {
   report: string
 }
 
-const COUNTRIES = ["德国", "法国", "意大利", "西班牙", "荷兰", "比利时", "波兰", "英国"]
+const COUNTRIES = [
+  "德国",
+  "法国",
+  "意大利",
+  "西班牙",
+  "荷兰",
+  "比利时",
+  "波兰",
+  "英国",
+  "美国",
+  "加拿大",
+  "日本",
+  "澳大利亚",
+]
 const SHIPPING_MODES = [
   { value: "air", label: "空运", icon: Plane },
   { value: "sea", label: "海运", icon: Ship },

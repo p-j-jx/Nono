@@ -18,9 +18,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Eye, EyeOff, Loader2, Check, Ticket } from "lucide-react"
+import { Eye, EyeOff, Loader2, Check, Ticket, Zap, CheckCircle2, XCircle } from "lucide-react"
 import { toast } from "sonner"
 import { trackEvent } from "@/lib/posthog"
+import { AI_PROVIDER_LIST, getProviderConfig } from "@/lib/ai-providers"
 
 interface SettingsFormProps {
   initialApiKey: string
@@ -42,18 +43,27 @@ export function SettingsForm({
   monthlyQuota,
 }: SettingsFormProps) {
   const [apiKey, setApiKey] = useState(initialApiKey)
-  const [provider, setProvider] = useState(initialProvider)
+  const [provider, setProvider] = useState(initialProvider || "deepseek")
   const [imageApiKey, setImageApiKey] = useState(initialImageApiKey)
   const [name, setName] = useState(initialName)
   const [showKey, setShowKey] = useState(false)
   const [showImageKey, setShowImageKey] = useState(false)
   const [saving, setSaving] = useState(false)
   const [saved, setSaved] = useState(false)
+  const [savingImageKey, setSavingImageKey] = useState(false)
+  const [savedImageKey, setSavedImageKey] = useState(false)
+  const [testing, setTesting] = useState(false)
+  const [testResult, setTestResult] = useState<{
+    ok: boolean
+    message: string
+  } | null>(null)
   const [savingAccount, setSavingAccount] = useState(false)
   const [savedAccount, setSavedAccount] = useState(false)
   const [inviteCode, setInviteCode] = useState("")
   const [redeeming, setRedeeming] = useState(false)
   const [bonusQuota, setBonusQuota] = useState(initialBonusQuota)
+
+  const currentProvider = getProviderConfig(provider)
 
   async function handleSave() {
     setSaving(true)
@@ -63,7 +73,7 @@ export function SettingsForm({
       const res = await fetch("/api/user/settings", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ apiKey, apiKeyProvider: provider, imageApiKey }),
+        body: JSON.stringify({ apiKey, apiKeyProvider: provider }),
       })
 
       if (!res.ok) {
@@ -72,7 +82,7 @@ export function SettingsForm({
       }
 
       setSaved(true)
-      toast.success("设置已保存")
+      toast.success(`已保存 ${currentProvider.label} 配置`)
       setTimeout(() => setSaved(false), 2000)
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "保存失败")
@@ -81,8 +91,41 @@ export function SettingsForm({
     }
   }
 
+  async function handleTestConnection() {
+    if (!apiKey.trim()) {
+      toast.error("请先输入 API 密钥")
+      return
+    }
+    setTesting(true)
+    setTestResult(null)
+    try {
+      const res = await fetch("/api/user/settings/test", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ apiKey, apiKeyProvider: provider }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.ok) {
+        const msg = data.error || "连接失败"
+        setTestResult({ ok: false, message: msg })
+        toast.error(msg)
+      } else {
+        const msg = `连接成功 · 模型 ${data.model} · 延迟 ${data.latencyMs}ms`
+        setTestResult({ ok: true, message: msg })
+        toast.success(msg)
+      }
+    } catch {
+      const msg = "网络请求失败，请检查网络环境"
+      setTestResult({ ok: false, message: msg })
+      toast.error(msg)
+    } finally {
+      setTesting(false)
+    }
+  }
+
   async function handleClear() {
     setApiKey("")
+    setTestResult(null)
     setSaving(true)
 
     try {
@@ -99,6 +142,32 @@ export function SettingsForm({
       toast.error("清除失败")
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function handleSaveImageKey() {
+    setSavingImageKey(true)
+    setSavedImageKey(false)
+
+    try {
+      const res = await fetch("/api/user/settings", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ imageApiKey }),
+      })
+
+      if (!res.ok) {
+        const data = await res.json()
+        throw new Error(data.error || "保存失败")
+      }
+
+      setSavedImageKey(true)
+      toast.success("图片 API 密钥已保存")
+      setTimeout(() => setSavedImageKey(false), 2000)
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "保存失败")
+    } finally {
+      setSavingImageKey(false)
     }
   }
 
@@ -192,9 +261,9 @@ export function SettingsForm({
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">AI API 密钥</CardTitle>
+          <CardTitle className="text-lg">AI 模型引擎与 API 密钥</CardTitle>
           <CardDescription>
-            配置 AI 服务 API 密钥以启用真实内容生成。不配置时将使用模拟数据。
+            支持多模型服务商切换，所有文案生成、合规一键修复、多站点本地化与客服助手均使用此配置。
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -202,26 +271,39 @@ export function SettingsForm({
             <Label htmlFor="provider">API 提供商</Label>
             <Select
               value={provider}
-              onValueChange={(value) => value && setProvider(value)}
+              onValueChange={(value) => {
+                if (value) {
+                  setProvider(value)
+                  setTestResult(null)
+                }
+              }}
             >
               <SelectTrigger className="w-full">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="deepseek">DeepSeek</SelectItem>
+                {AI_PROVIDER_LIST.map((p) => (
+                  <SelectItem key={p.id} value={p.id}>
+                    {p.label}
+                  </SelectItem>
+                ))}
               </SelectContent>
             </Select>
             <p className="text-xs text-muted-foreground">
-              从{" "}
+              {currentProvider.description} · 默认均衡模型{" "}
+              <code className="rounded bg-muted px-1 py-0.5 font-mono text-[11px]">
+                {currentProvider.models.balanced}
+              </code>
+              ，从{" "}
               <a
-                href="https://platform.deepseek.com/api_keys"
+                href={currentProvider.docsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-primary hover:underline"
               >
-                platform.deepseek.com
+                {currentProvider.docsLabel}
               </a>{" "}
-              获取你的 API 密钥
+              获取密钥
             </p>
           </div>
 
@@ -232,8 +314,11 @@ export function SettingsForm({
                 id="apiKey"
                 type={showKey ? "text" : "password"}
                 value={apiKey}
-                onChange={(e) => setApiKey(e.target.value)}
-                placeholder="sk-..."
+                onChange={(e) => {
+                  setApiKey(e.target.value)
+                  setTestResult(null)
+                }}
+                placeholder={currentProvider.keyPlaceholder}
                 className="pr-10 font-mono text-sm"
               />
               <Button
@@ -253,20 +338,51 @@ export function SettingsForm({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 pt-2">
+          {testResult && (
+            <div
+              className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs ${
+                testResult.ok
+                  ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/50 dark:bg-emerald-950/30 dark:text-emerald-300"
+                  : "border-red-200 bg-red-50 text-red-700 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-300"
+              }`}
+            >
+              {testResult.ok ? (
+                <CheckCircle2 className="size-4 shrink-0" />
+              ) : (
+                <XCircle className="size-4 shrink-0" />
+              )}
+              <span>{testResult.message}</span>
+            </div>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2.5 pt-2">
             <Button onClick={handleSave} disabled={saving} className="gap-2">
               {saving ? (
                 <Loader2 className="size-4 animate-spin" />
               ) : saved ? (
                 <Check className="size-4" />
               ) : null}
-              {saving ? "保存中..." : saved ? "已保存" : "保存"}
+              {saving ? "保存中..." : saved ? "已保存" : "保存配置"}
+            </Button>
+            <Button
+              variant="outline"
+              onClick={handleTestConnection}
+              disabled={testing || !apiKey.trim()}
+              className="gap-1.5"
+            >
+              {testing ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : (
+                <Zap className="size-4" />
+              )}
+              {testing ? "测试中..." : "测试连接"}
             </Button>
             {apiKey && (
               <Button
-                variant="outline"
+                variant="ghost"
                 onClick={handleClear}
                 disabled={saving}
+                className="text-muted-foreground hover:text-destructive"
               >
                 清除密钥
               </Button>
@@ -313,13 +429,28 @@ export function SettingsForm({
               支持兼容 OpenAI Images API 的服务商。不配置时将使用服务器环境变量中的密钥。
             </p>
           </div>
+          <div className="flex items-center gap-2.5 pt-1">
+            <Button
+              onClick={handleSaveImageKey}
+              disabled={savingImageKey}
+              variant="outline"
+              className="gap-2"
+            >
+              {savingImageKey ? (
+                <Loader2 className="size-4 animate-spin" />
+              ) : savedImageKey ? (
+                <Check className="size-4" />
+              ) : null}
+              {savingImageKey ? "保存中..." : savedImageKey ? "已保存" : "保存图片密钥"}
+            </Button>
+          </div>
         </CardContent>
       </Card>
 
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-lg">
-            <Ticket className="size-5 text-violet-500" />
+            <Ticket className="size-5 text-primary" />
             邀请码兑换
           </CardTitle>
           <CardDescription>
@@ -367,10 +498,10 @@ export function SettingsForm({
         </CardHeader>
         <CardContent>
           <ul className="space-y-2 text-sm text-muted-foreground list-disc list-inside">
-            <li>密钥仅存储在数据库中，仅用于调用 AI 服务</li>
-            <li>如不配置，系统将使用模拟数据展示功能</li>
-            <li>也可在服务器 .env 文件中配置 DEEPSEEK_API_KEY 作为全局密钥</li>
-            <li>用户配置的密钥优先级高于环境变量</li>
+            <li>支持 DeepSeek、OpenAI、Google Gemini、通义千问、硅基流动与 OpenRouter</li>
+            <li>可在项目管理中选择生成强度（快速/均衡/质量优先），自动匹配对应档位模型</li>
+            <li>修改账户昵称与保存图片密钥彼此独立，互不覆盖</li>
+            <li>用户配置的密钥优先级高于服务器全局环境变量</li>
           </ul>
         </CardContent>
       </Card>

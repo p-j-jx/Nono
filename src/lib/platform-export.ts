@@ -9,7 +9,13 @@ import type { GenerationRecord } from "@/types"
 
 // ─── Types ─────────────────────────────────────────────────────
 
-export type ExportFormat = "amazon-tsv" | "shopify-csv" | "generic-txt"
+export type ExportFormat =
+  | "amazon-tsv"
+  | "shopify-csv"
+  | "tiktok-csv"
+  | "ebay-csv"
+  | "markdown-doc"
+  | "generic-txt"
 
 export type ExportResult = {
   filename: string
@@ -199,6 +205,105 @@ function exportGenericTXT(
   }
 }
 
+// ─── TikTok Shop CSV ──────────────────────────────────────────
+
+function exportTikTokCSV(
+  productName: string,
+  records: GenerationRecord[],
+  meta: { brandName?: string; keywords?: string }
+): ExportResult {
+  const cm = buildContentMap(records)
+  const headers = [
+    "Product Name",
+    "Brand",
+    "Short Description",
+    "Product Description",
+    "Marketing Hook / Ad Copy",
+    "Hashtags / Keywords",
+  ]
+  const values = [
+    csvEscape(cm.title || productName),
+    csvEscape(meta.brandName || ""),
+    csvEscape(cm.shortDesc || ""),
+    csvEscape(cm.longDesc || cm.bulletPoints || cm.shortDesc || ""),
+    csvEscape(cm.adCopy || ""),
+    csvEscape(meta.keywords || cm.seoKeywords || ""),
+  ]
+  return {
+    filename: `${productName}-tiktok-shop.csv`,
+    mimeType: "text/csv;charset=utf-8",
+    content: headers.join(",") + "\n" + values.join(",") + "\n",
+  }
+}
+
+// ─── eBay CSV ─────────────────────────────────────────────────
+
+function exportEbayCSV(
+  productName: string,
+  records: GenerationRecord[],
+  meta: { brandName?: string; keywords?: string }
+): ExportResult {
+  const cm = buildContentMap(records)
+  const headers = ["Action", "Title", "Brand", "Description", "Keywords"]
+  const descriptionParts = [cm.shortDesc, cm.bulletPoints, cm.longDesc].filter(Boolean)
+  const values = [
+    "Add",
+    csvEscape((cm.title || productName).slice(0, 80)),
+    csvEscape(meta.brandName || ""),
+    csvEscape(descriptionParts.join("\n\n")),
+    csvEscape(meta.keywords || cm.seoKeywords || ""),
+  ]
+  return {
+    filename: `${productName}-ebay-listing.csv`,
+    mimeType: "text/csv;charset=utf-8",
+    content: headers.join(",") + "\n" + values.join(",") + "\n",
+  }
+}
+
+// ─── Markdown Full Operating Doc ──────────────────────────────
+
+function exportMarkdownDoc(
+  productName: string,
+  records: GenerationRecord[],
+  meta: { brandName?: string; keywords?: string; platform?: string }
+): ExportResult {
+  const cm = buildContentMap(records)
+  const sections: string[] = [
+    `# ${productName} — 跨境运营完整 Listing 文档`,
+    "",
+    `- **目标平台**：${meta.platform || "通用"}`,
+    `- **品牌名称**：${meta.brandName || "未指定"}`,
+    `- **导出时间**：${new Date().toLocaleString("zh-CN")}`,
+    "",
+    "---",
+    "",
+  ]
+
+  const order: Array<[string, string]> = [
+    ["title", "商品标题 (Title)"],
+    ["bulletPoints", "五点卖点 (Bullet Points)"],
+    ["shortDesc", "短描述 / Meta Description"],
+    ["longDesc", "长描述 / A+ 详情文案"],
+    ["adCopy", "广告与种草文案"],
+    ["seoKeywords", "SEO / Backend 关键词"],
+    ["brandStory", "品牌故事"],
+    ["mainImage", "商品主图 AI Prompt"],
+    ["sceneImage", "场景图 AI Prompt"],
+  ]
+
+  for (const [key, label] of order) {
+    if (cm[key]) {
+      sections.push(`## ${label}`, "", cm[key], "")
+    }
+  }
+
+  return {
+    filename: `${productName}-运营文档.md`,
+    mimeType: "text/markdown;charset=utf-8",
+    content: sections.join("\n"),
+  }
+}
+
 // ─── Main export function ──────────────────────────────────────
 
 export function exportForPlatform(
@@ -221,6 +326,12 @@ export function exportForPlatform(
       return exportAmazonTSV(productName, sorted, meta)
     case "shopify-csv":
       return exportShopifyCSV(productName, sorted, meta)
+    case "tiktok-csv":
+      return exportTikTokCSV(productName, sorted, meta)
+    case "ebay-csv":
+      return exportEbayCSV(productName, sorted, meta)
+    case "markdown-doc":
+      return exportMarkdownDoc(productName, sorted, meta)
     case "generic-txt":
       return exportGenericTXT(productName, sorted, meta)
     default:
@@ -265,6 +376,28 @@ export function getAvailableFormats(platform: string): Array<{
       desc: "可直接导入 Shopify 后台的产品 CSV 格式",
     })
   }
+
+  if (platform === "tiktok") {
+    formats.push({
+      format: "tiktok-csv",
+      label: "TikTok Shop 商品 CSV",
+      desc: "包含标题、种草钩子与标签的 TikTok 商品表",
+    })
+  }
+
+  if (platform === "ebay") {
+    formats.push({
+      format: "ebay-csv",
+      label: "eBay Listing CSV",
+      desc: "符合 eBay 80 字符标题限制的上传表格",
+    })
+  }
+
+  formats.push({
+    format: "markdown-doc",
+    label: "完整运营文档 (Markdown)",
+    desc: "结构化汇总文案与生图 Prompt，方便团队评审与归档",
+  })
 
   // Always available
   formats.push({

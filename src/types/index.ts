@@ -217,6 +217,15 @@ export const generationTypeConfig = [
     borderColor: "border-indigo-200/50 dark:border-indigo-800/30",
   },
   {
+    key: "brandStory",
+    label: "品牌故事",
+    desc: "生成有温度的品牌理念与故事",
+    iconName: "Sparkles" as const,
+    gradient: "from-teal-500/20 to-teal-600/5",
+    iconColor: "text-teal-600 dark:text-teal-400",
+    borderColor: "border-teal-200/50 dark:border-teal-800/30",
+  },
+  {
     key: "mainImage",
     label: "商品主图",
     desc: "生成产品主图提示词",
@@ -307,6 +316,12 @@ export const contentTypeInfo: Record<
     label: "SEO关键词",
     color: "text-indigo-600 dark:text-indigo-400",
     bgColor: "bg-indigo-50 dark:bg-indigo-950/30",
+    type: "copy",
+  },
+  brandStory: {
+    label: "品牌故事",
+    color: "text-teal-600 dark:text-teal-400",
+    bgColor: "bg-teal-50 dark:bg-teal-950/30",
     type: "copy",
   },
   mainImage: {
