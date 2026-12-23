@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useMemo, useRef } from "react"
+import { usePathname, useRouter } from "next/navigation"
 import {
   BarChart3,
   Upload,
@@ -26,6 +27,9 @@ import {
 type FilterMode = "all" | "bleeder" | "winner" | "high_acos"
 
 export default function AdsAnalyzerPage() {
+  const pathname = usePathname()
+  const router = useRouter()
+  const isPublicTools = pathname.startsWith("/tools")
   const fileRef = useRef<HTMLInputElement>(null)
   const [rawCsv, setRawCsv] = useState("")
   const [fileName, setFileName] = useState<string | null>(null)
@@ -69,6 +73,11 @@ export default function AdsAnalyzerPage() {
 
   function sendReportToCopilot() {
     if (!analysis) return
+    if (isPublicTools) {
+      toast.info("AI 副驾驶深度诊断需要登录后使用，正在前往登录…")
+      router.push("/login?callbackUrl=/dashboard/ads-analyzer")
+      return
+    }
     const bleeders = analysis.rows
       .filter((r) => r.verdict === "bleeder")
       .slice(0, 6)

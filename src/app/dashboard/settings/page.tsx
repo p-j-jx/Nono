@@ -2,6 +2,7 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/db/prisma"
 import { redirect } from "next/navigation"
 import { MONTHLY_QUOTA } from "@/lib/quota"
+import { decryptSecret } from "@/lib/crypto"
 import { SettingsForm } from "./settings-form"
 
 export default async function SettingsPage() {
@@ -36,9 +37,9 @@ export default async function SettingsPage() {
       </div>
 
       <SettingsForm
-        initialApiKey={user?.apiKey || ""}
+        initialApiKey={decryptSecret(user?.apiKey) || ""}
         initialProvider={user?.apiKeyProvider || "deepseek"}
-        initialImageApiKey={user?.imageApiKey || ""}
+        initialImageApiKey={decryptSecret(user?.imageApiKey) || ""}
         initialName={user?.name || ""}
         email={user?.email || ""}
         bonusQuota={user?.bonusQuota ?? 0}

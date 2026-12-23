@@ -1,5 +1,6 @@
 import OpenAI from "openai"
 import { prisma } from "@/db/prisma"
+import { decryptSecret } from "@/lib/crypto"
 import {
   AI_PROVIDERS,
   getProviderConfig,
@@ -53,14 +54,16 @@ export async function resolveUserAIClient(
     select: { apiKey: true, apiKeyProvider: true, imageApiKey: true },
   })
 
-  const imageApiKey = user?.imageApiKey || process.env.OPENAI_API_KEY || null
+  const decryptedImageKey = decryptSecret(user?.imageApiKey)
+  const decryptedApiKey = decryptSecret(user?.apiKey)
+  const imageApiKey = decryptedImageKey || process.env.OPENAI_API_KEY || null
 
-  if (user?.apiKey) {
-    const provider = getProviderConfig(user.apiKeyProvider)
+  if (decryptedApiKey) {
+    const provider = getProviderConfig(user?.apiKeyProvider)
     return {
-      client: createOpenAIClient(user.apiKey, provider),
+      client: createOpenAIClient(decryptedApiKey, provider),
       provider,
-      apiKey: user.apiKey,
+      apiKey: decryptedApiKey,
       imageApiKey,
       source: "user",
     }

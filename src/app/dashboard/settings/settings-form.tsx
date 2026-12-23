@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { Eye, EyeOff, Loader2, Check, Ticket, Zap, CheckCircle2, XCircle } from "lucide-react"
+import { Eye, EyeOff, Loader2, Check, Ticket, Zap, CheckCircle2, XCircle, Lock } from "lucide-react"
 import { toast } from "sonner"
 import { trackEvent } from "@/lib/posthog"
 import { AI_PROVIDER_LIST, getProviderConfig } from "@/lib/ai-providers"
@@ -62,6 +62,10 @@ export function SettingsForm({
   const [inviteCode, setInviteCode] = useState("")
   const [redeeming, setRedeeming] = useState(false)
   const [bonusQuota, setBonusQuota] = useState(initialBonusQuota)
+  const [currentPassword, setCurrentPassword] = useState("")
+  const [newPassword, setNewPassword] = useState("")
+  const [confirmNewPassword, setConfirmNewPassword] = useState("")
+  const [savingPassword, setSavingPassword] = useState(false)
 
   const currentProvider = getProviderConfig(provider)
 
@@ -194,6 +198,39 @@ export function SettingsForm({
       toast.error(err instanceof Error ? err.message : "保存失败")
     } finally {
       setSavingAccount(false)
+    }
+  }
+
+  async function handleChangePassword() {
+    if (!currentPassword || !newPassword) {
+      toast.error("请填写当前密码与新密码")
+      return
+    }
+    if (newPassword.length < 8) {
+      toast.error("新密码至少需要 8 个字符")
+      return
+    }
+    if (newPassword !== confirmNewPassword) {
+      toast.error("两次输入的新密码不一致")
+      return
+    }
+    setSavingPassword(true)
+    try {
+      const res = await fetch("/api/user/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ currentPassword, newPassword }),
+      })
+      const data = await res.json()
+      if (!res.ok) throw new Error(data.error || "修改失败")
+      setCurrentPassword("")
+      setNewPassword("")
+      setConfirmNewPassword("")
+      toast.success("密码已安全更新")
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "修改失败")
+    } finally {
+      setSavingPassword(false)
     }
   }
 
@@ -493,15 +530,71 @@ export function SettingsForm({
 
       <Card>
         <CardHeader>
-          <CardTitle className="text-lg">关于 API 密钥</CardTitle>
-          <CardDescription>密钥安全与优先级说明</CardDescription>
+          <CardTitle className="flex items-center gap-2 text-lg">
+            <Lock className="size-4 text-primary" />
+            账户安全 · 修改密码
+          </CardTitle>
+          <CardDescription>定期更新密码以保护你的跨境项目与 API 密钥安全</CardDescription>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="space-y-2">
+            <Label htmlFor="currentPassword">当前密码</Label>
+            <Input
+              id="currentPassword"
+              type="password"
+              value={currentPassword}
+              onChange={(e) => setCurrentPassword(e.target.value)}
+              placeholder="输入当前登录密码"
+              autoComplete="current-password"
+            />
+          </div>
+          <div className="grid sm:grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="newPassword">新密码（至少 8 位）</Label>
+              <Input
+                id="newPassword"
+                type="password"
+                value={newPassword}
+                onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="至少 8 个字符"
+                autoComplete="new-password"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="confirmNewPassword">确认新密码</Label>
+              <Input
+                id="confirmNewPassword"
+                type="password"
+                value={confirmNewPassword}
+                onChange={(e) => setConfirmNewPassword(e.target.value)}
+                placeholder="再次输入新密码"
+                autoComplete="new-password"
+              />
+            </div>
+          </div>
+          <Button
+            variant="outline"
+            onClick={handleChangePassword}
+            disabled={savingPassword}
+            className="gap-2"
+          >
+            {savingPassword && <Loader2 className="size-4 animate-spin" />}
+            {savingPassword ? "更新中..." : "更新密码"}
+          </Button>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle className="text-lg">关于 API 密钥安全</CardTitle>
+          <CardDescription>AES-256-GCM 加密存储与优先级说明</CardDescription>
         </CardHeader>
         <CardContent>
           <ul className="space-y-2 text-sm text-muted-foreground list-disc list-inside">
+            <li>所有用户配置的 API 密钥均通过服务端 <strong>AES-256-GCM</strong> 加密落库，不明文存放</li>
             <li>支持 DeepSeek、OpenAI、Google Gemini、通义千问、硅基流动与 OpenRouter</li>
             <li>可在项目管理中选择生成强度（快速/均衡/质量优先），自动匹配对应档位模型</li>
             <li>修改账户昵称与保存图片密钥彼此独立，互不覆盖</li>
-            <li>用户配置的密钥优先级高于服务器全局环境变量</li>
           </ul>
         </CardContent>
       </Card>

@@ -8,7 +8,8 @@ import { useSession } from "next-auth/react"
 import { Button, buttonVariants } from "@/components/ui/button"
 
 const navLinks = [
-  { label: "硬核工具矩阵", href: "/#features" },
+  { label: "免费工具箱", href: "/tools" },
+  { label: "核心能力", href: "/#features" },
   { label: "平台生态", href: "/#platforms" },
   { label: "常见问题", href: "/#faq" },
 ]

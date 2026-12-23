@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   Box,
   Plane,
@@ -18,6 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ScenarioBar } from "@/components/tools/scenario-bar"
 import {
   evaluateFbaTier,
   calculateFreightAndCartons,
@@ -40,6 +42,8 @@ const INITIAL_INPUT: LogisticsInput = {
 }
 
 export default function LogisticsCalculatorPage() {
+  const pathname = usePathname()
+  const isPublicTools = pathname.startsWith("/tools")
   const [input, setInput] = useState<LogisticsInput>(INITIAL_INPUT)
 
   const fba = useMemo(() => evaluateFbaTier(input), [input])
@@ -124,6 +128,13 @@ export default function LogisticsCalculatorPage() {
           </Button>
         </div>
       </div>
+
+      <ScenarioBar
+        storageKey="logistics-v1"
+        currentData={input}
+        onLoadData={(saved) => setInput(saved)}
+        placeholder="存为箱规方案（如：咖啡机 24件/箱）"
+      />
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Inputs */}
@@ -294,7 +305,7 @@ export default function LogisticsCalculatorPage() {
                   </CardDescription>
                 </div>
                 <Link
-                  href={`/dashboard/profit?fba=${fba.estimatedFbaFeeUsd}`}
+                  href={`${isPublicTools ? "/tools" : "/dashboard"}/profit?fba=${fba.estimatedFbaFeeUsd}`}
                   className="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2.5 py-1.5 text-xs font-semibold text-primary hover:bg-primary/15 transition-colors shrink-0"
                 >
                   <DollarSign className="size-3.5" />
