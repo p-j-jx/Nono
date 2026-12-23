@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
 import { prisma } from "@/db/prisma"
-import { AI_PROVIDERS } from "@/lib/ai-client"
+import { AI_PROVIDERS } from "@/lib/ai-providers"
+import { encryptSecret } from "@/lib/crypto"
 
 export async function PUT(req: Request) {
   const session = await auth()
@@ -22,7 +23,10 @@ export async function PUT(req: Request) {
     const data: Record<string, unknown> = {}
 
     if (apiKey !== undefined) {
-      data.apiKey = typeof apiKey === "string" && apiKey.trim() ? apiKey.trim() : null
+      data.apiKey =
+        typeof apiKey === "string" && apiKey.trim()
+          ? encryptSecret(apiKey.trim())
+          : null
     }
     if (apiKeyProvider !== undefined) {
       data.apiKeyProvider =
@@ -31,7 +35,7 @@ export async function PUT(req: Request) {
     if (imageApiKey !== undefined) {
       data.imageApiKey =
         typeof imageApiKey === "string" && imageApiKey.trim()
-          ? imageApiKey.trim()
+          ? encryptSecret(imageApiKey.trim())
           : null
     }
     if (name !== undefined) {

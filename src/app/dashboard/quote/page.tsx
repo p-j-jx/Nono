@@ -13,6 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ScenarioBar } from "@/components/tools/scenario-bar"
 import { toast } from "sonner"
 
 type QuoteItem = {
@@ -178,6 +179,31 @@ export default function QuoteGeneratorPage() {
           </Button>
         </div>
       </div>
+
+      <ScenarioBar
+        storageKey="quote-v1"
+        currentData={{
+          currency,
+          incoterm,
+          sellerName,
+          buyerName,
+          paymentTerms,
+          leadTime,
+          freightForeign,
+          items,
+        }}
+        onLoadData={(saved) => {
+          if (saved.currency) setCurrency(saved.currency)
+          if (saved.incoterm) setIncoterm(saved.incoterm)
+          if (saved.sellerName) setSellerName(saved.sellerName)
+          if (saved.buyerName) setBuyerName(saved.buyerName)
+          if (saved.paymentTerms) setPaymentTerms(saved.paymentTerms)
+          if (saved.leadTime) setLeadTime(saved.leadTime)
+          if (typeof saved.freightForeign === "number") setFreightForeign(saved.freightForeign)
+          if (Array.isArray(saved.items) && saved.items.length > 0) setItems(saved.items)
+        }}
+        placeholder="存为报价单模板（如：美国大客户 500pcs FOB）"
+      />
 
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Left: Editor (hidden when printing) */}

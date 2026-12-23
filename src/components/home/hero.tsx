@@ -75,18 +75,18 @@ export function Hero() {
 
           <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <Link
-              href="/dashboard"
+              href="/tools"
               className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-400 px-8 text-sm sm:text-base font-bold text-[#07110E] hover:bg-emerald-300 transition-all shadow-xl shadow-emerald-400/20"
             >
               <Sparkles className="size-4" />
-              立即进入旗舰工作台
+              免登录直接用 6 大免费工具
               <ArrowRight className="size-4" />
             </Link>
             <Link
-              href="/register"
+              href="/dashboard"
               className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-7 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition-colors"
             >
-              免费注册账号
+              进入完整 AI 工作台
             </Link>
           </div>
         </div>
@@ -154,10 +154,10 @@ export function Hero() {
                       纯本地大数据引擎自动解析 Search Term Report：实时算出整体 ACOS / ROAS / CVR，一键筛出「高花费零转化流血词」与「高转化低 ACOS 黄金出单词」，直接导出表格回传亚马逊后台。
                     </p>
                     <Link
-                      href="/dashboard/ads-analyzer"
+                      href="/tools/ads-analyzer"
                       className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 hover:text-emerald-300"
                     >
-                      打开广告报表诊断仪 <ArrowRight className="size-3.5" />
+                      免登录打开广告报表诊断仪 <ArrowRight className="size-3.5" />
                     </Link>
                   </div>
                   <div className="md:col-span-7 space-y-3">

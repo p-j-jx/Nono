@@ -3,29 +3,29 @@ import Link from "next/link"
 
 const footerLinks = [
   {
-    title: "硬核工具",
+    title: "免登录免费工具",
     links: [
-      { label: "商品图合规精修工坊", href: "/dashboard/image-studio" },
-      { label: "Amazon 广告 CSV 诊断", href: "/dashboard/ads-analyzer" },
-      { label: "利润定价 & FBA 抛重", href: "/dashboard/profit" },
-      { label: "实时汇率英文报价单", href: "/dashboard/quote" },
+      { label: "商品图合规精修工坊", href: "/tools/image-studio" },
+      { label: "Amazon 广告 CSV 诊断", href: "/tools/ads-analyzer" },
+      { label: "利润定价 & FBA 抛重", href: "/tools/profit" },
+      { label: "实时汇率英文报价单", href: "/tools/quote" },
     ],
   },
   {
     title: "AI 运营引擎",
     links: [
       { label: "多平台 Listing 创作", href: "/dashboard/new" },
-      { label: "关键词 250-Byte 工具", href: "/dashboard/keywords" },
+      { label: "250-Byte 关键词工具", href: "/tools/keywords" },
       { label: "TikTok 短视频分镜", href: "/dashboard/video-script" },
       { label: "多语言客服回复助手", href: "/dashboard/support" },
     ],
   },
   {
-    title: "账户与支持",
+    title: "协议与支持",
     links: [
-      { label: "免费注册", href: "/register" },
-      { label: "立即登录", href: "/login" },
-      { label: "常见问题", href: "/#faq" },
+      { label: "免费注册 / 登录", href: "/register" },
+      { label: "隐私政策", href: "/privacy" },
+      { label: "服务条款", href: "/terms" },
       { label: "联系我们", href: "mailto:hello@ai-cea.com" },
     ],
   },

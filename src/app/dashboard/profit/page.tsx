@@ -17,6 +17,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { ScenarioBar } from "@/components/tools/scenario-bar"
 import {
   CURRENCIES,
   PLATFORM_PRESETS,
@@ -214,6 +215,14 @@ function ProfitCalculatorInner() {
       </div>
 
       {/* Platform quick presets */}
+      <ScenarioBar
+        storageKey="profit-v1"
+        currentData={input}
+        onLoadData={(saved) => setInput(saved)}
+        placeholder="存为 SKU 利润方案（如：耳机美亚 $49.99）"
+        skipAutoRestore={Boolean(fbaParam)}
+      />
+
       <div className="mb-6 flex flex-wrap gap-2">
         {PLATFORM_PRESETS.map((p) => (
           <button
