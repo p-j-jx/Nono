@@ -25,6 +25,8 @@ import {
   DollarSign,
   KeyRound,
   MessageSquareHeart,
+  Clapperboard,
+  Box,
 } from "lucide-react"
 import type { ComponentType } from "react"
 import { cn } from "@/lib/utils"
@@ -59,6 +61,8 @@ const commands: CommandItem[] = [
   // Tools
   { id: "tools-hub", label: "跨境工具箱总览 & 营销日历", description: "聚合所有卖家工具与全球大促节点倒计时", icon: Wrench, href: "/dashboard/tools", keywords: ["tools", "toolbox", "calendar", "工具", "日历", "黑五", "大促"], group: "tool" },
   { id: "profit", label: "利润与定价计算器", description: "实时核算 FBA/独立站净利、ROI、保本 ACOS 与建议售价", icon: DollarSign, href: "/dashboard/profit", keywords: ["profit", "pricing", "fba", "roi", "acos", "利润", "定价", "计算器"], group: "tool" },
+  { id: "logistics", label: "FBA 尺寸与抛重装箱计算器", description: "判定 Amazon US FBA 尺寸分段、快递空运抛重与装柜数", icon: Box, href: "/dashboard/logistics", keywords: ["fba", "logistics", "cbm", "weight", "carton", "抛重", "体积重", "装箱", "物流"], group: "tool" },
+  { id: "video-script", label: "TikTok / Reels 短视频分镜脚本", description: "一键生成 3 秒黄金钩子、分镜镜头与多语言口播台词", icon: Clapperboard, href: "/dashboard/video-script", keywords: ["tiktok", "video", "script", "reels", "短视频", "分镜", "脚本", "带货"], group: "tool" },
   { id: "keywords", label: "关键词 & 250-Byte 工具箱", description: "Search Terms 250字节去重、词根词频、EPA违禁词扫描与AI拓词", icon: KeyRound, href: "/dashboard/keywords", keywords: ["keywords", "seo", "search terms", "250", "关键词", "词频", "违禁词"], group: "tool" },
   { id: "support", label: "多语言客服与差评回复", description: "母语级差评挽回、退换协商与合规模板库", icon: MessageSquareHeart, href: "/dashboard/support", keywords: ["support", "reply", "review", "email", "客服", "差评", "邮件", "售后"], group: "tool" },
   { id: "competitor", label: "竞品分析", description: "对比竞品关键词缺口并一键 AI 重写", icon: Swords, href: "/dashboard/competitor", keywords: ["competitor", "竞品", "分析"], group: "tool" },

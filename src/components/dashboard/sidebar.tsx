@@ -25,6 +25,8 @@ import {
   DollarSign,
   KeyRound,
   MessageSquareHeart,
+  Clapperboard,
+  Box,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
@@ -50,7 +52,9 @@ const navSections = [
     items: [
       { label: "工具箱总览", href: "/dashboard/tools", icon: Wrench },
       { label: "利润与定价", href: "/dashboard/profit", icon: DollarSign },
+      { label: "FBA 抛重装箱", href: "/dashboard/logistics", icon: Box },
       { label: "关键词工具", href: "/dashboard/keywords", icon: KeyRound },
+      { label: "短视频分镜", href: "/dashboard/video-script", icon: Clapperboard },
       { label: "客服与差评回复", href: "/dashboard/support", icon: MessageSquareHeart },
     ],
   },

@@ -113,8 +113,15 @@ const outputs: Record<
 
 export function OutputShowcase() {
   const [active, setActive] = useState<PlatformKey>("amazon")
+  const [copied, setCopied] = useState(false)
   const current = outputs[active]
   const platform = platforms.find((p) => p.key === active)!
+
+  function handleCopyTitle() {
+    navigator.clipboard.writeText(current.title)
+    setCopied(true)
+    setTimeout(() => setCopied(false), 1800)
+  }
 
   return (
     <section className="relative border-t border-border/30 py-20 sm:py-28">
@@ -229,11 +236,16 @@ export function OutputShowcase() {
                       </span>
                       <button
                         type="button"
-                        className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors"
+                        onClick={handleCopyTitle}
+                        className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
                         aria-label="复制"
                       >
-                        <Copy className="size-3" />
-                        复制
+                        {copied ? (
+                          <Check className="size-3 text-emerald-500" />
+                        ) : (
+                          <Copy className="size-3" />
+                        )}
+                        {copied ? "已复制" : "复制"}
                       </button>
                     </div>
                     <div className="rounded-lg bg-muted/40 border border-border/40 p-4">
