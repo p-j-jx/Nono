@@ -21,7 +21,16 @@
 
 ---
 
-## ✨ 核心功能（V2.0 全能跨境工具助手）
+## ✨ 核心功能（V3.0 全能跨境工具助手 + AI 副驾驶）
+
+### 🤖 全局流式 AI 跨境副驾驶（Sidekick · `⌘J`）
+在工作台任意页面随时唤起流式对话副驾驶，实时解答 Amazon PPC 降 ACOS、德国/欧盟 EPR 合规、TikTok 爆款钩子、海外差评回复等实战难题，内置一键快捷提问模板。
+
+### 🎬 TikTok / Reels 短视频带货分镜脚本工作室
+一键生成包含 **3 组备选 3 秒黄金钩子、逐秒时间轴分镜表、画面运镜指导、母语口播台词、中文对照翻译、BGM 与爆款 Hashtag** 的实拍脚本。
+
+### 📦 FBA 尺寸分段 & 国际头程抛重/装箱计算器（零额度 · 实时）
+支持公制 (`cm/kg`) / 英制 (`in/lb`) 一键换算，自动判定 Amazon US FBA 尺寸档位与预估尾程费，实时计算国际快递 (÷5000) / 空派 (÷6000) 抛重、海运 CBM 方数、50 lb 超重与 63.5cm 超长预警以及 20GP/40GP/40HQ 装柜数。
 
 ### 🎯 多平台文案生成 & 6 大 AI 引擎自由切换
 支持 **DeepSeek / OpenAI / Google Gemini / 通义千问 / 硅基流动 / OpenRouter**，支持在线一键测试连接。针对 Amazon、Shopify、TikTok Shop、eBay、Etsy、Walmart、AliExpress 7 大平台优化，支持**一键多站点本地化出海**与**平台前台所见即所得预览（Amazon PDP / Google SERP / TikTok 移动端）**。
