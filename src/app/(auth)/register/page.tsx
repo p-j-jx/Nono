@@ -6,7 +6,7 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Loader2, Eye, EyeOff } from "lucide-react"
+import { Loader2, Eye, EyeOff, UserPlus } from "lucide-react"
 import { toast } from "sonner"
 
 export default function RegisterPage() {
@@ -56,16 +56,14 @@ export default function RegisterPage() {
 
   return (
     <div className="w-full max-w-sm animate-scale-in">
-      <div className="rounded-2xl border border-border/40 bg-card/95 backdrop-blur-sm p-8 shadow-xl shadow-black/5">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-violet-600 text-primary-foreground shadow-lg shadow-primary/20">
-            <svg className="size-6" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
+      <div className="rounded-2xl border border-white/12 bg-card text-card-foreground p-7 sm:p-8 shadow-2xl shadow-black/40">
+        <div className="mb-7 text-center">
+          <div className="mx-auto mb-3.5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
+            <UserPlus className="size-5" />
           </div>
-          <h1 className="text-xl font-semibold">创建账户</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            注册后即可免费使用所有功能
+          <h1 className="text-xl font-bold tracking-tight">免费开启全能工作台</h1>
+          <p className="mt-1 text-xs text-muted-foreground">
+            注册即享本地硬核工具零额度不限次 + 多模型 AI 引擎
           </p>
         </div>
 

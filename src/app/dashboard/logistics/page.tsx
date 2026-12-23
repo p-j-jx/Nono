@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
+import Link from "next/link"
 import {
   Box,
   Plane,
@@ -10,6 +11,8 @@ import {
   Ruler,
   PackageCheck,
   RotateCcw,
+  ArrowRight,
+  DollarSign,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -280,13 +283,25 @@ export default function LogisticsCalculatorPage() {
           {/* Amazon FBA Size Tier Card */}
           <Card>
             <CardHeader className="pb-2">
-              <CardTitle className="text-sm flex items-center gap-2">
-                <PackageCheck className="size-4 text-primary" />
-                Amazon 美国站 FBA 尺寸分段判定
-              </CardTitle>
-              <CardDescription className="text-xs">
-                自动换算为英制（{fba.longestIn}&quot; × {fba.medianIn}&quot; × {fba.shortestIn}&quot;，围长 {fba.lengthPlusGirthIn}&quot;）并按 ÷139 规则核算体积重
-              </CardDescription>
+              <div className="flex items-start justify-between gap-2 flex-wrap">
+                <div>
+                  <CardTitle className="text-sm flex items-center gap-2">
+                    <PackageCheck className="size-4 text-primary" />
+                    Amazon 美国站 FBA 尺寸分段判定
+                  </CardTitle>
+                  <CardDescription className="text-xs mt-0.5">
+                    自动换算为英制（{fba.longestIn}&quot; × {fba.medianIn}&quot; × {fba.shortestIn}&quot;，围长 {fba.lengthPlusGirthIn}&quot;）并按 ÷139 规则核算体积重
+                  </CardDescription>
+                </div>
+                <Link
+                  href={`/dashboard/profit?fba=${fba.estimatedFbaFeeUsd}`}
+                  className="inline-flex items-center gap-1 rounded-lg bg-primary/10 px-2.5 py-1.5 text-xs font-semibold text-primary hover:bg-primary/15 transition-colors shrink-0"
+                >
+                  <DollarSign className="size-3.5" />
+                  带入利润计算器
+                  <ArrowRight className="size-3" />
+                </Link>
+              </div>
             </CardHeader>
             <CardContent className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div className="col-span-2 rounded-xl border border-primary/25 bg-primary/5 p-3.5">

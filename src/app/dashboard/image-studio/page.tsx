@@ -59,6 +59,8 @@ export default function ImageStudioPage() {
   const [bgColor, setBgColor] = useState("#FFFFFF")
   const [brightness, setBrightness] = useState(100)
   const [contrast, setContrast] = useState(100)
+  const [whitenBg, setWhitenBg] = useState(false)
+  const [whitenThreshold, setWhitenThreshold] = useState(232)
   const [badgeText, setBadgeText] = useState("")
   const [specBarText, setSpecBarText] = useState("")
   const [brandWatermark, setBrandWatermark] = useState("")
@@ -87,6 +89,80 @@ export default function ImageStudioPage() {
       toast.success(`已载入图片（${img.naturalWidth} × ${img.naturalHeight} px）`)
     }
     img.src = url
+  }
+
+  function loadDemoProduct() {
+    const c = document.createElement("canvas")
+    c.width = 1200
+    c.height = 1200
+    const ctx = c.getContext("2d")
+    if (!ctx) return
+    // Slightly off-white studio box background so user can even test white-purification!
+    ctx.fillStyle = "#F0F2F5"
+    ctx.fillRect(0, 0, 1200, 1200)
+
+    // Soft studio floor shadow
+    const shadow = ctx.createRadialGradient(600, 960, 40, 600, 960, 320)
+    shadow.addColorStop(0, "rgba(15, 23, 42, 0.28)")
+    shadow.addColorStop(1, "rgba(15, 23, 42, 0)")
+    ctx.fillStyle = shadow
+    ctx.beginPath()
+    ctx.ellipse(600, 960, 320, 65, 0, 0, Math.PI * 2)
+    ctx.fill()
+
+    // Sleek matte obsidian insulated smart tumbler / espresso cylinder mockup
+    const bodyGrad = ctx.createLinearGradient(390, 260, 810, 920)
+    bodyGrad.addColorStop(0, "#334155")
+    bodyGrad.addColorStop(0.35, "#0F172A")
+    bodyGrad.addColorStop(0.7, "#1E293B")
+    bodyGrad.addColorStop(1, "#090D16")
+    ctx.fillStyle = bodyGrad
+    ctx.beginPath()
+    ctx.roundRect(410, 290, 380, 630, 56)
+    ctx.fill()
+
+    // Metallic emerald accent collar ring
+    const ringGrad = ctx.createLinearGradient(410, 290, 790, 290)
+    ringGrad.addColorStop(0, "#059669")
+    ringGrad.addColorStop(0.5, "#34D399")
+    ringGrad.addColorStop(1, "#047857")
+    ctx.fillStyle = ringGrad
+    ctx.fillRect(410, 370, 380, 26)
+
+    // Top lid cap
+    ctx.fillStyle = "#1E293B"
+    ctx.beginPath()
+    ctx.roundRect(435, 215, 330, 95, 28)
+    ctx.fill()
+
+    // Subtle metallic highlight stripe
+    ctx.fillStyle = "rgba(255,255,255,0.12)"
+    ctx.beginPath()
+    ctx.roundRect(455, 420, 44, 450, 22)
+    ctx.fill()
+
+    // Product label text
+    ctx.fillStyle = "#F8FAFC"
+    ctx.font = "700 44px system-ui, -apple-system, sans-serif"
+    ctx.textAlign = "center"
+    ctx.fillText("BREWGO PRO", 600, 595)
+    ctx.fillStyle = "#34D399"
+    ctx.font = "600 22px ui-monospace, monospace"
+    ctx.fillText("20-BAR · SELF-HEATING", 600, 642)
+
+    const dataUrl = c.toDataURL("image/png")
+    const img = new Image()
+    img.onload = () => {
+      setSourceImg(img)
+      setSourceMeta({
+        name: "demo-brewgo-espresso-pro",
+        width: 1200,
+        height: 1200,
+        sizeKb: 168,
+      })
+      toast.success("已加载示例棚拍商品图（故意带浅灰底，可测试「一键浅灰底提纯」）")
+    }
+    img.src = dataUrl
   }
 
   const renderToCanvas = useCallback(
@@ -118,6 +194,37 @@ export default function ImageStudioPage() {
       ctx.filter = `brightness(${brightness}%) contrast(${contrast}%)`
       ctx.drawImage(img, dx, dy, drawW, drawH)
       ctx.restore()
+
+      // 2.5 Optional Pixel-Level Near-White / Light-Grey Background Purification
+      if (whitenBg) {
+        const rx = Math.max(0, Math.floor(dx))
+        const ry = Math.max(0, Math.floor(dy))
+        const rw = Math.min(W - rx, Math.ceil(drawW))
+        const rh = Math.min(H - ry, Math.ceil(drawH))
+        if (rw > 0 && rh > 0) {
+          const imgData = ctx.getImageData(rx, ry, rw, rh)
+          const d = imgData.data
+          const transparentOut = bgColor === "transparent"
+          for (let i = 0; i < d.length; i += 4) {
+            const r = d[i]
+            const g = d[i + 1]
+            const b = d[i + 2]
+            const maxC = Math.max(r, g, b)
+            const minC = Math.min(r, g, b)
+            // Neutral bright grey/off-white pixels → purify to pure #FFFFFF or alpha 0
+            if (minC >= whitenThreshold && maxC - minC <= 22) {
+              if (transparentOut) {
+                d[i + 3] = 0
+              } else {
+                d[i] = 255
+                d[i + 1] = 255
+                d[i + 2] = 255
+              }
+            }
+          }
+          ctx.putImageData(imgData, rx, ry)
+        }
+      }
 
       // 3. Optional Promotional Badge (top-left)
       if (badgeText.trim()) {
@@ -177,7 +284,7 @@ export default function ImageStudioPage() {
         ctx.restore()
       }
     },
-    [bgColor, fillPct, brightness, contrast, badgeText, specBarText, brandWatermark]
+    [bgColor, fillPct, brightness, contrast, whitenBg, whitenThreshold, badgeText, specBarText, brandWatermark]
   )
 
   useEffect(() => {
@@ -429,6 +536,37 @@ export default function ImageStudioPage() {
                   />
                 </div>
               </div>
+
+              {/* Pixel-level White Background Purification */}
+              <div className="rounded-lg border border-border/60 bg-muted/20 p-3 space-y-2">
+                <label className="flex items-center justify-between gap-2 cursor-pointer">
+                  <span className="text-xs font-medium">
+                    浅灰棚拍底一键提纯（转为 #FFFFFF 纯白/透明）
+                  </span>
+                  <input
+                    type="checkbox"
+                    checked={whitenBg}
+                    onChange={(e) => setWhitenBg(e.target.checked)}
+                    className="accent-primary size-4"
+                  />
+                </label>
+                {whitenBg && (
+                  <div className="space-y-1">
+                    <div className="flex justify-between text-[11px] text-muted-foreground">
+                      <span>提纯灵敏度（越低去除越强）</span>
+                      <span className="font-mono text-primary">{whitenThreshold}</span>
+                    </div>
+                    <input
+                      type="range"
+                      min={205}
+                      max={250}
+                      value={whitenThreshold}
+                      onChange={(e) => setWhitenThreshold(parseInt(e.target.value, 10))}
+                      className="w-full accent-primary cursor-pointer"
+                    />
+                  </div>
+                )}
+              </div>
             </CardContent>
           </Card>
 
@@ -556,14 +694,23 @@ export default function ImageStudioPage() {
                   <p className="text-xs text-muted-foreground max-w-xs mx-auto leading-relaxed">
                     自动居中 85% 黄金比例、纯白合规底色、一键套裁 Amazon / Shopify / TikTok / Meta 四平台尺寸并支持 WebP 极速压缩
                   </p>
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => fileRef.current?.click()}
-                    className="gap-1.5"
-                  >
-                    <Upload className="size-3.5" /> 选择本地图片
-                  </Button>
+                  <div className="flex items-center justify-center gap-2.5 flex-wrap">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => fileRef.current?.click()}
+                      className="gap-1.5"
+                    >
+                      <Upload className="size-3.5" /> 选择本地图片
+                    </Button>
+                    <Button
+                      size="sm"
+                      onClick={loadDemoProduct}
+                      className="gap-1.5"
+                    >
+                      <Sparkles className="size-3.5" /> 加载示例商品图试试
+                    </Button>
+                  </div>
                 </div>
               )}
             </CardContent>

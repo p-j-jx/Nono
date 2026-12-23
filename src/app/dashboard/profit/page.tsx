@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useMemo } from "react"
+import { useState, useMemo, useEffect, Suspense } from "react"
+import { useSearchParams } from "next/navigation"
 import {
   DollarSign,
   TrendingUp,
@@ -10,6 +11,7 @@ import {
   AlertTriangle,
   CheckCircle2,
   Percent,
+  RefreshCw,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -40,10 +42,35 @@ const INITIAL_INPUT: ProfitInput = {
   otherFixedCost: 0.5,
 }
 
-export default function ProfitCalculatorPage() {
-  const [input, setInput] = useState<ProfitInput>(INITIAL_INPUT)
+function ProfitCalculatorInner() {
+  const searchParams = useSearchParams()
+  const fbaParam = searchParams.get("fba")
+
+  const [input, setInput] = useState<ProfitInput>(() => {
+    const fbaNum = fbaParam ? parseFloat(fbaParam) : NaN
+    return {
+      ...INITIAL_INPUT,
+      fulfillmentFee: Number.isFinite(fbaNum) && fbaNum > 0 ? fbaNum : INITIAL_INPUT.fulfillmentFee,
+    }
+  })
+  const [liveRates, setLiveRates] = useState<Record<string, number> | null>(null)
   const [activePreset, setActivePreset] = useState<string>("amazon")
   const [targetMargin, setTargetMargin] = useState<number>(25)
+
+  useEffect(() => {
+    fetch("/api/tools/fx")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.ratesToCny) {
+          setLiveRates(data.ratesToCny)
+          setInput((prev) => ({
+            ...prev,
+            exchangeRate: data.ratesToCny[prev.currency] ?? prev.exchangeRate,
+          }))
+        }
+      })
+      .catch(() => {})
+  }, [])
 
   const currency = CURRENCIES[input.currency]
   const result = useMemo(() => calculateProfit(input), [input])
@@ -79,7 +106,7 @@ export default function ProfitCalculatorPage() {
     setInput((prev) => ({
       ...prev,
       currency: code,
-      exchangeRate: CURRENCIES[code].defaultRateToCny,
+      exchangeRate: liveRates?.[code] ?? CURRENCIES[code].defaultRateToCny,
     }))
   }
 
@@ -163,8 +190,13 @@ export default function ProfitCalculatorPage() {
             <DollarSign className="size-6 text-primary" />
             跨境利润与定价计算器
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            纯本地毫秒级实时核算，不消耗 AI 额度 · 覆盖 Amazon FBA / Shopify / TikTok Shop / Walmart / eBay
+          <p className="mt-1 text-sm text-muted-foreground flex items-center gap-2 flex-wrap">
+            <span>纯本地毫秒级实时核算，不消耗 AI 额度 · 覆盖 Amazon FBA / Shopify / TikTok Shop / Walmart / eBay</span>
+            {liveRates && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-2 py-0.5 text-[11px] font-medium">
+                <RefreshCw className="size-3" /> 实时牌价已同步
+              </span>
+            )}
           </p>
         </div>
         <Button
@@ -581,5 +613,13 @@ export default function ProfitCalculatorPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function ProfitCalculatorPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-sm text-muted-foreground">加载利润计算器…</div>}>
+      <ProfitCalculatorInner />
+    </Suspense>
   )
 }

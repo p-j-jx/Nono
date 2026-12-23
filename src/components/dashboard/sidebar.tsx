@@ -277,7 +277,7 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
       {/* Desktop dark-obsidian sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-white/10 bg-[#0B101B] transition-[width] duration-200",
+          "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-white/10 bg-[#0B101B] transition-[width] duration-200 print:hidden",
           collapsed ? "lg:w-16" : "lg:w-60"
         )}
       >
