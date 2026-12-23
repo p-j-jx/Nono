@@ -3,6 +3,11 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/db/prisma"
 import { rateLimit } from "@/lib/rate-limit"
 import { checkMonthlyQuota } from "@/lib/quota"
+import {
+  resolveUserAIClient,
+  generateChatText,
+  getImageApiConfig,
+} from "@/lib/ai-client"
 
 const contentTypeLabels: Record<string, string> = {
   title: "商品标题",
@@ -16,6 +21,7 @@ const contentTypeLabels: Record<string, string> = {
   banner: "Banner图",
   socialMediaImage: "社媒图",
   promoPoster: "促销海报",
+  brandStory: "品牌故事",
 }
 
 const languageNames: Record<string, string> = {
@@ -50,7 +56,7 @@ const sampleContents: Record<string, (name: string) => string> = {
   adCopy: (name) =>
     `【限时特惠】${name}，品质生活从此刻开始！\n✨ 精选优质材料，匠心工艺打造\n💯 严格质检，品质 guaranteed\n🎁 限时折扣 + 包邮，错过等一年\n👉 立即抢购，开启品质生活！`,
   seoKeywords: (name) =>
-    `${name}, ${name}推荐, ${name}测评, 高品质好物, 居家必备, 送礼佳品, 热门推荐, 2024新品, 性价比之选`,
+    `${name}, ${name}推荐, ${name}测评, 高品质好物, 居家必备, 送礼佳品, 热门推荐, ${new Date().getFullYear()}新品, 性价比之选`,
   banner: () =>
     "Product showcase banner with clean white background, professional product photography centered, soft natural lighting, minimalist composition, elegant typography overlay, e-commerce product banner, 1200x628 pixels",
   socialMediaImage: () =>
@@ -120,8 +126,25 @@ function buildPrompt(
 平台指南：${platformGuide}`
 
   const bannedWordHint = project.bannedWords
-    ? `\n注意：避免使用以下敏感词：${project.bannedWords}`
+    ? `\n- 严格禁止出现以下敏感词/违禁词：${project.bannedWords}`
     : ""
+
+  const strategyHints: string[] = []
+  if (project.isPromotional) {
+    strategyHints.push("当前处于促销活动期，适当突出限时优惠、价值锚点与紧迫感（遵循平台合规要求）")
+  }
+  if (project.isBrandFocused) {
+    strategyHints.push("品牌导向模式：强化品牌调性、设计理念与品质信任感，避免廉价推销腔")
+  }
+  if (project.generationIntensity === "fast") {
+    strategyHints.push("表达精炼直奔主题，重点突出")
+  } else if (project.generationIntensity === "quality") {
+    strategyHints.push("深度打磨转化率：结合消费者心理痛点、具体使用场景与可量化利益点，追求母语级地道表达")
+  }
+  const strategyBlock =
+    strategyHints.length > 0
+      ? `\n- 策略偏好：${strategyHints.join("；")}`
+      : ""
 
   const contentTypePrompts: Record<string, { system: string; user: string }> = {
     title: {
@@ -131,7 +154,7 @@ function buildPrompt(
 - 突出产品卖点和差异化优势
 - 符合目标平台规范
 - 语言：${language}
-${bannedWordHint}
+${bannedWordHint}${strategyBlock}
 - 只输出标题本身，不要其他内容`,
       user: `请为以下产品生成一个商品标题（${language}）：\n\n${contextInfo}`,
     },
@@ -142,7 +165,7 @@ ${bannedWordHint}
 - 突出产品核心优势和差异化
 - 包含具体参数和细节
 - 语言：${language}
-${bannedWordHint}
+${bannedWordHint}${strategyBlock}
 - 只输出卖点列表，不要其他内容`,
       user: `请为以下产品生成核心卖点列表（${language}）：\n\n${contextInfo}`,
     },
@@ -152,7 +175,7 @@ ${bannedWordHint}
 - 突出产品核心价值
 - 语言简洁有力，2-3句话
 - 语言：${language}
-${bannedWordHint}
+${bannedWordHint}${strategyBlock}
 - 只输出描述文本，不要其他内容`,
       user: `请为以下产品生成一段短描述（${language}）：\n\n${contextInfo}`,
     },
@@ -163,7 +186,7 @@ ${bannedWordHint}
 - 从多个维度详细介绍产品（功能、设计、体验、品质等）
 - 语言有感染力，促进转化
 - 语言：${language}
-${bannedWordHint}
+${bannedWordHint}${strategyBlock}
 - 只输出描述文本，不要其他内容`,
       user: `请为以下产品生成详细的产品描述（${language}）：\n\n${contextInfo}`,
     },
@@ -175,7 +198,7 @@ ${bannedWordHint}
 - 包含明确的行动号召（CTA）
 - 语言简洁有力，适合广告投放
 - 语言：${language}
-${bannedWordHint}
+${bannedWordHint}${strategyBlock}
 - 只输出广告文案，不要其他内容`,
       user: `请为以下产品生成一则广告文案（${language}）：\n\n${contextInfo}`,
     },
@@ -246,7 +269,7 @@ ${bannedWordHint}
 - 语言有感染力和情感共鸣
 - 突出品牌理念和产品品质
 - 语言：${language}
-${bannedWordHint}
+${bannedWordHint}${strategyBlock}
 - 只输出品牌故事本身，不要其他内容`,
       user: `请为以下产品创作一个品牌故事（${language}）：\n\n${contextInfo}`,
     },
@@ -311,42 +334,20 @@ export async function POST(req: Request) {
 
     let content: string
 
-    // Resolve API key: user-configured > environment variable
-    let apiKey: string | undefined
-    const user = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { apiKey: true, imageApiKey: true },
-    })
-    if (user?.apiKey) {
-      apiKey = user.apiKey
-    }
-    if (!apiKey) {
-      apiKey = process.env.DEEPSEEK_API_KEY
-    }
+    // Resolve unified AI client (supports DeepSeek, OpenAI, Gemini, Qwen, SiliconFlow, OpenRouter)
+    const resolved = await resolveUserAIClient(session.user.id)
 
     // Try real AI API first, fall back to mock
-    if (apiKey) {
+    if (resolved) {
       try {
-        const { default: OpenAI } = await import("openai")
-        const openai = new OpenAI({
-          apiKey,
-          baseURL: "https://api.deepseek.com",
+        const { system, user: userPrompt } = buildPrompt(project, contentType)
+        const result = await generateChatText({
+          resolved,
+          system,
+          user: userPrompt,
+          intensity: project.generationIntensity,
         })
-
-        const { system, user } = buildPrompt(project, contentType)
-
-        const response = await openai.chat.completions.create({
-          model: "deepseek-chat",
-          messages: [
-            { role: "system", content: system },
-            { role: "user", content: user },
-          ],
-          temperature: 0.7,
-          max_tokens: 2000,
-        })
-
-        content = response.choices[0]?.message?.content || ""
-        if (!content) throw new Error("Empty response")
+        content = result.content
       } catch (aiError) {
         console.error("AI API 调用失败，使用模拟数据:", aiError)
         const generateFn = sampleContents[contentType]
@@ -361,22 +362,20 @@ export async function POST(req: Request) {
         : `已生成${contentTypeLabels[contentType] || contentType}内容`
     }
 
-    // For image content types, generate image via aipaiai.cn Images API
+    // For image content types, generate image via configured OpenAI-compatible Images API
     const imageContentTypes = ["mainImage", "sceneImage", "banner", "socialMediaImage", "promoPoster"]
     let imageUrl: string | null = null
-    const imageApiKey = user?.imageApiKey || process.env.OPENAI_API_KEY
-    if (
-      imageContentTypes.includes(contentType) &&
-      imageApiKey
-    ) {
+    const imageApiKey = resolved?.imageApiKey || process.env.OPENAI_API_KEY
+    if (imageContentTypes.includes(contentType) && imageApiKey) {
       try {
         const { default: OpenAI } = await import("openai")
+        const imgCfg = getImageApiConfig()
         const oa = new OpenAI({
           apiKey: imageApiKey,
-          baseURL: "https://aipaiai.cn/v1",
+          baseURL: imgCfg.baseURL,
         })
         const imgRes = await oa.images.generate({
-          model: "gpt-image-2",
+          model: imgCfg.model,
           prompt: content,
           n: 1,
           size: "1024x1024",

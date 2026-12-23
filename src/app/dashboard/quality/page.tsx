@@ -12,6 +12,7 @@ import {
   Clock,
   Trash2,
   Save,
+  Wand2,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -55,6 +56,7 @@ export default function QualityPage() {
   const [history, setHistory] = useState<AnalysisHistoryItem[]>([])
   const [showHistory, setShowHistory] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [fixingType, setFixingType] = useState<string | null>(null)
 
   const loadHistory = useCallback(async () => {
     try {
@@ -171,6 +173,66 @@ export default function QualityPage() {
       toast.error("保存失败")
     } finally {
       setSaving(false)
+    }
+  }
+
+  async function handleAiFix(contentType: string) {
+    if (!selectedProject || !contentMap[contentType]) return
+    setFixingType(contentType)
+    try {
+      const report = checkListing({
+        platform: selectedProject.platform,
+        contentType,
+        content: contentMap[contentType],
+        keywords: selectedProject.keywords,
+        brandName: selectedProject.brandName,
+        sellingPoints: selectedProject.sellingPoints,
+        bannedWords: selectedProject.bannedWords,
+      })
+
+      const res = await fetch("/api/generate/optimize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "compliance",
+          contentType,
+          content: contentMap[contentType],
+          platform: selectedProject.platform,
+          projectId: selectedProject.id,
+          saveAsNewVersion: true,
+          issues: report.checks,
+          keywords: selectedProject.keywords,
+          brandName: selectedProject.brandName,
+          bannedWords: selectedProject.bannedWords,
+        }),
+      })
+
+      const data = await res.json()
+      if (!res.ok) {
+        toast.error(data.error || "AI 一键修复失败")
+        return
+      }
+
+      if (data.optimized) {
+        setProjects((prev) =>
+          prev.map((p) =>
+            p.id === selectedProject.id
+              ? {
+                  ...p,
+                  records: [
+                    { contentType, content: data.optimized },
+                    ...p.records,
+                  ],
+                }
+              : p
+          )
+        )
+        toast.success(`已为「${contentTypeLabels[contentType] || contentType}」生成合规新版本并保存`)
+      }
+    } catch {
+      toast.error("AI 一键修复失败")
+    } finally {
+      setFixingType(null)
     }
   }
 
@@ -349,8 +411,24 @@ export default function QualityPage() {
                   <CardContent>
                     {/* Show a preview of content */}
                     <div className="mb-4 rounded-lg bg-muted/20 p-3">
-                      <p className="text-xs text-muted-foreground mb-1">检查内容预览</p>
-                      <p className="text-sm text-foreground/80 line-clamp-3">
+                      <div className="flex items-center justify-between gap-2 mb-1">
+                        <p className="text-xs text-muted-foreground">检查内容预览</p>
+                        <Button
+                          variant="outline"
+                          size="xs"
+                          disabled={fixingType !== null}
+                          onClick={() => handleAiFix(ct)}
+                          className="gap-1 text-primary border-primary/30 hover:bg-primary/5"
+                        >
+                          {fixingType === ct ? (
+                            <Loader2 className="size-3 animate-spin" />
+                          ) : (
+                            <Wand2 className="size-3" />
+                          )}
+                          {fixingType === ct ? "AI 优化中..." : "AI 一键合规修复"}
+                        </Button>
+                      </div>
+                      <p className="text-sm text-foreground/80 whitespace-pre-wrap line-clamp-4">
                         {contentMap[ct]}
                       </p>
                     </div>

@@ -15,6 +15,9 @@ import {
   History,
   Trash2,
   Clock,
+  Wand2,
+  Copy,
+  Check,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -59,6 +62,12 @@ export default function CompetitorPage() {
   const [analyzing, setAnalyzing] = useState(false)
   const [history, setHistory] = useState<AnalysisHistoryItem[]>([])
   const [showHistory, setShowHistory] = useState(false)
+  const [rewritingType, setRewritingType] = useState<"title" | "bulletPoints" | null>(null)
+  const [aiUpgradeResult, setAiUpgradeResult] = useState<{
+    contentType: "title" | "bulletPoints"
+    content: string
+  } | null>(null)
+  const [copiedUpgrade, setCopiedUpgrade] = useState(false)
 
   const loadHistory = useCallback(async () => {
     try {
@@ -197,6 +206,50 @@ export default function CompetitorPage() {
       toast.success("已加载历史分析")
     } catch {
       toast.error("加载历史记录失败")
+    }
+  }
+
+  async function handleAiRewriteFromGap(targetType: "title" | "bulletPoints") {
+    if (!selectedProject || !report) return
+    const currentRec = selectedProject.records.find(
+      (r) => r.contentType === targetType && r.content
+    )
+    const baseContent =
+      currentRec?.content ||
+      (targetType === "title" ? selectedProject.productName : selectedProject.keywords || selectedProject.productName)
+
+    setRewritingType(targetType)
+    try {
+      const res = await fetch("/api/generate/optimize", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          mode: "competitor",
+          contentType: targetType,
+          content: baseContent,
+          platform: selectedProject.platform,
+          projectId: selectedProject.id,
+          saveAsNewVersion: true,
+          missingKeywords: report.keywordGap.missing,
+          competitorSellingPoints: report.sellingPointDiff.competitorUnique,
+          competitorTitle: compTitle.trim() || undefined,
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok) {
+        toast.error(data.error || "AI 重写失败")
+        return
+      }
+      if (data.optimized) {
+        setAiUpgradeResult({ contentType: targetType, content: data.optimized })
+        toast.success(
+          `已基于竞品优势重写「${contentTypeLabels[targetType]}」并保存为项目新版本！`
+        )
+      }
+    } catch {
+      toast.error("AI 重写失败")
+    } finally {
+      setRewritingType(null)
     }
   }
 
@@ -564,6 +617,77 @@ export default function CompetitorPage() {
                   </CardContent>
                 </Card>
               )}
+
+              {/* AI One-Click Counterattack Rewrite */}
+              <Card className="border-primary/30 bg-primary/[0.02]">
+                <CardHeader className="pb-2">
+                  <div className="flex items-center justify-between gap-2 flex-wrap">
+                    <div className="flex items-center gap-2">
+                      <Wand2 className="size-4 text-primary" />
+                      <CardTitle className="text-sm">AI 一键吸收竞品优势重写</CardTitle>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        size="xs"
+                        variant="outline"
+                        disabled={rewritingType !== null}
+                        onClick={() => handleAiRewriteFromGap("title")}
+                        className="gap-1"
+                      >
+                        {rewritingType === "title" ? (
+                          <Loader2 className="size-3 animate-spin" />
+                        ) : (
+                          <Wand2 className="size-3" />
+                        )}
+                        重写标题
+                      </Button>
+                      <Button
+                        size="xs"
+                        disabled={rewritingType !== null}
+                        onClick={() => handleAiRewriteFromGap("bulletPoints")}
+                        className="gap-1"
+                      >
+                        {rewritingType === "bulletPoints" ? (
+                          <Loader2 className="size-3 animate-spin" />
+                        ) : (
+                          <Wand2 className="size-3" />
+                        )}
+                        重写五点卖点
+                      </Button>
+                    </div>
+                  </div>
+                </CardHeader>
+                {aiUpgradeResult && (
+                  <CardContent className="space-y-2 pt-1">
+                    <div className="flex items-center justify-between text-xs text-muted-foreground">
+                      <span>
+                        已保存至项目新版本 · {contentTypeLabels[aiUpgradeResult.contentType]}
+                      </span>
+                      <Button
+                        size="xs"
+                        variant="ghost"
+                        onClick={() => {
+                          navigator.clipboard.writeText(aiUpgradeResult.content)
+                          setCopiedUpgrade(true)
+                          toast.success("已复制")
+                          setTimeout(() => setCopiedUpgrade(false), 1800)
+                        }}
+                        className="gap-1"
+                      >
+                        {copiedUpgrade ? (
+                          <Check className="size-3 text-emerald-500" />
+                        ) : (
+                          <Copy className="size-3" />
+                        )}
+                        复制
+                      </Button>
+                    </div>
+                    <pre className="whitespace-pre-wrap rounded-lg border border-border/60 bg-background p-3 text-xs font-sans leading-relaxed">
+                      {aiUpgradeResult.content}
+                    </pre>
+                  </CardContent>
+                )}
+              </Card>
 
               {/* Suggestions & Notes */}
               {(report.suggestions.length > 0 || report.structureNotes.length > 0) && (

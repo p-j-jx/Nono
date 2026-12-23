@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { auth } from "@/lib/auth"
 import { prisma } from "@/db/prisma"
+import { AI_PROVIDERS } from "@/lib/ai-client"
 
 export async function PUT(req: Request) {
   const session = await auth()
@@ -9,17 +10,36 @@ export async function PUT(req: Request) {
   }
 
   try {
-    const { apiKey, apiKeyProvider, imageApiKey, name } = await req.json()
+    const body = await req.json()
+    const { apiKey, apiKeyProvider, imageApiKey, name } = body as {
+      apiKey?: string | null
+      apiKeyProvider?: string
+      imageApiKey?: string | null
+      name?: string | null
+    }
 
-    const data: Record<string, unknown> = {
-      apiKey: apiKey || null,
-      apiKeyProvider: apiKeyProvider || "deepseek",
+    // Partial update: only touch fields explicitly provided in payload
+    const data: Record<string, unknown> = {}
+
+    if (apiKey !== undefined) {
+      data.apiKey = typeof apiKey === "string" && apiKey.trim() ? apiKey.trim() : null
+    }
+    if (apiKeyProvider !== undefined) {
+      data.apiKeyProvider =
+        apiKeyProvider in AI_PROVIDERS ? apiKeyProvider : "deepseek"
     }
     if (imageApiKey !== undefined) {
-      data.imageApiKey = imageApiKey || null
+      data.imageApiKey =
+        typeof imageApiKey === "string" && imageApiKey.trim()
+          ? imageApiKey.trim()
+          : null
     }
     if (name !== undefined) {
-      data.name = name || null
+      data.name = typeof name === "string" && name.trim() ? name.trim() : null
+    }
+
+    if (Object.keys(data).length === 0) {
+      return NextResponse.json({ error: "没有需要更新的字段" }, { status: 400 })
     }
 
     await prisma.user.update({

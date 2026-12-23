@@ -48,6 +48,8 @@ import {
   ImageDown,
   FileDown,
   ShieldCheck,
+  Globe,
+  Wand2,
 } from "lucide-react"
 import { toast } from "sonner"
 import { EmptyState } from "@/components/ui/empty-state"
@@ -63,8 +65,11 @@ import {
   generationTypeConfig,
   contentTypeGroups,
   platformContentTypes,
+  targetCountryOptions,
 } from "@/types"
 import ListingChecker from "@/components/dashboard/listing-checker"
+import { ListingPreview } from "@/components/dashboard/listing-preview"
+import { checkListing } from "@/lib/listing-checker"
 import {
   exportForPlatform,
   downloadExport,
@@ -74,7 +79,7 @@ import {
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   FileText, ListOrdered, AlignLeft, BookOpen, ImageIcon, ImagePlus,
-  Megaphone, Search, PanelTop, Share2, ImageDown,
+  Megaphone, Search, PanelTop, Share2, ImageDown, Sparkles,
 }
 
 const allGenerationTypes = generationTypeConfig.map((cfg) => ({
@@ -115,6 +120,17 @@ export function ProjectDetail({ project }: { project: Project }) {
     versionA: string | null
     versionB: string | null
   } | null>(null)
+  const [optimizingType, setOptimizingType] = useState<string | null>(null)
+  const [localizeOpen, setLocalizeOpen] = useState(false)
+  const [locPlatform, setLocPlatform] = useState(
+    project.platform === "amazon" ? "shopify" : "amazon"
+  )
+  const [locLanguage, setLocLanguage] = useState(
+    project.language === "en" ? "de" : "en"
+  )
+  const [locCountry, setLocCountry] = useState("DE")
+  const [locTranslateCopy, setLocTranslateCopy] = useState(true)
+  const [localizing, setLocalizing] = useState(false)
 
   // Track recently viewed
   useEffect(() => {
@@ -321,6 +337,93 @@ export function ProjectDetail({ project }: { project: Project }) {
     }
   }
 
+  async function handleAutoFix(contentType: string, content: string) {
+    setOptimizingType(contentType)
+    const report = checkListing({
+      platform: project.platform,
+      contentType,
+      content,
+      keywords: project.keywords,
+      brandName: project.brandName,
+      sellingPoints: project.sellingPoints,
+      bannedWords: project.bannedWords,
+    })
+
+    const [data, err] = await safeFetch<{
+      optimized: string
+      record?: GenerationRecord | null
+    }>("/api/generate/optimize", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mode: "compliance",
+        contentType,
+        content,
+        platform: project.platform,
+        language: project.language,
+        projectId: project.id,
+        saveAsNewVersion: true,
+        issues: report.checks,
+        keywords: project.keywords,
+        brandName: project.brandName,
+        bannedWords: project.bannedWords,
+      }),
+    })
+
+    setOptimizingType(null)
+
+    if (err) {
+      showApiErrorToast(err, {
+        title: "AI 合规优化失败",
+        onRetry: () => handleAutoFix(contentType, content),
+      })
+      return
+    }
+
+    if (data?.record) {
+      setRecords((prev) => [data.record!, ...prev])
+      toast.success(`已为「${contentTypeLabels[contentType] || contentType}」生成合规优化新版本！`)
+    } else if (data?.optimized) {
+      toast.success("已生成合规优化版本")
+    }
+  }
+
+  async function handleLocalize() {
+    setLocalizing(true)
+    const [data, err] = await safeFetch<{
+      projectId: string
+      localizedCount: number
+      aiSkippedReason?: string | null
+    }>(`/api/projects/${project.id}/localize`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        targetPlatform: locPlatform,
+        targetLanguage: locLanguage,
+        targetCountry: locCountry,
+        localizeCopy: locTranslateCopy,
+      }),
+    })
+    setLocalizing(false)
+
+    if (err) {
+      showApiErrorToast(err, { title: "多站点本地化失败" })
+      return
+    }
+
+    if (data?.projectId) {
+      setLocalizeOpen(false)
+      if (data.aiSkippedReason) {
+        toast.warning(`已创建本地化项目（${data.aiSkippedReason}）`)
+      } else {
+        toast.success(
+          `多站点本地化完成！已自动生成 ${data.localizedCount} 项本地化文案`
+        )
+      }
+      router.push(`/dashboard/${data.projectId}`)
+    }
+  }
+
   // Group records by contentType
   const groupedRecords: Record<string, typeof records> = {}
   for (const record of records) {
@@ -373,7 +476,108 @@ export function ProjectDetail({ project }: { project: Project }) {
               </span>
             </div>
           </div>
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <Dialog open={localizeOpen} onOpenChange={setLocalizeOpen}>
+              <DialogTrigger
+                render={
+                  <Button variant="outline" size="sm" className="gap-1.5 h-9">
+                    <Globe className="size-4 text-primary" />
+                    多站点本地化
+                  </Button>
+                }
+              />
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>一键多站点本地化</DialogTitle>
+                  <DialogDescription>
+                    将「{project.productName}」快速拓展到新的海外平台与语言站点，并自动按目标市场习惯重写现有文案。
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-4 py-2">
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-muted-foreground">
+                      目标平台
+                    </label>
+                    <select
+                      value={locPlatform}
+                      onChange={(e) => setLocPlatform(e.target.value)}
+                      className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                    >
+                      {Object.entries(platformLabels).map(([k, v]) => (
+                        <option key={k} value={k}>
+                          {v}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-muted-foreground">
+                        目标语言
+                      </label>
+                      <select
+                        value={locLanguage}
+                        onChange={(e) => setLocLanguage(e.target.value)}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                      >
+                        {Object.entries(languageLabels).map(([k, v]) => (
+                          <option key={k} value={k}>
+                            {v}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="text-xs font-medium text-muted-foreground">
+                        目标国家/市场
+                      </label>
+                      <select
+                        value={locCountry}
+                        onChange={(e) => setLocCountry(e.target.value)}
+                        className="w-full rounded-lg border border-border bg-background px-3 py-2 text-sm"
+                      >
+                        {targetCountryOptions.map((c) => (
+                          <option key={c.value} value={c.value}>
+                            {c.label} ({c.value})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                  <label className="flex items-start gap-2.5 rounded-lg border border-border/60 bg-muted/20 p-3 cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={locTranslateCopy}
+                      onChange={(e) => setLocTranslateCopy(e.target.checked)}
+                      className="mt-0.5 accent-primary"
+                    />
+                    <span className="text-xs leading-relaxed">
+                      <strong className="block text-foreground font-medium">
+                        自动 AI 本地化重写已有文案
+                      </strong>
+                      <span className="text-muted-foreground">
+                        将当前项目的标题、五点、描述与关键词同步改编为目标站点的地道母语文案（预计耗时 5–15 秒）
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <DialogFooter>
+                  <DialogClose render={<Button variant="outline">取消</Button>} />
+                  <Button
+                    onClick={handleLocalize}
+                    disabled={localizing}
+                    className="gap-1.5"
+                  >
+                    {localizing ? (
+                      <Loader2 className="size-4 animate-spin" />
+                    ) : (
+                      <Globe className="size-4" />
+                    )}
+                    {localizing ? "本地化生成中..." : "立即生成新站点项目"}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
             <Link
               href={`/dashboard/${project.id}/edit`}
               className="inline-flex items-center gap-1.5 rounded-lg border border-border/50 px-3 py-2 text-sm font-medium hover:bg-muted transition-colors"
@@ -536,6 +740,13 @@ export function ProjectDetail({ project }: { project: Project }) {
         </div>
       )}
 
+      {/* ─── Storefront Preview Studio ────────────────────────── */}
+      {records.length > 0 && (
+        <div className="mb-8">
+          <ListingPreview project={project} records={records} />
+        </div>
+      )}
+
       {/* ─── Quality Checker & Export ─────────────────────────── */}
       {records.length > 0 && (() => {
         const copyRecords = records.filter(
@@ -569,22 +780,56 @@ export function ProjectDetail({ project }: { project: Project }) {
 
                   if (checksToShow.length === 0) return <p className="text-xs text-muted-foreground">暂无可检查的文案内容</p>
 
-                  return checksToShow.map((item) => (
-                    <div key={item.contentType}>
-                      <p className="text-xs font-medium text-muted-foreground mb-1.5">
-                        {contentTypeLabels[item.contentType]}
-                      </p>
-                      <ListingChecker
-                        platform={project.platform}
-                        contentType={item.contentType}
-                        content={item.content}
-                        keywords={project.keywords}
-                        brandName={project.brandName}
-                        sellingPoints={project.sellingPoints}
-                        bannedWords={project.bannedWords}
-                      />
-                    </div>
-                  ))
+                  return checksToShow.map((item) => {
+                    const quickReport = checkListing({
+                      platform: project.platform,
+                      contentType: item.contentType,
+                      content: item.content,
+                      keywords: project.keywords,
+                      brandName: project.brandName,
+                      sellingPoints: project.sellingPoints,
+                      bannedWords: project.bannedWords,
+                    })
+                    const needsFix = quickReport.score < 100
+                    return (
+                      <div key={item.contentType} className="space-y-2">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-xs font-medium text-muted-foreground">
+                            {contentTypeLabels[item.contentType]}
+                          </p>
+                          {needsFix && (
+                            <Button
+                              variant="outline"
+                              size="xs"
+                              disabled={optimizingType !== null}
+                              onClick={() =>
+                                handleAutoFix(item.contentType, item.content)
+                              }
+                              className="gap-1 text-primary border-primary/30 hover:bg-primary/5"
+                            >
+                              {optimizingType === item.contentType ? (
+                                <Loader2 className="size-3 animate-spin" />
+                              ) : (
+                                <Wand2 className="size-3" />
+                              )}
+                              {optimizingType === item.contentType
+                                ? "优化中..."
+                                : "AI 一键修复"}
+                            </Button>
+                          )}
+                        </div>
+                        <ListingChecker
+                          platform={project.platform}
+                          contentType={item.contentType}
+                          content={item.content}
+                          keywords={project.keywords}
+                          brandName={project.brandName}
+                          sellingPoints={project.sellingPoints}
+                          bannedWords={project.bannedWords}
+                        />
+                      </div>
+                    )
+                  })
                 })()}
               </CardContent>
             </Card>

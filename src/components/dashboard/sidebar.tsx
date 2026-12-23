@@ -21,6 +21,10 @@ import {
   Calculator,
   PanelLeftClose,
   PanelLeftOpen,
+  Wrench,
+  DollarSign,
+  KeyRound,
+  MessageSquareHeart,
 } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { useSidebar } from "./sidebar-context"
@@ -42,7 +46,16 @@ const navSections = [
     ],
   },
   {
-    label: "分析工具",
+    label: "跨境工具箱",
+    items: [
+      { label: "工具箱总览", href: "/dashboard/tools", icon: Wrench },
+      { label: "利润与定价", href: "/dashboard/profit", icon: DollarSign },
+      { label: "关键词工具", href: "/dashboard/keywords", icon: KeyRound },
+      { label: "客服与差评回复", href: "/dashboard/support", icon: MessageSquareHeart },
+    ],
+  },
+  {
+    label: "分析与合规",
     items: [
       { label: "竞品分析", href: "/dashboard/competitor", icon: Swords },
       { label: "质量检查", href: "/dashboard/quality", icon: ShieldCheck },

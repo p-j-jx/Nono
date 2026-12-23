@@ -167,6 +167,8 @@ function NewProjectContent() {
   const router = useRouter()
   const reuseProjectId = searchParams.get("reuseProjectId")
   const templateId = searchParams.get("template")
+  const festivalParam = searchParams.get("festival")
+  const platformParam = searchParams.get("platform")
   const [prefillLoading, setPrefillLoading] = useState(!!reuseProjectId)
   const [prefillData, setPrefillData] = useState<PrefillData | null>(null)
 
@@ -200,8 +202,39 @@ function NewProjectContent() {
     )
   }
 
-  // Otherwise → generic form (for reuseProject or blank new project)
-  return <ProjectForm initialData={prefillData || undefined} />
+  // If coming from Marketing Calendar (?festival=...&platform=...)
+  const calendarPrefill: PrefillData | undefined =
+    !prefillData && festivalParam
+      ? {
+          productName: "",
+          category: null,
+          features: null,
+          sellingPoints: null,
+          keywords: null,
+          useScenario: null,
+          targetAudience: null,
+          priceRange: null,
+          brandTone: null,
+          platform: platformParam || "amazon",
+          language: "en",
+          brandName: null,
+          material: null,
+          specifications: null,
+          targetCountry: "US",
+          painPoints: null,
+          competitiveAdvantages: null,
+          festivalScenario: festivalParam,
+          copyStyle: null,
+          bannedWords: null,
+          isPromotional: true,
+          isBrandFocused: false,
+          visualStyle: "promotional",
+          generationIntensity: "balanced",
+        }
+      : undefined
+
+  // Otherwise → generic form (for reuseProject, calendar prefill, or blank new project)
+  return <ProjectForm initialData={prefillData || calendarPrefill} />
 }
 
 export default function NewProjectPage() {

@@ -48,25 +48,48 @@ export type CompetitorReport = {
 
 // ─── Helpers ───────────────────────────────────────────────────
 
-/** Extract meaningful keywords from text (Chinese + English) */
+/** Extract meaningful keywords from text (mixed English + Chinese tokenizer) */
 function extractKeywords(text: string): string[] {
   const lower = text.toLowerCase()
 
-  // Split on common delimiters and whitespace
-  const raw = lower.split(/[\s,，、;；|·\-—()（）【】\[\]""''""]+/)
-
-  // Filter out too-short or stop words
   const stopWords = new Set([
     "the", "a", "an", "and", "or", "for", "with", "in", "on", "at", "to",
     "is", "are", "of", "by", "from", "this", "that", "it", "as", "be",
+    "your", "our", "you", "can", "will", "not", "all", "more", "into",
     "的", "了", "和", "与", "在", "是", "不", "有", "也", "就", "都",
     "而", "及", "等", "之", "为", "以", "可", "更", "让", "将", "从",
+    "使用", "产品", "支持", "采用", "设计", "提供", "适合", "满足",
   ])
 
-  return raw
-    .map((w) => w.trim())
-    .filter((w) => w.length >= 2 && !stopWords.has(w))
-    .filter((w, i, arr) => arr.indexOf(w) === i) // deduplicate
+  const result: string[] = []
+  const seen = new Set<string>()
+  const push = (word: string) => {
+    const clean = word.trim()
+    if (clean.length >= 2 && !stopWords.has(clean) && !seen.has(clean)) {
+      seen.add(clean)
+      result.push(clean)
+    }
+  }
+
+  // 1. Extract English / alphanumeric tokens
+  const enMatches = lower.match(/[a-z0-9][a-z0-9\-']{1,}/g) || []
+  for (const w of enMatches) {
+    push(w.replace(/^['\-]+|['\-]+$/g, ""))
+  }
+
+  // 2. Extract Chinese phrases (short chunks as-is, longer sentences via bigrams)
+  const zhChunks = text.match(/[\u4e00-\u9fa5]{2,}/g) || []
+  for (const chunk of zhChunks) {
+    if (chunk.length <= 4) {
+      push(chunk)
+    } else {
+      for (let i = 0; i <= chunk.length - 2; i++) {
+        push(chunk.slice(i, i + 2))
+      }
+    }
+  }
+
+  return result
 }
 
 /** Extract selling points from text */
