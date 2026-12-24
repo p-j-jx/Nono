@@ -68,91 +68,92 @@
 }
 
 :root {
-  --background: oklch(0.985 0.004 250);
-  --foreground: oklch(0.14 0.02 255);
+  --background: oklch(0.985 0.003 248);
+  --foreground: oklch(0.16 0.018 256);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.14 0.02 255);
+  --card-foreground: oklch(0.16 0.018 256);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.14 0.02 255);
-  --primary: oklch(0.52 0.16 168);
+  --popover-foreground: oklch(0.16 0.018 256);
+  /* Restrained Executive Indigo-Cobalt (Stripe / Linear / Mercury inspired) */
+  --primary: oklch(0.49 0.16 262);
   --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.945 0.008 250);
-  --secondary-foreground: oklch(0.22 0.02 255);
-  --muted: oklch(0.955 0.006 250);
-  --muted-foreground: oklch(0.46 0.015 255);
-  --accent: oklch(0.93 0.012 250);
-  --accent-foreground: oklch(0.20 0.02 255);
-  --destructive: oklch(0.58 0.24 27);
-  --conversion: oklch(0.68 0.18 48);
+  --secondary: oklch(0.955 0.006 250);
+  --secondary-foreground: oklch(0.24 0.018 256);
+  --muted: oklch(0.96 0.005 250);
+  --muted-foreground: oklch(0.47 0.015 256);
+  --accent: oklch(0.945 0.01 258);
+  --accent-foreground: oklch(0.20 0.02 258);
+  --destructive: oklch(0.56 0.21 25);
+  --conversion: oklch(0.20 0.02 256);
   --conversion-foreground: oklch(0.99 0 0);
-  --border: oklch(0.90 0.008 250);
-  --input: oklch(0.89 0.008 250);
-  --ring: oklch(0.52 0.16 168);
-  --chart-1: oklch(0.52 0.16 168);
-  --chart-2: oklch(0.58 0.20 264);
-  --chart-3: oklch(0.68 0.18 48);
-  --chart-4: oklch(0.62 0.18 330);
-  --chart-5: oklch(0.60 0.15 215);
+  --border: oklch(0.91 0.006 250);
+  --input: oklch(0.90 0.007 250);
+  --ring: oklch(0.49 0.16 262);
+  --chart-1: oklch(0.49 0.16 262);
+  --chart-2: oklch(0.56 0.14 225);
+  --chart-3: oklch(0.64 0.14 165);
+  --chart-4: oklch(0.68 0.15 60);
+  --chart-5: oklch(0.55 0.02 255);
   --radius: 0.75rem;
-  /* Platform colors */
-  --platform-amazon: oklch(0.68 0.17 55);
-  --platform-amazon-muted: oklch(0.95 0.04 55);
-  --platform-tiktok: oklch(0.62 0.15 205);
-  --platform-tiktok-muted: oklch(0.94 0.04 205);
-  --platform-shopify: oklch(0.58 0.16 155);
-  --platform-shopify-muted: oklch(0.94 0.04 155);
-  /* Pro Dark-Obsidian Sidebar Rail (Linear / Shopify Admin contrast) */
-  --sidebar: oklch(0.145 0.022 258);
-  --sidebar-foreground: oklch(0.93 0.008 250);
-  --sidebar-primary: oklch(0.65 0.17 168);
-  --sidebar-primary-foreground: oklch(0.12 0.02 258);
-  --sidebar-accent: oklch(0.22 0.025 258);
-  --sidebar-accent-foreground: oklch(0.98 0.004 250);
-  --sidebar-border: oklch(0.24 0.022 258);
-  --sidebar-ring: oklch(0.65 0.17 168);
+  /* Platform semantic accents (refined, muted saturation) */
+  --platform-amazon: oklch(0.62 0.14 55);
+  --platform-amazon-muted: oklch(0.96 0.025 55);
+  --platform-tiktok: oklch(0.52 0.12 220);
+  --platform-tiktok-muted: oklch(0.955 0.02 220);
+  --platform-shopify: oklch(0.52 0.12 160);
+  --platform-shopify-muted: oklch(0.955 0.02 160);
+  /* Harmonious Pearl-Slate Sidebar (no harsh black/white cliff) */
+  --sidebar: oklch(0.965 0.005 248);
+  --sidebar-foreground: oklch(0.20 0.018 256);
+  --sidebar-primary: oklch(0.49 0.16 262);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-accent-foreground: oklch(0.16 0.018 256);
+  --sidebar-border: oklch(0.91 0.006 250);
+  --sidebar-ring: oklch(0.49 0.16 262);
 }
 
 .dark {
-  --background: oklch(0.115 0.018 258);
-  --foreground: oklch(0.96 0.006 250);
-  --card: oklch(0.155 0.02 258);
-  --card-foreground: oklch(0.96 0.006 250);
-  --popover: oklch(0.155 0.02 258);
-  --popover-foreground: oklch(0.96 0.006 250);
-  --primary: oklch(0.65 0.17 168);
-  --primary-foreground: oklch(0.12 0.02 258);
-  --secondary: oklch(0.21 0.02 258);
-  --secondary-foreground: oklch(0.96 0.006 250);
-  --muted: oklch(0.20 0.018 258);
-  --muted-foreground: oklch(0.66 0.015 250);
-  --accent: oklch(0.24 0.022 258);
+  --background: oklch(0.12 0.012 258);
+  --foreground: oklch(0.95 0.006 250);
+  --card: oklch(0.155 0.014 258);
+  --card-foreground: oklch(0.95 0.006 250);
+  --popover: oklch(0.155 0.014 258);
+  --popover-foreground: oklch(0.95 0.006 250);
+  --primary: oklch(0.68 0.15 262);
+  --primary-foreground: oklch(0.12 0.015 258);
+  --secondary: oklch(0.205 0.015 258);
+  --secondary-foreground: oklch(0.95 0.006 250);
+  --muted: oklch(0.195 0.014 258);
+  --muted-foreground: oklch(0.66 0.012 252);
+  --accent: oklch(0.23 0.018 258);
   --accent-foreground: oklch(0.96 0.006 250);
-  --destructive: oklch(0.68 0.20 22);
-  --conversion: oklch(0.72 0.18 48);
-  --conversion-foreground: oklch(0.12 0.02 258);
-  --border: oklch(0.24 0.02 258);
-  --input: oklch(0.26 0.02 258);
-  --ring: oklch(0.65 0.17 168);
-  --chart-1: oklch(0.65 0.17 168);
-  --chart-2: oklch(0.66 0.19 264);
-  --chart-3: oklch(0.72 0.18 48);
-  --chart-4: oklch(0.68 0.18 330);
-  --chart-5: oklch(0.65 0.15 215);
-  --sidebar: oklch(0.10 0.018 258);
-  --sidebar-foreground: oklch(0.94 0.008 250);
-  --sidebar-primary: oklch(0.65 0.17 168);
-  --sidebar-primary-foreground: oklch(0.12 0.02 258);
-  --sidebar-accent: oklch(0.18 0.022 258);
-  --sidebar-accent-foreground: oklch(0.98 0.004 250);
-  --sidebar-border: oklch(0.21 0.02 258);
-  --sidebar-ring: oklch(0.65 0.17 168);
+  --destructive: oklch(0.66 0.19 24);
+  --conversion: oklch(0.95 0.006 250);
+  --conversion-foreground: oklch(0.12 0.015 258);
+  --border: oklch(0.235 0.015 258);
+  --input: oklch(0.25 0.016 258);
+  --ring: oklch(0.68 0.15 262);
+  --chart-1: oklch(0.68 0.15 262);
+  --chart-2: oklch(0.68 0.13 225);
+  --chart-3: oklch(0.70 0.12 165);
+  --chart-4: oklch(0.75 0.14 60);
+  --chart-5: oklch(0.62 0.02 255);
+  --sidebar: oklch(0.135 0.013 258);
+  --sidebar-foreground: oklch(0.92 0.008 250);
+  --sidebar-primary: oklch(0.68 0.15 262);
+  --sidebar-primary-foreground: oklch(0.12 0.015 258);
+  --sidebar-accent: oklch(0.20 0.016 258);
+  --sidebar-accent-foreground: oklch(0.97 0.005 250);
+  --sidebar-border: oklch(0.22 0.014 258);
+  --sidebar-ring: oklch(0.68 0.15 262);
   /* Platform colors — dark */
-  --platform-amazon: oklch(0.78 0.15 58);
-  --platform-amazon-muted: oklch(0.25 0.04 58);
-  --platform-tiktok: oklch(0.76 0.13 205);
-  --platform-tiktok-muted: oklch(0.24 0.04 205);
-  --platform-shopify: oklch(0.74 0.14 155);
-  --platform-shopify-muted: oklch(0.24 0.04 155);
+  --platform-amazon: oklch(0.76 0.13 58);
+  --platform-amazon-muted: oklch(0.23 0.03 58);
+  --platform-tiktok: oklch(0.74 0.11 220);
+  --platform-tiktok-muted: oklch(0.22 0.03 220);
+  --platform-shopify: oklch(0.72 0.11 160);
+  --platform-shopify-muted: oklch(0.22 0.03 160);
 }
 
 @layer base {

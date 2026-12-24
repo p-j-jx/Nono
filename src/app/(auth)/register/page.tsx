@@ -56,7 +56,7 @@ export default function RegisterPage() {
 
   return (
     <div className="w-full max-w-sm animate-scale-in">
-      <div className="rounded-2xl border border-white/12 bg-card text-card-foreground p-7 sm:p-8 shadow-2xl shadow-black/40">
+      <div className="rounded-2xl border border-border bg-card text-card-foreground p-7 sm:p-8 shadow-lg shadow-slate-900/5">
         <div className="mb-7 text-center">
           <div className="mx-auto mb-3.5 flex size-11 items-center justify-center rounded-xl bg-primary/12 text-primary">
             <UserPlus className="size-5" />

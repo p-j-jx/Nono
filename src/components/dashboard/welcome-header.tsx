@@ -43,9 +43,9 @@ export function WelcomeHeader({
       <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
         <div className="space-y-2.5">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-2.5 py-0.5 text-[11px] font-semibold text-primary">
-              <Sparkles className="size-3" />
-              V3.0 跨境运营指挥舱
+            <span className="inline-flex items-center gap-1.5 rounded-md border border-border bg-muted/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground">
+              <Sparkles className="size-3 text-primary" />
+              跨境运营工作台
             </span>
             {nextEvent && (
               <Link
@@ -86,7 +86,10 @@ export function WelcomeHeader({
           </Button>
           <Link
             href="/dashboard/new"
-            className={buttonVariants({ className: "gap-1.5 shadow-sm" })}
+            className={buttonVariants({
+              className:
+                "gap-1.5 bg-foreground text-background hover:bg-foreground/90 shadow-xs",
+            })}
           >
             <Plus className="size-4" />
             新建产品项目

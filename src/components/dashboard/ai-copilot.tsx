@@ -209,11 +209,11 @@ export function AICopilot() {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="打开 AI 跨境副驾驶 (Ctrl+J)"
-          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-semibold text-primary-foreground shadow-lg shadow-primary/30 hover:bg-primary/90 transition-all duration-200 cursor-pointer print:hidden"
+          className="fixed bottom-5 right-5 z-50 inline-flex items-center gap-2 rounded-full bg-foreground px-4 py-2.5 text-xs font-semibold text-background shadow-lg shadow-slate-900/20 hover:bg-foreground/90 transition-all duration-200 cursor-pointer print:hidden"
         >
           <Bot className="size-4" />
           <span>AI 副驾驶</span>
-          <kbd className="hidden sm:inline-flex rounded bg-primary-foreground/15 px-1.5 py-0.5 font-mono text-[10px]">
+          <kbd className="hidden sm:inline-flex rounded bg-background/15 px-1.5 py-0.5 font-mono text-[10px]">
             ⌘J
           </kbd>
         </button>
@@ -238,7 +238,7 @@ export function AICopilot() {
                 <div>
                   <h2 className="text-sm font-bold flex items-center gap-1.5">
                     AI 跨境副驾驶
-                    <span className="rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 px-1.5 py-0.5 text-[10px] font-semibold">
+                    <span className="rounded bg-primary/10 text-primary px-1.5 py-0.5 text-[10px] font-semibold">
                       流式实时
                     </span>
                   </h2>

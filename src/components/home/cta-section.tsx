@@ -1,58 +1,51 @@
 import Link from "next/link"
-import { ArrowRight, Check, Sparkles } from "lucide-react"
+import { ArrowRight, Check } from "lucide-react"
 
 export function CTASection() {
   return (
     <section className="relative overflow-hidden py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#070B14] px-6 py-16 sm:px-16 sm:py-20 lg:px-24 text-white shadow-2xl">
+        <div className="relative overflow-hidden rounded-3xl border border-border bg-slate-900 dark:bg-card px-6 py-16 sm:px-16 sm:py-20 lg:px-24 text-white dark:text-foreground shadow-xl">
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[640px] rounded-full bg-gradient-to-r from-emerald-500/25 via-teal-400/20 to-indigo-500/25 blur-[100px]"
+            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-64 w-[560px] rounded-full bg-indigo-500/20 blur-[110px]"
           />
 
           <div className="relative z-10 mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300 mb-5">
-              <Sparkles className="size-3.5" />
-              全链路跨境卖家工具站
-            </span>
-
-            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-5xl leading-[1.12]">
+            <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:text-[2.75rem] leading-[1.15]">
               把繁琐的跨境日常
               <br />
-              <span className="bg-gradient-to-r from-emerald-300 to-indigo-300 bg-clip-text text-transparent">
-                全部交给 AI 跨境通
-              </span>
+              收进一个安静高效的工作台
             </h2>
 
-            <p className="mt-5 text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
-              商品图合规精修、广告 CSV 诊断、FBA 利润抛重、英文报价单、250-Byte 关键词与多模型 AI 创作，注册即可免费使用。
+            <p className="mt-4 text-sm sm:text-base text-slate-300 dark:text-muted-foreground max-w-lg mx-auto leading-relaxed">
+              6 大本地工具免登录直接体验，注册后解锁云端项目管理、6 大 AI 模型引擎与全局流式 AI 副驾驶。
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-400">
-              {["本地工具零额度不限次", "支持自带 6 大 AI 密钥", "导出表格兼容 Excel & 亚马逊"].map(
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-300/80 dark:text-muted-foreground">
+              {["本地工具零额度不限次", "API 密钥 AES-256-GCM 加密", "兼容 Excel & 亚马逊后台"].map(
                 (feature) => (
                   <span key={feature} className="inline-flex items-center gap-1.5">
-                    <Check className="size-3.5 text-emerald-400" />
+                    <Check className="size-3.5 text-indigo-400" />
                     {feature}
                   </span>
                 )
               )}
             </div>
 
-            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+            <div className="mt-9 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
-                href="/register"
-                className="inline-flex h-12 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-emerald-400 px-8 text-sm sm:text-base font-bold text-[#07110E] hover:bg-emerald-300 transition-colors shadow-xl shadow-emerald-400/20"
+                href="/tools"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-white text-slate-900 px-7 text-sm font-semibold hover:bg-slate-100 transition-colors shadow-sm"
               >
-                免费开启工作台
+                先免登录体验工具
                 <ArrowRight className="size-4" />
               </Link>
               <Link
-                href="/login"
-                className="inline-flex h-12 w-full sm:w-auto items-center justify-center rounded-xl border border-white/15 bg-white/5 px-8 text-sm sm:text-base font-semibold text-white hover:bg-white/10 transition-colors"
+                href="/register"
+                className="inline-flex h-11 w-full sm:w-auto items-center justify-center rounded-xl border border-white/20 bg-white/5 px-7 text-sm font-semibold text-white dark:text-foreground dark:border-border hover:bg-white/10 transition-colors"
               >
-                已有账号直接登录
+                免费注册完整工作台
               </Link>
             </div>
           </div>

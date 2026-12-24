@@ -38,11 +38,11 @@ export function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Link href="/" className="mb-4 flex items-center gap-2.5 group">
-              <div className="flex size-8 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-sm">
+              <div className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background shadow-xs">
                 <Sparkles className="size-4" />
               </div>
-              <span className="text-base font-extrabold tracking-tight">
-                AI<span className="text-primary">跨境通</span>
+              <span className="text-base font-bold tracking-tight">
+                AI 跨境通
               </span>
             </Link>
             <p className="max-w-xs text-xs sm:text-sm leading-relaxed text-muted-foreground">

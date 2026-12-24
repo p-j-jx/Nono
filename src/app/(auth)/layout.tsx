@@ -7,33 +7,23 @@ export default function AuthLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#070B14] text-white p-4">
-      {/* Midnight Obsidian editorial backdrop */}
-      <div aria-hidden className="pointer-events-none absolute inset-0">
-        <div
-          className="absolute inset-0 opacity-20"
-          style={{
-            backgroundImage:
-              "linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-            maskImage:
-              "radial-gradient(ellipse 75% 70% at 50% 45%, #000 30%, transparent 100%)",
-          }}
-        />
-        <div className="absolute -top-32 left-1/2 -translate-x-1/2 h-[420px] w-[620px] rounded-full bg-emerald-500/20 blur-[130px]" />
-        <div className="absolute -bottom-32 right-1/4 h-[340px] w-[420px] rounded-full bg-indigo-500/15 blur-[130px]" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-background text-foreground p-4">
+      {/* Subtle porcelain editorial backdrop */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-grid-pattern opacity-45 [mask-image:radial-gradient(ellipse_70%_65%_at_50%_40%,#000_25%,transparent_100%)]" />
+        <div className="absolute -top-28 left-1/2 -translate-x-1/2 h-[380px] w-[620px] rounded-full bg-primary/[0.08] blur-[120px]" />
       </div>
 
       {/* Brand Logo */}
       <Link href="/" className="relative z-10 flex items-center gap-2.5 mb-7 group">
-        <div className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-emerald-400 to-teal-500 text-[#07110E] shadow-lg shadow-emerald-500/25 transition-transform group-hover:scale-105">
+        <div className="flex size-9 items-center justify-center rounded-xl bg-foreground text-background shadow-sm transition-transform group-hover:scale-105">
           <Sparkles className="size-4" />
         </div>
         <div className="flex items-center gap-1.5">
-          <span className="text-xl font-extrabold tracking-tight text-white">
-            AI<span className="text-emerald-400">跨境通</span>
+          <span className="text-lg font-bold tracking-tight text-foreground">
+            AI 跨境通
           </span>
-          <span className="rounded bg-emerald-400/15 border border-emerald-400/25 px-1.5 py-0.5 font-mono text-[10px] font-bold text-emerald-300">
+          <span className="rounded border border-border bg-card px-1.5 py-0.5 font-mono text-[10px] font-semibold text-muted-foreground">
             PRO
           </span>
         </div>
