@@ -92,7 +92,7 @@ type Draft = {
   bannedWords: string | null
 }
 
-export function Toolkit({ tool, draft }: { tool?: string; draft?: Draft }) {
+export function Toolkit({ tool, draft, productName, suggestedPrice }: { tool?: string; draft?: Draft; productName?: string; suggestedPrice?: number }) {
   const [activeTool, setActiveTool] = useState<ToolTab>(tool === "stock" || tool === "listing" || tool === "promo" ? tool : "margin")
   const [currency, setCurrency] = useState("USD")
   const [price, setPrice] = useState("39.99")
@@ -246,7 +246,7 @@ export function Toolkit({ tool, draft }: { tool?: string; draft?: Draft }) {
         </p>
       )}
       <div hidden={activeTool !== "stock"}><Stock /></div>
-      {activeTool === "promo" && <PromoPlanner />}
+      {activeTool === "promo" && <PromoPlanner productName={productName} suggestedPrice={suggestedPrice} />}
       {activeTool === "stock" ? null : activeTool === "margin" ? (
         <div className="grid gap-5 xl:grid-cols-[1.05fr_0.95fr]">
           <Card>
