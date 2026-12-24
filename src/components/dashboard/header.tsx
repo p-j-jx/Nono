@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useTheme } from "next-themes"
 import { signOut, useSession } from "next-auth/react"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
   Sparkles,
   Moon,
@@ -30,12 +30,42 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useSidebar } from "./sidebar-context"
 
+const PAGE_TITLES: Array<{ prefix: string; title: string; exact?: boolean }> = [
+  { prefix: "/dashboard", title: "运营总览", exact: true },
+  { prefix: "/dashboard/new", title: "新建项目" },
+  { prefix: "/dashboard/tools", title: "工具箱 & 营销日历" },
+  { prefix: "/dashboard/image-studio", title: "商品图合规工坊" },
+  { prefix: "/dashboard/ads-analyzer", title: "广告 CSV 诊断" },
+  { prefix: "/dashboard/profit", title: "利润与定价" },
+  { prefix: "/dashboard/logistics", title: "FBA 抛重装箱" },
+  { prefix: "/dashboard/quote", title: "英文报价单" },
+  { prefix: "/dashboard/keywords", title: "250-Byte 关键词" },
+  { prefix: "/dashboard/video-script", title: "短视频分镜" },
+  { prefix: "/dashboard/support", title: "客服差评回复" },
+  { prefix: "/dashboard/competitor", title: "竞品抓取对比" },
+  { prefix: "/dashboard/quality", title: "质检与修复" },
+  { prefix: "/dashboard/tax", title: "12国税务测算" },
+  { prefix: "/dashboard/projects", title: "项目列表" },
+  { prefix: "/dashboard/batch", title: "批量导入与生成" },
+  { prefix: "/dashboard/templates", title: "平台模板" },
+  { prefix: "/dashboard/history", title: "历史记录" },
+  { prefix: "/dashboard/favorites", title: "收藏内容" },
+  { prefix: "/dashboard/exports", title: "导出中心" },
+  { prefix: "/dashboard/settings", title: "模型与设置" },
+]
+
 export function DashboardHeader() {
   const { theme, setTheme } = useTheme()
   const { data: session } = useSession()
+  const pathname = usePathname()
   const router = useRouter()
   const { open, toggle } = useSidebar()
   const [fx, setFx] = useState<{ USD: number; EUR: number; GBP: number } | null>(null)
+
+  const currentPageTitle =
+    PAGE_TITLES.find((p) =>
+      p.exact ? pathname === p.prefix : pathname.startsWith(p.prefix)
+    )?.title || "项目详情"
 
   useEffect(() => {
     let active = true
@@ -81,12 +111,25 @@ export function DashboardHeader() {
             </span>
           </Link>
 
+          {/* Contextual Breadcrumb */}
+          <div className="hidden lg:flex items-center gap-2 text-xs text-muted-foreground min-w-0">
+            <Link href="/dashboard" className="hover:text-foreground transition-colors">
+              工作台
+            </Link>
+            {pathname !== "/dashboard" && (
+              <>
+                <span className="text-border">/</span>
+                <span className="font-medium text-foreground truncate">{currentPageTitle}</span>
+              </>
+            )}
+          </div>
+
           {/* Live cross-border FX ticker */}
           {fx && (
             <Link
               href="/dashboard/quote"
               title="点击进入实时汇率报价单"
-              className="hidden xl:inline-flex items-center gap-3 rounded-full border border-border/60 bg-muted/40 px-3 py-1 text-[11px] font-mono text-muted-foreground hover:border-primary/30 hover:text-foreground transition-colors"
+              className="hidden xl:inline-flex items-center gap-2.5 rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-[11px] font-mono text-muted-foreground hover:border-primary/30 hover:text-foreground transition-colors"
             >
               <span className="inline-flex items-center gap-1 font-sans font-semibold text-primary">
                 <TrendingUp className="size-3" /> 实时牌价

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import {
   ShieldCheck,
@@ -46,7 +46,7 @@ type ProjectOption = {
 
 const TEXT_TYPES = ["title", "bulletPoints", "shortDesc", "longDesc", "adCopy", "seoKeywords", "brandStory"]
 
-export default function QualityPage() {
+function QualityPageInner() {
   const searchParams = useSearchParams()
   const recordIdFromUrl = searchParams.get("recordId")
   const [projects, setProjects] = useState<ProjectOption[]>([])
@@ -449,5 +449,13 @@ export default function QualityPage() {
         </div>
       )}
     </div>
+  )
+}
+
+export default function QualityPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-4xl px-4 py-8 text-sm text-muted-foreground">加载质检工具...</div>}>
+      <QualityPageInner />
+    </Suspense>
   )
 }

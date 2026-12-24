@@ -1,6 +1,8 @@
 "use client"
 
 import { useState, useMemo } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import {
   KeyRound,
   Copy,
@@ -12,6 +14,8 @@ import {
   Wand2,
   AlertTriangle,
   CheckCircle2,
+  ArrowRight,
+  Lock,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -57,6 +61,8 @@ const CATEGORY_BADGES: Record<string, { label: string; cls: string }> = {
 }
 
 export default function KeywordsToolboxPage() {
+  const pathname = usePathname()
+  const isPublicTools = pathname.startsWith("/tools")
   const [tab, setTab] = useState<TabKey>("search-terms")
   const [copied, setCopied] = useState(false)
 
@@ -181,7 +187,24 @@ export default function KeywordsToolboxPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm">输入原始关键词</CardTitle>
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="text-sm">输入原始关键词</CardTitle>
+                <Button
+                  type="button"
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => {
+                    setRawKeywords(
+                      "wireless earbuds, bluetooth 5.3 headphones, active noise cancelling earbuds, gym workout earphones, waterproof bluetooth earbuds, best gift for men, running sports headphones, long battery life wireless earbuds, usb-c fast charge earbuds, free shipping, ergonomic in-ear headphones, noise canceling travel earbuds"
+                    )
+                    setExistingTitle("Wireless Bluetooth 5.3 Earbuds Active Noise Cancelling Headphones")
+                    toast.success("已载入示例关键词与标题")
+                  }}
+                  className="text-xs text-primary h-7"
+                >
+                  填入示例
+                </Button>
+              </div>
               <CardDescription className="text-xs">
                 自动去除重复词、标点符号、英文停用词及常见违禁词，并按 UTF-8 字节数精准截断
               </CardDescription>
@@ -307,7 +330,23 @@ export default function KeywordsToolboxPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm">粘贴竞品标题 / 评论 / 关键词表</CardTitle>
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="text-sm">粘贴竞品标题 / 评论 / 关键词表</CardTitle>
+                <Button
+                  type="button"
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => {
+                    setFreqText(
+                      "Portable Espresso Maker Travel Coffee Machine 20 Bar Self Heating USB-C\nMini Portable Coffee Maker for Camping Car Espresso Machine Compatible with Capsules\nHandheld Travel Espresso Maker 20 Bar Electric Coffee Brewer for Outdoor RV Camping"
+                    )
+                    toast.success("已载入 3 条竞品标题示例")
+                  }}
+                  className="text-xs text-primary h-7"
+                >
+                  填入示例
+                </Button>
+              </div>
               <CardDescription className="text-xs">
                 支持中英文混合分词，快速提炼出高频核心词根与买点词
               </CardDescription>
@@ -328,14 +367,28 @@ export default function KeywordsToolboxPage() {
               <div className="flex items-center justify-between">
                 <CardTitle className="text-sm">高频词根 TOP 30</CardTitle>
                 {freqResult.length > 0 && (
-                  <Button
-                    size="xs"
-                    variant="outline"
-                    onClick={() => copyText(freqResult.map((r) => r.word).join(", "))}
-                    className="gap-1"
-                  >
-                    <Copy className="size-3" /> 复制词根
-                  </Button>
+                  <div className="flex items-center gap-1.5">
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      onClick={() => {
+                        setRawKeywords(freqResult.map((r) => r.word).join(", "))
+                        setTab("search-terms")
+                        toast.success("已将高频词根导入 250-Byte 去重工具")
+                      }}
+                      className="gap-1"
+                    >
+                      导入 250-Byte <ArrowRight className="size-3" />
+                    </Button>
+                    <Button
+                      size="xs"
+                      variant="outline"
+                      onClick={() => copyText(freqResult.map((r) => r.word).join(", "))}
+                      className="gap-1"
+                    >
+                      <Copy className="size-3" /> 复制词根
+                    </Button>
+                  </div>
                 )}
               </div>
             </CardHeader>
@@ -376,7 +429,24 @@ export default function KeywordsToolboxPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader className="pb-3">
-              <CardTitle className="text-sm">待检测文案</CardTitle>
+              <div className="flex items-center justify-between gap-2">
+                <CardTitle className="text-sm">待检测文案</CardTitle>
+                <Button
+                  type="button"
+                  size="xs"
+                  variant="ghost"
+                  onClick={() => {
+                    setScanText(
+                      "Best #1 Antibacterial Water Bottle with 100% Guaranteed Leakproof Design! Kills 99.9% of bacteria, cures fatigue, FDA approved material, Free Shipping on Sale today — better than Yeti!"
+                    )
+                    setCustomBanned("Yeti, Hydro Flask")
+                    toast.success("已载入含典型风险词的测试文案")
+                  }}
+                  className="text-xs text-primary h-7"
+                >
+                  填入示例
+                </Button>
+              </div>
               <CardDescription className="text-xs">
                 实时扫描 Amazon 极限词、违规促销词、EPA 杀菌宣称词、FDA 医疗风险词及自定义品牌词
               </CardDescription>
@@ -464,6 +534,36 @@ export default function KeywordsToolboxPage() {
       {/* Tab 4: AI Keyword Expander */}
       {tab === "ai-expand" && (
         <div className="space-y-6">
+          {isPublicTools ? (
+            <Card className="border-dashed">
+              <CardContent className="py-14 flex flex-col items-center justify-center text-center">
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary mb-4">
+                  <Lock className="size-5" />
+                </div>
+                <h3 className="text-base font-semibold">AI 智能长尾拓词需登录后使用</h3>
+                <p className="mt-1.5 text-xs text-muted-foreground max-w-md leading-relaxed">
+                  前 3 项（250-Byte Search Terms 去重、竞品词根词频分析、EPA/FDA 违禁词扫描）均为纯本地免费工具，无需登录即可无限次使用；登录工作台后可调用 AI 模型一键生成核心词、长尾词、场景词与 PPC 建议否定词。
+                </p>
+                <div className="mt-5 flex items-center gap-2.5 flex-wrap justify-center">
+                  <Link
+                    href="/login?callbackUrl=/dashboard/keywords"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-foreground px-4 py-2 text-xs font-semibold text-background hover:bg-foreground/90 transition-colors"
+                  >
+                    登录解锁 AI 拓词 <ArrowRight className="size-3.5" />
+                  </Link>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setTab("search-terms")}
+                  >
+                    返回免费 250-Byte 工具
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          ) : (
+            <>
           <Card>
             <CardContent className="p-5 grid gap-4 sm:grid-cols-12 items-end">
               <div className="sm:col-span-4 space-y-1.5">
@@ -604,6 +704,8 @@ export default function KeywordsToolboxPage() {
                 </CardContent>
               </Card>
             </div>
+          )}
+            </>
           )}
         </div>
       )}

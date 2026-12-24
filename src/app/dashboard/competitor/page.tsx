@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import {
   Swords,
@@ -50,7 +50,7 @@ type ProjectOption = {
   }>
 }
 
-export default function CompetitorPage() {
+function CompetitorPageInner() {
   const searchParams = useSearchParams()
   const recordIdFromUrl = searchParams.get("recordId")
   const [projects, setProjects] = useState<ProjectOption[]>([])
@@ -785,5 +785,13 @@ export default function CompetitorPage() {
         </div>
       </div>
     </div>
+  )
+}
+
+export default function CompetitorPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-8 text-sm text-muted-foreground">加载竞品分析工具...</div>}>
+      <CompetitorPageInner />
+    </Suspense>
   )
 }

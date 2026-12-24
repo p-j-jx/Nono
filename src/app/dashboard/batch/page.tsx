@@ -2,7 +2,7 @@
 
 import { useState, useRef } from "react"
 import { useRouter } from "next/navigation"
-import { Upload, Download, FileSpreadsheet, Loader2, Check, AlertCircle, ArrowRight, Trash2 } from "lucide-react"
+import { Upload, Download, FileSpreadsheet, Loader2, Check, AlertCircle, ArrowRight, Trash2, Sparkles } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
@@ -10,6 +10,7 @@ import {
   platformLabels,
   languageLabels,
 } from "@/types"
+import { parseCsvLine, splitCsvLines } from "@/lib/csv-utils"
 
 type RowData = {
   productName: string
@@ -34,12 +35,12 @@ function generateCsvTemplate(): string {
 }
 
 function parseCSV(text: string): ParseResult {
-  const lines = text.trim().split("\n")
+  const lines = splitCsvLines(text)
   if (lines.length < 2) {
     return { rows: [], errors: ["CSV 文件至少需要包含表头和一行数据"] }
   }
 
-  const header = lines[0].split(",").map((h) => h.trim())
+  const header = parseCsvLine(lines[0]).map((h) => h.toLowerCase())
   const nameIdx = header.findIndex((h) => h.includes("商品名称") || h.includes("name"))
   const platformIdx = header.findIndex((h) => h.includes("平台") || h.includes("platform"))
   const langIdx = header.findIndex((h) => h.includes("语言") || h.includes("language") || h.includes("lang"))
@@ -56,11 +57,10 @@ function parseCSV(text: string): ParseResult {
   const validLanguages = ["zh", "en", "es", "de", "fr", "ja", "pt", "ar"]
 
   for (let i = 1; i < lines.length; i++) {
-    // Simple CSV parsing (handles basic cases)
-    const cols = lines[i].split(",").map((c) => c.trim())
+    const cols = parseCsvLine(lines[i])
     const productName = cols[nameIdx] || ""
     const platform = cols[platformIdx]?.toLowerCase() || ""
-    const language = cols[langIdx]?.toLowerCase() || "zh"
+    const language = (langIdx >= 0 ? cols[langIdx]?.toLowerCase() : "") || "zh"
 
     if (!productName) {
       errors.push(`第 ${i + 1} 行：商品名称为空，已跳过`)
@@ -433,9 +433,9 @@ export default function BatchPage() {
                 <Button
                   variant="default"
                   onClick={handleBatchGenerate}
-                  className="gap-2 shadow-lg shadow-primary/20"
+                  className="gap-2"
                 >
-                  <Loader2 className="size-4" />
+                  <Sparkles className="size-4" />
                   为全部项目生成基础文案
                 </Button>
               )}

@@ -6,8 +6,6 @@ import { usePathname } from "next/navigation"
 import {
   LayoutDashboard,
   Plus,
-  FileText,
-  ImageIcon,
   Upload,
   FolderKanban,
   History,
@@ -76,8 +74,6 @@ const navGroups: NavGroup[] = [
     label: "AI 创作与分析",
     defaultOpen: true,
     items: [
-      { label: "文案生成", href: "/dashboard/copy", icon: FileText },
-      { label: "AI 商品图", href: "/dashboard/images", icon: ImageIcon },
       { label: "短视频分镜", href: "/dashboard/video-script", icon: Clapperboard },
       { label: "客服差评回复", href: "/dashboard/support", icon: MessageSquareHeart },
       { label: "竞品抓取对比", href: "/dashboard/competitor", icon: Swords },

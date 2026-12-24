@@ -1,6 +1,7 @@
 "use client"
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect, useCallback, Suspense } from "react"
+import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import {
   Calculator,
@@ -11,12 +12,13 @@ import {
   Train,
   Package,
   Scale,
-  Euro,
   FileText,
   AlertTriangle,
   History,
   Clock,
   Trash2,
+  ArrowRight,
+  Sparkles,
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -34,7 +36,10 @@ type AnalysisHistoryItem = {
 type CalcResult = {
   calculation: Record<string, unknown>
   report: string
+  disclaimer?: string
 }
+
+const NO_RAIL_COUNTRIES = new Set(["美国", "加拿大", "日本", "澳大利亚"])
 
 const COUNTRIES = [
   "德国",
@@ -56,7 +61,7 @@ const SHIPPING_MODES = [
   { value: "rail", label: "铁路", icon: Train },
 ]
 
-export default function TaxPage() {
+function TaxPageInner() {
   const searchParams = useSearchParams()
   const recordIdFromUrl = searchParams.get("recordId")
   const [productName, setProductName] = useState("")
@@ -233,20 +238,39 @@ export default function TaxPage() {
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-6 flex items-start justify-between gap-3 flex-wrap">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">欧洲出口税务计算</h1>
+          <h1 className="text-2xl font-bold tracking-tight">12 国跨境关税与落地成本测算</h1>
           <p className="mt-1 text-sm text-muted-foreground">
-            输入产品信息，AI 自动联网查询欧盟最新税率，计算落地成本
+            覆盖欧美日澳 12 大核心市场，结合基准 VAT/GST 税率与 AI 关务模型估算单件与整批落地成本
           </p>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setShowHistory((v) => !v)}
-          className="gap-1.5"
-        >
-          <History className="size-4" />
-          历史记录 {history.length > 0 && `(${history.length})`}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setProductName("无线降噪蓝牙耳机")
+              setHsCode("851830")
+              setDestinationCountry("德国")
+              setShippingMode("air")
+              setUnitPrice("68")
+              setWeight("0.32")
+              setQuantity("200")
+            }}
+            className="gap-1.5 text-xs text-muted-foreground hover:text-foreground"
+          >
+            <Sparkles className="size-3.5 text-primary" />
+            填入示例
+          </Button>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => setShowHistory((v) => !v)}
+            className="gap-1.5"
+          >
+            <History className="size-4" />
+            历史记录 {history.length > 0 && `(${history.length})`}
+          </Button>
+        </div>
       </div>
 
       {/* History panel */}
@@ -331,7 +355,13 @@ export default function TaxPage() {
                   <label className="text-xs text-muted-foreground mb-1 block">目的国 *</label>
                   <select
                     value={destinationCountry}
-                    onChange={(e) => setDestinationCountry(e.target.value)}
+                    onChange={(e) => {
+                      const next = e.target.value
+                      setDestinationCountry(next)
+                      if (NO_RAIL_COUNTRIES.has(next) && shippingMode === "rail") {
+                        setShippingMode("air")
+                      }
+                    }}
                     className="w-full rounded-lg border border-border bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-1 focus:ring-primary"
                   >
                     {COUNTRIES.map((c) => (
@@ -378,15 +408,21 @@ export default function TaxPage() {
                 <div className="grid grid-cols-3 gap-2">
                   {SHIPPING_MODES.map((mode) => {
                     const Icon = mode.icon
-                    const selected = shippingMode === mode.value
+                    const disabled = mode.value === "rail" && NO_RAIL_COUNTRIES.has(destinationCountry)
+                    const selected = shippingMode === mode.value && !disabled
                     return (
                       <button
                         key={mode.value}
-                        onClick={() => setShippingMode(mode.value)}
+                        type="button"
+                        disabled={disabled}
+                        title={disabled ? `${destinationCountry}暂不支持中欧铁路直达` : undefined}
+                        onClick={() => !disabled && setShippingMode(mode.value)}
                         className={`flex items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium transition-all ${
-                          selected
-                            ? "border-primary bg-primary/10 text-primary"
-                            : "border-border text-muted-foreground hover:bg-muted"
+                          disabled
+                            ? "border-border/40 bg-muted/30 text-muted-foreground/40 cursor-not-allowed line-through"
+                            : selected
+                              ? "border-primary bg-primary/10 text-primary cursor-pointer"
+                              : "border-border text-muted-foreground hover:bg-muted cursor-pointer"
                         }`}
                       >
                         <Icon className="size-3.5" />
@@ -406,7 +442,7 @@ export default function TaxPage() {
                 ) : (
                   <Calculator className="size-4" />
                 )}
-                {loading ? "正在联网查询税率..." : "开始计算"}
+                {loading ? "正在核算税率与落地成本..." : "开始测算"}
               </Button>
             </CardContent>
           </Card>
@@ -418,9 +454,9 @@ export default function TaxPage() {
             <Card className="border-dashed">
               <CardContent className="flex flex-col items-center justify-center text-center py-16">
                 <Loader2 className="size-10 animate-spin text-muted-foreground/40 mb-3" />
-                <h3 className="text-sm font-semibold mb-1">正在联网查询</h3>
+                <h3 className="text-sm font-semibold mb-1">正在测算税负与落地成本</h3>
                 <p className="text-xs text-muted-foreground max-w-xs">
-                  AI 正在搜索欧盟官方最新税率并计算落地成本...
+                  正在结合 {destinationCountry} 基准税率与关务模型生成详细成本拆解和策略建议...
                 </p>
               </CardContent>
             </Card>
@@ -430,9 +466,9 @@ export default function TaxPage() {
             <Card className="border-dashed">
               <CardContent className="flex flex-col items-center justify-center text-center py-16">
                 <Calculator className="size-10 text-muted-foreground/20 mb-3" />
-                <h3 className="text-sm font-semibold mb-1">输入信息开始计算</h3>
+                <h3 className="text-sm font-semibold mb-1">输入产品参数开始测算</h3>
                 <p className="text-xs text-muted-foreground max-w-xs">
-                  填写左侧产品信息后点击"开始计算"，AI 将联网查询欧盟最新税率
+                  填写左侧采购价、重量与目的国，点击「开始测算」即可生成关税、VAT 与整批落地成本报告
                 </p>
               </CardContent>
             </Card>
@@ -529,6 +565,26 @@ export default function TaxPage() {
                       </p>
                     </div>
                   </div>
+                  {typeof c.unit_value_cny === "number" && typeof c.shipping_cost_per_unit === "number" && (
+                    <div className="mt-3 pt-3 border-t border-border/50 flex justify-end">
+                      <Link
+                        href={`/dashboard/profit?cost=${encodeURIComponent(String(c.unit_value_cny))}&ship=${encodeURIComponent(
+                          String(
+                            Number(
+                              (
+                                (c.shipping_cost_per_unit || 0) +
+                                (typeof c.total_tax_per_unit === "number" ? c.total_tax_per_unit : 0)
+                              ).toFixed(2)
+                            )
+                          )
+                        )}`}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary hover:underline"
+                      >
+                        带入利润计算器测算售价与净利
+                        <ArrowRight className="size-3.5" />
+                      </Link>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
 
@@ -559,12 +615,21 @@ export default function TaxPage() {
 
       {result && !loading && (
         <div className="mt-4 flex justify-center">
-          <p className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
-            <AlertTriangle className="size-3" />
-            以上数据由 AI 实时搜索获取，仅供参考，不构成税务或法律建议
+          <p className="flex items-center gap-1.5 text-[11px] text-muted-foreground text-center">
+            <AlertTriangle className="size-3.5 shrink-0" />
+            {result.disclaimer ||
+              "以上税率与运费基于基准税则与行业均价估算，仅供参考，实际清关请以目的国海关及货代最新报价为准。"}
           </p>
         </div>
       )}
     </div>
+  )
+}
+
+export default function TaxPage() {
+  return (
+    <Suspense fallback={<div className="mx-auto max-w-5xl px-4 py-8 text-sm text-muted-foreground">加载税务测算工具...</div>}>
+      <TaxPageInner />
+    </Suspense>
   )
 }

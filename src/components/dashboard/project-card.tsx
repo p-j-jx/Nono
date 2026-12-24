@@ -31,14 +31,14 @@ const platformBadgeColors: Record<string, string> = {
   aliexpress: "bg-red-100 text-red-700 dark:bg-red-900/30 dark:text-red-300",
 }
 
-const platformTopBars: Record<string, string> = {
-  amazon: "bg-gradient-to-r from-amber-500 to-orange-500",
-  shopify: "bg-gradient-to-r from-emerald-500 to-green-600",
-  tiktok: "bg-gradient-to-r from-cyan-500 to-teal-500",
-  ebay: "bg-gradient-to-r from-blue-500 to-indigo-500",
-  etsy: "bg-gradient-to-r from-orange-500 to-red-500",
-  walmart: "bg-gradient-to-r from-blue-500 to-sky-500",
-  aliexpress: "bg-gradient-to-r from-red-500 to-rose-500",
+const platformDotColors: Record<string, string> = {
+  amazon: "bg-amber-500",
+  shopify: "bg-emerald-500",
+  tiktok: "bg-sky-500",
+  ebay: "bg-blue-500",
+  etsy: "bg-orange-500",
+  walmart: "bg-blue-600",
+  aliexpress: "bg-rose-500",
 }
 
 type ProjectCardProps = {
@@ -55,7 +55,7 @@ export function ProjectCard({ id, productName, platform, language, recordCount, 
   const [cloning, setCloning] = useState(false)
   const platformLabel = platformLabels[platform] || platform
   const badgeColor = platformBadgeColors[platform] || "bg-muted text-muted-foreground"
-  const topBar = platformTopBars[platform] || "bg-gradient-to-r from-primary to-primary/50"
+  const dotColor = platformDotColors[platform] || "bg-primary"
   const platformInitial = platformLabel.charAt(0)
 
   async function handleClone(e: React.MouseEvent) {
@@ -81,21 +81,13 @@ export function ProjectCard({ id, productName, platform, language, recordCount, 
 
   return (
     <Link href={`/dashboard/${id}`}>
-      <Card className="group relative overflow-hidden h-full transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 hover:border-transparent cursor-pointer">
-        {/* Platform-colored top bar */}
-        <div aria-hidden className={`absolute top-0 left-0 right-0 h-[3px] ${topBar} opacity-80`} />
-
-        {/* Hover glow overlay */}
-        <div
-          aria-hidden
-          className="absolute inset-0 bg-gradient-to-b from-primary/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        />
-
+      <Card className="group relative overflow-hidden h-full transition-all duration-150 hover:border-primary/35 hover:shadow-sm cursor-pointer">
         <CardHeader className="pb-2 relative">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary shrink-0">
+              <div className="relative flex size-8 items-center justify-center rounded-lg bg-muted text-xs font-bold text-foreground shrink-0">
                 {platformInitial}
+                <span className={`absolute -top-0.5 -right-0.5 size-2 rounded-full ring-2 ring-card ${dotColor}`} />
               </div>
               <div className="min-w-0">
                 <CardTitle className="text-sm truncate group-hover:text-primary transition-colors">{productName}</CardTitle>
@@ -104,7 +96,7 @@ export function ProjectCard({ id, productName, platform, language, recordCount, 
                 </CardDescription>
               </div>
             </div>
-            <span className={`shrink-0 inline-flex items-center rounded-full px-2 py-0.5 text-[10px] font-medium ${badgeColor}`}>
+            <span className={`shrink-0 inline-flex items-center rounded-md px-2 py-0.5 text-[10px] font-medium ${badgeColor}`}>
               {platformLabel}
             </span>
           </div>
@@ -155,14 +147,10 @@ export function ProjectCard({ id, productName, platform, language, recordCount, 
                 </>
               )}
             </button>
-            <Link
-              href={`/results?projectId=${id}`}
-              onClick={(e) => e.stopPropagation()}
-              className="inline-flex items-center gap-1 text-[11px] text-muted-foreground hover:text-primary transition-colors"
-            >
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground group-hover:text-primary transition-colors">
               <Sparkles className="size-3" />
-              查看结果
-            </Link>
+              进入工作台
+            </span>
           </div>
         </CardContent>
       </Card>

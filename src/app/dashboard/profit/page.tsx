@@ -46,12 +46,18 @@ const INITIAL_INPUT: ProfitInput = {
 function ProfitCalculatorInner() {
   const searchParams = useSearchParams()
   const fbaParam = searchParams.get("fba")
+  const costParam = searchParams.get("cost")
+  const shipParam = searchParams.get("ship")
 
   const [input, setInput] = useState<ProfitInput>(() => {
     const fbaNum = fbaParam ? parseFloat(fbaParam) : NaN
+    const costNum = costParam ? parseFloat(costParam) : NaN
+    const shipNum = shipParam ? parseFloat(shipParam) : NaN
     return {
       ...INITIAL_INPUT,
       fulfillmentFee: Number.isFinite(fbaNum) && fbaNum > 0 ? fbaNum : INITIAL_INPUT.fulfillmentFee,
+      purchaseCostCny: Number.isFinite(costNum) && costNum > 0 ? costNum : INITIAL_INPUT.purchaseCostCny,
+      firstMileShippingCny: Number.isFinite(shipNum) && shipNum > 0 ? shipNum : INITIAL_INPUT.firstMileShippingCny,
     }
   })
   const [liveRates, setLiveRates] = useState<Record<string, number> | null>(null)

@@ -8,9 +8,7 @@ import { isAdminEmail } from "@/lib/admin"
 import { WelcomeHeader } from "@/components/dashboard/welcome-header"
 import { QuickActions } from "@/components/dashboard/quick-actions"
 import { StatCards } from "@/components/dashboard/stat-cards"
-import { TemplateCards } from "@/components/dashboard/template-cards"
 import { ProjectList } from "@/components/dashboard/project-list"
-import { RecentProjects } from "@/components/dashboard/recent-projects"
 
 export const dynamic = "force-dynamic"
 
@@ -85,17 +83,17 @@ export default async function DashboardPage() {
   return (
     <>
       <DashboardBackground />
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* Onboarding banner — only shown to new users without projects */}
         {projects.length === 0 && (
-          <section className="mb-8">
+          <section>
             <OnboardingBanner hasProjects={false} />
           </section>
         )}
 
         {/* Usage bar — only shown to non-admin users who have started using the platform */}
         {projects.length > 0 && !isAdmin && (
-          <section className="mb-6">
+          <section>
             <UsageBar
               used={monthlyUsed}
               quota={effectiveQuota}
@@ -104,23 +102,18 @@ export default async function DashboardPage() {
           </section>
         )}
 
-        {/* Welcome + Quick Actions — tight cluster */}
-        <div className="space-y-6">
-          <section>
-            <WelcomeHeader
-              userName={session.user.name || "用户"}
-              projectCount={projects.length}
-              todayRecords={todayRecords}
-              totalGenerations={totalGenerations}
-            />
-          </section>
-          <section>
-            <QuickActions />
-          </section>
-        </div>
+        {/* Welcome Hero */}
+        <section>
+          <WelcomeHeader
+            userName={session.user.name || "用户"}
+            projectCount={projects.length}
+            todayRecords={todayRecords}
+            totalGenerations={totalGenerations}
+          />
+        </section>
 
-        {/* Stats — breathing room above */}
-        <section className="mt-10">
+        {/* 4 Clickable Executive KPIs */}
+        <section>
           <StatCards
             projectCount={projects.length}
             totalGenerations={totalGenerations}
@@ -129,17 +122,14 @@ export default async function DashboardPage() {
           />
         </section>
 
-        {/* Content sections — larger gaps between groups */}
-        <section className="mt-12">
-          <RecentProjects />
+        {/* Core Daily Utilities */}
+        <section>
+          <QuickActions />
         </section>
 
-        <section className="mt-12">
-          <TemplateCards />
-        </section>
-
-        <section className="mt-12">
-          <ProjectList projects={projects} />
+        {/* Recent Projects (capped cleanly to 6 with View All link) */}
+        <section>
+          <ProjectList projects={projects} limit={6} />
         </section>
       </div>
     </>

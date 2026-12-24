@@ -15,8 +15,6 @@ import {
   Swords,
   ShieldCheck,
   Calculator,
-  FileText,
-  ImageIcon,
   Upload,
   Sparkles,
   X,
@@ -56,10 +54,8 @@ const commands: CommandItem[] = [
   { id: "settings", label: "个人设置", icon: Settings, href: "/dashboard/settings", keywords: ["settings", "设置", "账户", "account"], group: "navigate" },
 
   // Create
-  { id: "new-project", label: "新建项目", description: "创建一个新的产品项目", icon: Plus, href: "/dashboard/new", keywords: ["new", "create", "新建", "创建"], group: "create" },
-  { id: "copy", label: "文案生成", icon: FileText, href: "/dashboard/copy", keywords: ["copy", "text", "文案"], group: "create" },
-  { id: "images", label: "图片生成", icon: ImageIcon, href: "/dashboard/images", keywords: ["images", "图片", "image"], group: "create" },
-  { id: "batch", label: "批量生成", icon: Upload, href: "/dashboard/batch", keywords: ["batch", "bulk", "批量"], group: "create" },
+  { id: "new-project", label: "新建项目", description: "创建产品项目并生成多平台 Listing 文案与视觉方案", icon: Plus, href: "/dashboard/new", keywords: ["new", "create", "copy", "新建", "创建", "文案"], group: "create" },
+  { id: "batch", label: "批量导入与生成", description: "上传 CSV 表格批量创建 SKU 项目并生成文案", icon: Upload, href: "/dashboard/batch", keywords: ["batch", "bulk", "csv", "批量"], group: "create" },
 
   // Tools
   { id: "tools-hub", label: "跨境工具箱总览 & 营销日历", description: "聚合所有卖家工具与全球大促节点倒计时", icon: Wrench, href: "/dashboard/tools", keywords: ["tools", "toolbox", "calendar", "工具", "日历", "黑五", "大促"], group: "tool" },
