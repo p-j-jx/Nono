@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import test from "node:test"
 import { planStock, promotion } from "../src/lib/planning.ts"
-import { calculateUnitEconomics, countCharacters, parseTermList } from "../src/lib/market-tools.ts"
+import { calculateUnitEconomics, countCharacters, parseTermList, simulatePromotion } from "../src/lib/market-tools.ts"
 
 const stock = { onHand: 180, dailySales: 12, incoming: 60, arrival: 8, lead: 18, safety: 7, cycle: 21, carton: 24 }
 
@@ -34,4 +34,12 @@ test("break-even ROAS excludes the entered advertising spend", () => {
   const r = calculateUnitEconomics({price:100, productCost:40, shipping:10, packaging:0, otherCosts:0, marketplaceFeePercent:15, adPercent:10, taxPercent:10})
   assert.equal(r.contribution, 15)
   assert.equal(r.breakEvenRoas, 4)
+})
+test("promotion simulation identifies target-margin and break-even discount limits", () => {
+  const result = simulatePromotion({ price: 100, fixedCosts: 40, marketplaceFeePercent: 15, adPercent: 10, taxPercent: 0, discountPercent: 20, targetMarginPercent: 20 })
+  assert.equal(result.current.salePrice, 80)
+  assert.equal(result.current.contribution, 20)
+  assert.equal(result.current.marginPercent, 25)
+  assert.equal(result.targetDiscountLimit, 27.27272727272728)
+  assert.equal(result.breakEvenDiscountLimit, 46.666666666666664)
 })

@@ -14,6 +14,7 @@ import {
   Info,
   RotateCcw,
   SearchCheck,
+  Tag,
   WalletCards,
 } from "lucide-react"
 import { toast } from "sonner"
@@ -25,8 +26,9 @@ import { Textarea } from "@/components/ui/textarea"
 import { calculateUnitEconomics, countCharacters, evaluateTextCoverage, parseTermList } from "@/lib/market-tools"
 
 import { Stock } from "./stock"
+import { PromoPlanner } from "./promo-planner"
 
-type ToolTab = "margin" | "listing" | "stock"
+type ToolTab = "margin" | "listing" | "stock" | "promo"
 
 const references: Record<string, { url: string; note: string }> = {
   etsy: { url: "https://help.etsy.com/hc/en-us/articles/115015628707-How-to-Create-a-Listing", note: "Etsy 标题最多 140 字符，官方建议考虑少于 15 个词。" },
@@ -91,7 +93,7 @@ type Draft = {
 }
 
 export function Toolkit({ tool, draft }: { tool?: string; draft?: Draft }) {
-  const [activeTool, setActiveTool] = useState<ToolTab>(tool === "stock" || tool === "listing" ? tool : "margin")
+  const [activeTool, setActiveTool] = useState<ToolTab>(tool === "stock" || tool === "listing" || tool === "promo" ? tool : "margin")
   const [currency, setCurrency] = useState("USD")
   const [price, setPrice] = useState("39.99")
   const [productCost, setProductCost] = useState("11.50")
@@ -196,6 +198,7 @@ export function Toolkit({ tool, draft }: { tool?: string; draft?: Draft }) {
 
   const toolTabs = [
     { id: "margin" as const, label: "单品利润测算", icon: WalletCards },
+    { id: "promo" as const, label: "活动定价", icon: Tag },
     { id: "stock" as const, label: "补货计划", icon: Boxes },
     { id: "listing" as const, label: "上架自检", icon: PackageCheck },
   ]
@@ -207,9 +210,9 @@ export function Toolkit({ tool, draft }: { tool?: string; draft?: Draft }) {
           <p className="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-primary">
             <Calculator className="size-4" /> 运营工具箱
           </p>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{activeTool === "margin" ? "一件商品能赚多少？" : activeTool === "stock" ? "今天需要补多少货？" : "发布前，再核对一遍"}</h1>
+          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{activeTool === "margin" ? "一件商品能赚多少？" : activeTool === "promo" ? "这场折扣值得报吗？" : activeTool === "stock" ? "今天需要补多少货？" : "发布前，再核对一遍"}</h1>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            浏览器本地计算，切换工具可保留输入。刷新或离开页面后重置。
+            {activeTool === "promo" ? "把售价、费率和目标利润放在一起，先看折扣对单件利润的影响。" : "按你填写的成本和费率即时计算，结果会明确标出假设与风险。"}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-1 self-start rounded-xl border border-border/60 bg-card p-1 sm:self-auto" role="group" aria-label="运营工具">
@@ -243,6 +246,7 @@ export function Toolkit({ tool, draft }: { tool?: string; draft?: Draft }) {
         </p>
       )}
       <div hidden={activeTool !== "stock"}><Stock /></div>
+      {activeTool === "promo" && <PromoPlanner />}
       {activeTool === "stock" ? null : activeTool === "margin" ? (
         <div className="grid gap-5 xl:grid-cols-[1.05fr_0.95fr]">
           <Card>

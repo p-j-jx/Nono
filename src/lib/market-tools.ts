@@ -9,6 +9,45 @@ export type UnitEconomicsInput = {
   taxPercent: number
 }
 
+export type PromotionInput = {
+  price: number
+  fixedCosts: number
+  marketplaceFeePercent: number
+  adPercent: number
+  taxPercent: number
+  discountPercent: number
+  targetMarginPercent: number
+}
+
+export function simulatePromotion(input: PromotionInput) {
+  const price = Number.isFinite(input.price) ? Math.max(0, input.price) : 0
+  const fixedCosts = Number.isFinite(input.fixedCosts) ? Math.max(0, input.fixedCosts) : 0
+  const fees = [input.marketplaceFeePercent, input.adPercent, input.taxPercent]
+    .reduce((total, value) => total + (Number.isFinite(value) ? Math.max(0, value) : 0), 0) / 100
+  const target = (Number.isFinite(input.targetMarginPercent) ? Math.max(0, input.targetMarginPercent) : 0) / 100
+  const quote = (discountPercent: number) => {
+    const discount = Math.max(0, Math.min(100, Number.isFinite(discountPercent) ? discountPercent : 0))
+    const salePrice = price * (1 - discount / 100)
+    const contribution = salePrice * (1 - fees) - fixedCosts
+    return { discountPercent: discount, salePrice, contribution, marginPercent: salePrice > 0 ? contribution / salePrice * 100 : 0 }
+  }
+  const denominator = 1 - fees - target
+  const targetDiscountLimit = denominator > 0 && price > 0
+    ? (1 - fixedCosts / (price * denominator)) * 100
+    : -Infinity
+  const breakEvenDiscountLimit = fees < 1 && price > 0
+    ? (1 - fixedCosts / (price * (1 - fees))) * 100
+    : -Infinity
+  return {
+    current: quote(input.discountPercent),
+    atFullPrice: quote(0),
+    atTenPercent: quote(10),
+    atFifteenPercent: quote(15),
+    targetDiscountLimit,
+    breakEvenDiscountLimit,
+  }
+}
+
 export function calculateUnitEconomics(input: UnitEconomicsInput) {
   const nonNegative = (value: number) => Number.isFinite(value) && value > 0 ? value : 0
   const percent = (value: number) => Math.min(100, nonNegative(value)) / 100

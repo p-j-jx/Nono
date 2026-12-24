@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, Calculator, ClipboardCheck, SearchCheck } from "lucide-react"
+import { ArrowRight, Calculator, ClipboardCheck, SearchCheck, Tag } from "lucide-react"
 import { ScrollAnimate } from "@/components/scroll-animate"
 
 const tools = [
@@ -8,7 +8,7 @@ const tools = [
     label: "算清单品账",
     title: "上架前先看利润",
     description: "把采购、履约、平台佣金、广告与税费放在一起，估算单件贡献利润和保本 ROAS。",
-    href: "/dashboard/tools",
+    href: "/lab",
     accent: "text-emerald-700 dark:text-emerald-400",
     background: "bg-emerald-600/10",
   },
@@ -17,9 +17,18 @@ const tools = [
     label: "发布前自检",
     title: "让 Listing 更完整",
     description: "复核标题与描述长度、关键词覆盖和自定义用词，及时发现需要补齐的内容。",
-    href: "/dashboard/tools",
+    href: "/lab?tool=listing",
     accent: "text-primary",
     background: "bg-primary/10",
+  },
+  {
+    icon: Tag,
+    label: "活动前测算",
+    title: "折扣空间有多大？",
+    description: "比较不同活动折扣下的贡献利润，反推不低于目标利润率的折扣边界。",
+    href: "/lab?tool=promo",
+    accent: "text-amber-700 dark:text-amber-400",
+    background: "bg-amber-600/10",
   },
   {
     icon: SearchCheck,
