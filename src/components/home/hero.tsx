@@ -1,150 +1,64 @@
+import Link from "next/link"
+import { ArrowUpRight, Check, ChevronDown, Circle, FileCheck2, Sparkles, Wand2 } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Check } from "lucide-react"
+
+const platforms = ["Amazon", "Shopify", "TikTok Shop"]
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-36 pb-24 sm:pt-44 sm:pb-32">
-      {/* Background */}
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/[0.05] via-transparent to-background" />
-        <div className="absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-primary/12 rounded-full blur-[120px]" />
+    <section className="relative overflow-hidden pb-20 pt-32 sm:pb-28 sm:pt-40">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_18%,oklch(0.77_0.15_153_/_0.16),transparent_30%),radial-gradient(circle_at_12%_24%,oklch(0.86_0.12_100_/_0.12),transparent_28%)]" />
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
+        <div className="absolute right-[8%] top-[8%] size-72 rounded-full border border-primary/10" />
+        <div className="absolute right-[11%] top-[12%] size-56 rounded-full border border-primary/10" />
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          {/* Left: Copy */}
-          <div>
-            <h1 className="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight leading-[1.12] opacity-0 animate-fade-up">
-              一份商品信息
-              <br />
-              <span className="text-primary">写好多平台内容</span>
-            </h1>
-
-            <p className="mt-6 text-base sm:text-lg text-muted-foreground max-w-lg leading-relaxed opacity-0 animate-fade-up animation-delay-200">
-              为 Amazon、Shopify、TikTok Shop 等平台生成商品文案、营销图片提示词和导出文件。选定目标市场与语言，省去重复整理产品信息的时间。
-            </p>
-
-            <div className="mt-8 flex flex-col sm:flex-row items-start gap-4 opacity-0 animate-fade-up animation-delay-400">
-              <Button
-                size="lg"
-                className="h-12 px-8 text-base gap-2 w-full sm:w-auto bg-conversion text-conversion-foreground hover:bg-conversion/90 shadow-lg shadow-conversion/25 transition-all duration-300"
-                render={<a href="/register" />}
-              >
-                免费开始使用
-                <ArrowRight className="size-4" />
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="h-12 px-8 text-base w-full sm:w-auto"
-                render={<a href="#features" />}
-              >
-                了解更多
-              </Button>
-            </div>
-
-            <p className="mt-8 text-xs text-muted-foreground/70 opacity-0 animate-fade-in animation-delay-600">
-              Amazon · Shopify · TikTok Shop &nbsp;|&nbsp; 8 种语言 &nbsp;|&nbsp; 文案 · 质检 · 导出
-            </p>
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:px-8">
+        <div>
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/8 px-3 py-1.5 text-xs font-medium text-primary opacity-0 animate-fade-up">
+            <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/50" /><span className="relative inline-flex size-2 rounded-full bg-primary" /></span>
+            为跨境运营而生的 AI 工作台
           </div>
-
-          {/* Right: Product demo mockup */}
-          <div className="hidden lg:block opacity-0 animate-fade-up animation-delay-300">
-            <div className="rounded-2xl border border-border/60 bg-card shadow-2xl shadow-black/8 overflow-hidden">
-              {/* Toolbar */}
-              <div className="flex items-center justify-between px-5 h-11 border-b border-border/50 bg-muted/30">
-                <div className="flex items-center gap-2">
-                  <div className="size-2.5 rounded-full bg-red-400/70" />
-                  <div className="size-2.5 rounded-full bg-amber-400/70" />
-                  <div className="size-2.5 rounded-full bg-emerald-400/70" />
-                </div>
-                <span className="text-[10px] text-muted-foreground/50 font-medium">AI 跨境通 — 内容生成</span>
-                <div />
-              </div>
-
-              {/* Content area */}
-              <div className="p-6 space-y-5">
-                {/* Input row */}
-                <div>
-                  <div className="text-[11px] font-medium text-muted-foreground mb-2">产品名称</div>
-                  <div className="h-9 rounded-lg border border-border/60 bg-background px-3 flex items-center">
-                    <span className="text-sm text-foreground/80">无线蓝牙降噪耳机 Pro Max</span>
-                  </div>
-                </div>
-
-                {/* Platform chips */}
-                <div className="flex items-center gap-2">
-                  {[
-                    { name: "Amazon", color: "bg-platform-amazon-muted text-platform-amazon", active: true },
-                    { name: "Shopify", color: "bg-platform-shopify-muted text-platform-shopify", active: true },
-                    { name: "TikTok", color: "bg-platform-tiktok-muted text-platform-tiktok", active: false },
-                  ].map((p) => (
-                    <span
-                      key={p.name}
-                      className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[11px] font-medium ${p.color} ${p.active ? "ring-1 ring-current/20" : "opacity-50"}`}
-                    >
-                      {p.active && <Check className="size-3" />}
-                      {p.name}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Divider */}
-                <div className="border-t border-border/40" />
-
-                {/* Generated result preview */}
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">Amazon 标题</span>
-                    <span className="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
-                      <Check className="size-3" /> 已生成
-                    </span>
-                  </div>
-                  <div className="rounded-lg bg-muted/40 border border-border/40 p-3.5">
-                    <p className="text-[12px] text-foreground/80 leading-relaxed font-medium">
-                      Wireless Bluetooth 5.3 Headphones, Active Noise Cancelling Over-Ear, 40Hr Playtime, Hi-Res Audio, Foldable Design with Carrying Case
-                    </p>
-                  </div>
-                </div>
-
-                <div>
-                  <div className="flex items-center gap-2 mb-3">
-                    <span className="inline-flex items-center rounded-md bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">五点描述</span>
-                    <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-                      <span className="size-1.5 rounded-full bg-primary animate-pulse" />
-                      生成中...
-                    </span>
-                  </div>
-                  <div className="rounded-lg bg-muted/40 border border-border/40 p-3.5 space-y-2">
-                    <div className="h-3 bg-muted-foreground/8 rounded w-full" />
-                    <div className="h-3 bg-muted-foreground/8 rounded w-[85%]" />
-                    <div className="h-3 bg-muted-foreground/6 rounded w-[60%]" />
-                  </div>
-                </div>
-              </div>
-            </div>
+          <h1 className="max-w-xl text-[2.65rem] font-semibold leading-[1.04] tracking-[-0.06em] opacity-0 animate-fade-up sm:text-6xl lg:text-[4.7rem]">
+            把一个产品，<br /><span className="text-primary">变成一套能卖的内容。</span>
+          </h1>
+          <p className="mt-7 max-w-lg text-base leading-7 text-muted-foreground opacity-0 animate-fade-up animation-delay-200 sm:text-lg">
+            从产品信息到平台 Listing、关键词、视觉素材和发布前检查。AI 跨境通把重复的运营工作串成一条可复用、可核对、可导出的工作流。
+          </p>
+          <div className="mt-8 flex flex-col gap-3 opacity-0 animate-fade-up animation-delay-300 sm:flex-row">
+            <Link href="/register" className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-primary px-6 text-sm font-medium text-primary-foreground shadow-lg shadow-primary/20 transition-colors hover:bg-primary/90">
+              免费创建第一个项目 <ArrowUpRight className="size-4" />
+            </Link>
+            <Link href="#workflow" className="inline-flex h-12 items-center justify-center rounded-xl border border-input bg-background px-6 text-sm font-medium transition-colors hover:bg-muted">
+              看工作流怎么跑
+            </Link>
+          </div>
+          <div className="mt-9 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground opacity-0 animate-fade-in animation-delay-500">
+            <span className="font-medium text-foreground">一份信息，多平台复用</span><span className="text-border">/</span><span>规则检查可解释</span><span className="text-border">/</span><span>结果随时可编辑</span>
           </div>
         </div>
-        <div className="mt-10 lg:hidden opacity-0 animate-fade-up animation-delay-300">
-          <div className="rounded-2xl border border-border/60 bg-card p-4 shadow-lg shadow-black/5 sm:p-5">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-xs font-medium text-muted-foreground">生成预览</p>
-                <p className="mt-1 text-sm font-semibold">Amazon 商品标题</p>
-              </div>
-              <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">英文 · Amazon</span>
+
+        <div className="relative opacity-0 animate-fade-up animation-delay-200">
+          <div className="absolute -inset-8 -z-10 rounded-[2rem] bg-primary/10 blur-3xl" />
+          <div className="overflow-hidden rounded-[1.4rem] border border-foreground/10 bg-card shadow-[0_24px_80px_-28px_oklch(0.18_0.02_258_/_0.45)]">
+            <div className="flex items-center justify-between border-b border-border/60 bg-foreground px-4 py-3 text-background sm:px-5">
+              <div className="flex items-center gap-2.5"><span className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground"><Sparkles className="size-3.5" /></span><span className="text-sm font-medium">新建运营项目</span></div><span className="rounded-full bg-background/10 px-2.5 py-1 text-[10px] text-background/70">未发布 · 草稿</span>
             </div>
-            <p className="mt-3 rounded-xl border border-border/50 bg-muted/30 p-3 text-sm leading-relaxed text-foreground/85">
-              Wireless Bluetooth Headphones with Active Noise Cancelling, Foldable Over-Ear Design
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2">
-              {["商品信息", "平台模板", "可编辑导出"].map((item) => (
-                <span key={item} className="inline-flex items-center gap-1 rounded-md bg-muted/70 px-2 py-1 text-[11px] text-muted-foreground">
-                  <Check className="size-3 text-primary" />{item}
-                </span>
-              ))}
+            <div className="grid gap-0 md:grid-cols-[0.86fr_1.14fr]">
+              <div className="space-y-5 border-b border-border/60 p-5 md:border-b-0 md:border-r sm:p-6">
+                <div><p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">01 · 产品基础</p><div className="rounded-xl border border-primary/40 bg-primary/5 px-3.5 py-3 text-sm font-medium shadow-[0_0_0_3px_oklch(0.57_0.16_153_/_0.08)]">无线蓝牙降噪耳机 Pro Max</div></div>
+                <div><p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">02 · 输出平台</p><div className="flex flex-wrap gap-2">{platforms.map((platform, index) => <span key={platform} className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-2 text-xs font-medium ${index < 2 ? "border-primary/30 bg-primary/8 text-foreground" : "border-border/70 text-muted-foreground"}`}>{index < 2 ? <Check className="size-3.5 text-primary" /> : <Circle className="size-3 text-muted-foreground/40" />}{platform}</span>)}</div></div>
+                <div><p className="mb-2 text-[11px] font-semibold uppercase tracking-[0.13em] text-muted-foreground">03 · 核心卖点</p><div className="space-y-2 text-xs text-muted-foreground"><p className="rounded-lg bg-muted/60 px-3 py-2">40 小时续航 · 主动降噪 · 折叠便携</p><p className="rounded-lg bg-muted/60 px-3 py-2">通勤、差旅、远程办公使用场景</p></div></div>
+                <Button className="h-11 w-full gap-2 rounded-xl"><Wand2 className="size-4" />生成一套内容</Button>
+              </div>
+              <div className="bg-muted/25 p-5 sm:p-6">
+                <div className="mb-4 flex items-center justify-between"><div><p className="text-[11px] font-semibold uppercase tracking-[0.13em] text-primary">示意内容 · 非实时生成</p><h2 className="mt-1 text-sm font-semibold">Amazon · English</h2></div><span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10px] font-medium text-emerald-700 dark:text-emerald-400"><span className="size-1.5 rounded-full bg-emerald-500" />示例</span></div>
+                <div className="space-y-3"><div className="rounded-xl border border-border/70 bg-card p-4 shadow-sm"><div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-semibold text-muted-foreground">商品标题</span><span className="text-[10px] text-emerald-600">示意长度</span></div><p className="text-sm font-medium leading-6">Wireless Bluetooth Headphones with Active Noise Cancelling, 40Hr Playtime and Foldable Over-Ear Design</p></div><div className="rounded-xl border border-border/70 bg-card p-4 shadow-sm"><div className="mb-2 flex items-center justify-between"><span className="text-[11px] font-semibold text-muted-foreground">发布前检查</span><span className="inline-flex items-center gap-1 text-[10px] text-emerald-600"><FileCheck2 className="size-3" />检查示例</span></div><div className="space-y-2">{["标题长度可在工作台检查", "可配置关键词检查项", "自定义用词检查示例"].map((item) => <p key={item} className="flex items-center gap-2 text-xs text-muted-foreground"><Check className="size-3.5 text-emerald-600" />{item}</p>)}</div></div><div className="flex items-center justify-between rounded-xl border border-dashed border-border bg-background/70 px-4 py-3 text-xs text-muted-foreground"><span>界面示意 · 结果以实际生成为准</span><ChevronDown className="size-4" /></div></div>
+              </div>
             </div>
           </div>
+          <div className="absolute -bottom-5 -left-5 hidden items-center gap-2 rounded-xl border border-border/70 bg-card px-3 py-2.5 text-xs shadow-lg sm:flex"><span className="flex size-7 items-center justify-center rounded-lg bg-amber-500/10 text-amber-600"><FileCheck2 className="size-3.5" /></span><span><strong className="block text-foreground">发布前更有把握</strong><span className="text-muted-foreground">规则、关键词、格式一起看</span></span></div>
         </div>
       </div>
     </section>

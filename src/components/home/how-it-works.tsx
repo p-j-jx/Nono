@@ -3,37 +3,37 @@ import { ScrollAnimate } from "@/components/scroll-animate"
 const steps = [
   {
     num: "01",
-    title: "填写产品信息",
-    description: "输入产品名称、品类、卖点和关键词",
+    title: "建立产品底稿",
+    description: "一次填写品类、卖点、受众、关键词和合规边界",
   },
   {
     num: "02",
-    title: "选择平台与语言",
-    description: "选择目标平台和输出语言",
+    title: "设定市场语境",
+    description: "选择平台、目标国家、语言和品牌表达方式",
   },
   {
     num: "03",
-    title: "AI 智能生成",
-    description: "一键生成文案和图片，多版本可选",
+    title: "生成并比较版本",
+    description: "同时获得平台内容、视觉提示词和可编辑版本",
   },
   {
     num: "04",
-    title: "导出使用",
-    description: "复制或下载，直接用于店铺运营",
+    title: "检查后再发布",
+    description: "看长度、关键词和用词提醒，再导出到运营流程",
   },
 ]
 
 export function HowItWorks() {
   return (
-    <section className="relative overflow-hidden border-t border-border/30 bg-muted/20 py-20 sm:py-28">
+    <section id="workflow" className="relative overflow-hidden border-t border-border/30 bg-muted/20 py-20 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <ScrollAnimate>
           <div className="mx-auto max-w-2xl text-center mb-14">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              简单四步，快速上手
+              从产品底稿到发布前确认
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              从产品信息到成品内容，全程自动化
+              把 AI 的速度和运营人员的判断放在同一条工作流里
             </p>
           </div>
         </ScrollAnimate>

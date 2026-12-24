@@ -1,52 +1,6 @@
 import { ScrollAnimate } from "@/components/scroll-animate"
 import { FileText, ImageIcon, Languages, Sparkles, LayoutDashboard, History } from "lucide-react"
 
-const features = [
-  {
-    icon: FileText,
-    title: "智能文案生成",
-    description: "一键生成商品标题、要点描述、短描述和长描述，针对不同平台智能优化",
-    tags: ["标题优化", "要点描述", "SEO 文案"],
-    span: "lg:col-span-7",
-    size: "large" as const,
-  },
-  {
-    icon: ImageIcon,
-    title: "AI 商品图生成",
-    description: "自动生成专业商品主图和场景图，无需摄影棚和模特",
-    span: "lg:col-span-5",
-    size: "medium" as const,
-  },
-  {
-    icon: Languages,
-    title: "多语言适配",
-    description: "中、英、西语一键切换",
-    span: "",
-    size: "small" as const,
-  },
-  {
-    icon: Sparkles,
-    title: "多平台优化",
-    description: "Amazon · Shopify · TikTok",
-    span: "",
-    size: "small" as const,
-  },
-  {
-    icon: LayoutDashboard,
-    title: "项目化管理",
-    description: "以产品为单位管理所有生成内容，清晰有序，方便复用和迭代",
-    span: "",
-    size: "medium" as const,
-  },
-  {
-    icon: History,
-    title: "历史记录",
-    description: "搜索、筛选和收藏所有生成记录，方便复用和迭代优化",
-    span: "",
-    size: "medium" as const,
-  },
-]
-
 export function Features() {
   return (
     <section id="features" className="relative overflow-hidden border-t border-border/30 py-20 sm:py-28">
@@ -57,7 +11,7 @@ export function Features() {
               强大而简洁的运营工具
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              从文案到图片，从生成到管理，全方位覆盖跨境运营需求
+              从内容草稿到项目管理，串起常用的商品运营环节
             </p>
           </div>
         </ScrollAnimate>
@@ -72,7 +26,7 @@ export function Features() {
               </div>
               <h3 className="text-xl font-semibold mb-3">智能文案生成</h3>
               <p className="text-sm text-muted-foreground leading-relaxed mb-5 max-w-lg">
-                AI 一键生成高质量商品标题、要点描述、短描述和长描述，针对不同平台智能优化，持续提升转化率
+                根据商品资料生成标题、要点和描述草稿，支持编辑、保存和导出。输出可作为运营起点，发布前仍需结合商品事实与平台要求复核。
               </p>
               <div className="flex flex-wrap gap-2 text-xs">
                 {["标题优化", "要点描述", "SEO 文案"].map((tag) => (
@@ -92,7 +46,7 @@ export function Features() {
               </div>
               <h3 className="text-lg font-semibold mb-2">AI 商品图生成</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
-                自动生成专业商品主图和场景图，无需摄影棚和模特
+                根据商品资料与视觉提示生成图片草案，适合探索场景与风格。请检查商品细节、商标和平台图片要求后再使用。
               </p>
             </div>
           </ScrollAnimate>
@@ -106,7 +60,7 @@ export function Features() {
                 <Languages className="size-5 text-platform-shopify" />
               </div>
               <h3 className="font-semibold text-sm mb-1">多语言适配</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">中、英、西语一键切换</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">按项目选择输出语言并生成文案草稿</p>
             </div>
           </ScrollAnimate>
 
@@ -116,7 +70,7 @@ export function Features() {
                 <Sparkles className="size-5 text-platform-amazon" />
               </div>
               <h3 className="font-semibold text-sm mb-1">多平台优化</h3>
-              <p className="text-xs text-muted-foreground leading-relaxed">Amazon · Shopify · TikTok</p>
+              <p className="text-xs text-muted-foreground leading-relaxed">Amazon · Shopify · TikTok Shop 预设</p>
             </div>
           </ScrollAnimate>
         </div>

@@ -98,8 +98,8 @@ function NavLink({
         "flex items-center gap-2.5 rounded-lg text-sm font-medium transition-all duration-200",
         collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5",
         active
-          ? "bg-primary/10 text-primary shadow-sm"
-          : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          ? "bg-sidebar-accent text-sidebar-primary shadow-sm"
+          : "text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-foreground"
       )}
     >
       <Icon className="size-4 shrink-0" />
@@ -160,12 +160,12 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
           onClick={close}
           title={isCollapsed ? "AI 跨境通" : undefined}
         >
-          <div className="flex size-7 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shrink-0">
+          <div className="flex size-7 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground shadow-sm shrink-0">
             <Sparkles className="size-3.5" />
           </div>
           {!isCollapsed && (
-            <span className="text-sm font-bold">
-              AI<span className="text-primary">跨境通</span>
+            <span className="text-sm font-semibold tracking-tight text-sidebar-foreground">
+              AI<span className="text-sidebar-primary">跨境通</span>
             </span>
           )}
         </Link>
@@ -215,12 +215,12 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
 
         {/* Collapse toggle — desktop only, hidden on mobile drawer */}
         {!forceExpanded && (
-          <div className={cn("hidden lg:flex border-t border-border/40 pt-3", isCollapsed ? "px-2 justify-center" : "px-3 justify-end")}>
+          <div className={cn("hidden lg:flex border-t border-sidebar-border pt-3", isCollapsed ? "px-2 justify-center" : "px-3 justify-end")}>
             <button
               type="button"
               onClick={toggleCollapsed}
               title={isCollapsed ? "展开侧栏 (Ctrl+B)" : "折叠侧栏 (Ctrl+B)"}
-              className="inline-flex items-center justify-center gap-1.5 rounded-md p-2 text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 rounded-md p-2 text-sidebar-foreground/55 hover:bg-sidebar-accent hover:text-sidebar-foreground transition-colors"
             >
               {isCollapsed ? (
                 <PanelLeftOpen className="size-4" />
@@ -242,7 +242,7 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-border/40 bg-background/80 backdrop-blur-xl transition-[width] duration-200",
+          "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200",
           collapsed ? "lg:w-16" : "lg:w-56"
         )}
       >
@@ -259,7 +259,7 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
           aria-label="导航菜单"
         >
           <aside
-            className="fixed inset-y-0 left-0 z-50 w-60 bg-background border-r border-border/40 shadow-xl"
+            className="fixed inset-y-0 left-0 z-50 w-60 bg-sidebar text-sidebar-foreground border-r border-sidebar-border shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
             {renderContent(true)}

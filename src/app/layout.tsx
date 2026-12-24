@@ -1,22 +1,9 @@
 import type { Metadata } from "next"
-import { DM_Sans, Noto_Sans_SC } from "next/font/google"
+import { GeistMono } from "geist/font/mono"
+import { GeistSans } from "geist/font/sans"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster } from "@/components/ui/sonner"
 import "./globals.css"
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-})
-
-const notoSansSC = Noto_Sans_SC({
-  subsets: ["latin"],
-  variable: "--font-noto-sc",
-  display: "swap",
-  weight: ["400", "500", "600", "700"],
-})
 
 const siteUrl = "https://www.ai-cea.com"
 const siteName = "AI跨境通"
@@ -88,7 +75,7 @@ export default function RootLayout({
   return (
     <html
       lang="zh-CN"
-      className={`h-full antialiased ${dmSans.variable} ${notoSansSC.variable}`}
+      className={`h-full antialiased ${GeistSans.variable} ${GeistMono.variable}`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">

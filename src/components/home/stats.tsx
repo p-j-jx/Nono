@@ -2,24 +2,24 @@ import { ScrollAnimate } from "@/components/scroll-animate"
 
 const stats = [
   {
-    value: "7",
-    label: "覆盖主流电商平台",
-    sub: "Amazon · Shopify · TikTok Shop · eBay 等",
+    value: "03",
+    label: "平台内容预设",
+    sub: "Amazon · Shopify · TikTok Shop",
   },
   {
-    value: "8",
-    label: "支持输出语言",
-    sub: "中英西德法日葡阿",
+    value: "02",
+    label: "结构化导出格式",
+    sub: "Amazon TSV · Shopify CSV",
   },
   {
-    value: "12",
-    label: "种商品内容格式",
-    sub: "从标题、卖点到图片提示词",
+    value: "CSV",
+    label: "批量资料导入",
+    sub: "下载模板、预览后创建项目",
   },
   {
-    value: "100%",
-    label: "可下载导出",
-    sub: "Amazon TSV / Shopify CSV",
+    value: "可复用",
+    label: "项目与历史记录",
+    sub: "继续编辑、收藏和整理内容",
   },
 ]
 

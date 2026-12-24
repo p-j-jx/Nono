@@ -143,7 +143,8 @@ function checkLength(
   max: number,
   label: string
 ): CheckResult {
-  const len = content.length
+  // Count Unicode code points so emoji and supplementary characters are not split in the UI.
+  const len = Array.from(content).length
   if (len < min) {
     return {
       id: `length-${label}`,

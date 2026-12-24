@@ -20,13 +20,13 @@ export function Navbar() {
   const { data: session } = useSession()
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-border/30 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60 shadow-sm shadow-black/5">
+    <header className="fixed left-0 right-0 top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-2xl supports-[backdrop-filter]:bg-background/65">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <div className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background shadow-sm">
             <Sparkles className="size-4" />
           </div>
-          <span className="text-lg font-bold tracking-tight">
+          <span className="text-lg font-semibold tracking-[-0.03em]">
             AI<span className="text-primary">跨境通</span>
           </span>
         </Link>

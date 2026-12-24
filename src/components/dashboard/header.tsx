@@ -34,8 +34,8 @@ export function DashboardHeader() {
   const { open, toggle } = useSidebar()
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/40 bg-background/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-12 items-center justify-between px-4 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-border/60 bg-background/75 backdrop-blur-xl supports-[backdrop-filter]:bg-background/60">
+      <div className="flex h-14 items-center justify-between px-4 sm:px-6">
         {/* Left: mobile hamburger + mobile logo */}
         <div className="flex items-center gap-2">
           <Button
@@ -51,7 +51,7 @@ export function DashboardHeader() {
 
           {/* Mobile logo (desktop logo is in sidebar) */}
           <Link href="/dashboard" className="flex items-center gap-2 lg:hidden">
-            <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground">
+            <div className="flex size-6 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-sm shadow-primary/20">
               <Sparkles className="size-3" />
             </div>
             <span className="text-sm font-bold">

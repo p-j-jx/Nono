@@ -195,6 +195,9 @@ export default function ListingChecker(props: ListingCheckerProps) {
           </span>
         </div>
       </div>
+      <div className="rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-[11px] leading-relaxed text-muted-foreground">
+        这是基于项目设置与常见平台建议的辅助检查，不等同于平台官方审核，也不会判断产品事实或商标风险。发布前请以目标站点最新规则为准。
+      </div>
 
       {/* Check list */}
       {report.checks.length > 0 && (

@@ -4,7 +4,7 @@ import { Package, Store, Music2, ArrowRight } from "lucide-react"
 const platforms = [
   {
     name: "Amazon",
-    tag: "Listing 优化",
+    tag: "Listing 模板",
     description: "围绕商品搜索场景整理标题、五点描述和后台关键词，方便后续上架与优化",
     icon: Package,
     color: "text-platform-amazon",
@@ -15,7 +15,7 @@ const platforms = [
   {
     name: "Shopify",
     tag: "品牌独立站",
-    description: "品牌故事、SEO Meta 三件套、邮件营销序列，建立品牌心智",
+    description: "商品页内容、SEO 字段与邮件文案草稿",
     icon: Store,
     color: "text-platform-shopify",
     bg: "bg-platform-shopify",
@@ -25,7 +25,7 @@ const platforms = [
   {
     name: "TikTok Shop",
     tag: "短视频带货",
-    description: "3 秒钩子口播脚本、爆款 Hashtag 组合、信息流广告文案",
+    description: "短视频开场、标签建议与广告文案草稿",
     icon: Music2,
     color: "text-platform-tiktok",
     bg: "bg-platform-tiktok",
@@ -44,7 +44,7 @@ export function Platforms() {
               三大平台，各有打法
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              针对每个平台的算法和用户特点，生成最适合的内容
+              使用平台相关模板整理内容结构，结果可编辑并需人工复核
             </p>
           </div>
         </ScrollAnimate>

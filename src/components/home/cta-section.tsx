@@ -17,11 +17,11 @@ export function CTASection() {
             </h2>
 
             <p className="mt-5 text-base sm:text-lg text-primary-foreground/70 max-w-lg mx-auto leading-relaxed">
-              注册即可免费使用，体验 AI 带来的效率革命
+              先用一个真实商品走完流程，再决定哪些环节最值得交给 AI。
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-primary-foreground/60">
-              {["无需信用卡", "7 天免费试用", "随时取消"].map((feature) => (
+              {["支持多平台复用", "规则检查可解释", "内容可以继续编辑"].map((feature) => (
                 <span key={feature} className="inline-flex items-center gap-1.5">
                   <Check className="size-4 text-primary-foreground/40" />
                   {feature}

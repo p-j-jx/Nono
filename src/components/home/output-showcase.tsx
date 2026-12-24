@@ -17,7 +17,7 @@ const platforms: Array<{
   {
     key: "amazon",
     name: "Amazon",
-    tag: "A9 算法优化",
+    tag: "Listing 内容示例",
     icon: Package,
     accent: "text-platform-amazon",
     accentMuted: "bg-platform-amazon-muted",
@@ -33,7 +33,7 @@ const platforms: Array<{
   {
     key: "tiktok",
     name: "TikTok",
-    tag: "短视频带货",
+    tag: "短视频内容示例",
     icon: Music2,
     accent: "text-platform-tiktok",
     accentMuted: "bg-platform-tiktok-muted",
@@ -57,19 +57,19 @@ const outputs: Record<
   amazon: {
     titleLabel: "Product Title",
     title:
-      "Wireless Bluetooth 5.3 Headphones, Active Noise Cancelling Over-Ear, 40Hr Playtime, Hi-Res Audio, Foldable Design with Carrying Case",
+      "Wireless Bluetooth Headphones, Active Noise Cancelling, 40Hr Playtime, Hi-Res Audio, Foldable Design",
     bullets: [
       {
         label: "Bullet 1",
-        text: "INDUSTRY-LEADING ANC: Hybrid active noise cancellation reduces ambient noise by up to 35dB, ideal for travel and focus work.",
+        text: "Active noise cancellation helps reduce surrounding noise during commutes and focused listening.",
       },
       {
         label: "Bullet 2",
-        text: "40-HOUR BATTERY LIFE: Listen all week on a single charge. 10-minute quick charge gives you 5 hours of playback.",
+        text: "Up to 40 hours of battery life, based on the product information provided.",
       },
       {
         label: "Bullet 3",
-        text: "HI-RES CERTIFIED AUDIO: 40mm dynamic drivers deliver studio-grade sound with deep bass and crystal-clear highs.",
+        text: "Hi-Res audio and a foldable design, based on the product information provided.",
       },
     ],
   },
@@ -79,25 +79,25 @@ const outputs: Record<
     bullets: [
       {
         label: "品牌故事",
-        text: "我们相信，好声音应该陪你穿越喧嚣。ProSound Max 用 40 小时不间断续航和定制单元，把工作室的细腻带到通勤路上。",
+        text: "围绕主动降噪、40 小时续航与 Hi-Res 音质整理产品介绍。请补充品牌资料和可核实的技术说明后再发布。",
       },
       {
         label: "SEO Meta",
-        text: "ProSound Max 无线蓝牙降噪耳机 | 40 小时续航 · Hi-Res 音质 · 可折叠便携 | 官方店铺直供",
+        text: "无线蓝牙降噪耳机 | 40 小时续航 · Hi-Res 音质 · 可折叠设计",
       },
       {
         label: "邮件首句",
-        text: "你的耳朵值得更好的——本周限定，ProSound Max 8 折，仅限会员。",
+        text: "用真实优惠与受众信息补全活动邮件，再确认价格、期限和适用条件。",
       },
     ],
   },
   tiktok: {
     titleLabel: "口播脚本（3 秒钩子）",
-    title: "戴上它的第一秒，整个地铁车厢都安静了。",
+    title: "通勤时想少一点环境噪音？看看这副耳机的主动降噪体验。",
     bullets: [
       {
         label: "卖点 1",
-        text: "通勤族必备。一键开启 ANC，把外面那个吵到爆的世界静音 35dB。",
+        text: "开启主动降噪，按真实使用感受描述它适合的通勤场景。",
       },
       {
         label: "Hashtag",
@@ -105,7 +105,7 @@ const outputs: Record<
       },
       {
         label: "信息流广告",
-        text: "上班路上嘈杂崩溃？这副耳机已经让 10 万打工人重新爱上通勤。点击立即体验。",
+        text: "用真实体验素材补充使用感受。避免加入未经核实的销量、评价或效果数据。",
       },
     ],
   },
@@ -122,10 +122,10 @@ export function OutputShowcase() {
         <ScrollAnimate>
           <div className="mx-auto max-w-2xl text-center mb-12">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              同一个产品，三种平台味道
+              同一份商品资料，三种内容结构
             </h2>
             <p className="mt-4 text-muted-foreground text-lg">
-              切换平台，看 AI 如何根据算法和用户习惯重写文案
+              切换模板查看文案结构示例。内容为静态演示，不会实时调用 AI。
             </p>
           </div>
         </ScrollAnimate>
@@ -136,7 +136,7 @@ export function OutputShowcase() {
             <div className="lg:col-span-2">
               <div className="rounded-2xl border border-border/50 bg-card p-6 sticky top-24">
                 <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-4">
-                  输入信息
+                  示例输入 · 虚构商品
                 </div>
 
                 <div className="space-y-4">
@@ -173,7 +173,7 @@ export function OutputShowcase() {
 
                 <div className="mt-6 pt-5 border-t border-border/40 flex items-center gap-2 text-xs text-muted-foreground">
                   <div className="size-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  实时根据平台生成 →
+                  内容示例，用于展示版式 →
                 </div>
               </div>
             </div>
@@ -217,7 +217,7 @@ export function OutputShowcase() {
                     </span>
                   </div>
                   <span className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
-                    <Check className="size-3" /> 已生成
+                    <Check className="size-3" /> 静态样例
                   </span>
                 </div>
 
