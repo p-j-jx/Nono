@@ -1,6 +1,7 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useState, type FormEvent } from "react"
+import { signIn } from "next-auth/react"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -9,15 +10,37 @@ import { Loader2, Eye, EyeOff } from "lucide-react"
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false)
-  const [csrfToken, setCsrfToken] = useState("")
+  const [error, setError] = useState("")
   const [loading, setLoading] = useState(false)
 
-  useEffect(() => {
-    fetch("/api/auth/csrf")
-      .then((r) => r.json())
-      .then((d) => setCsrfToken(d.csrfToken))
-      .catch(() => {})
-  }, [])
+  async function login(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    if (loading) return
+    const values = new FormData(event.currentTarget)
+    setLoading(true)
+    setError("")
+    try {
+      const result = await signIn("credentials", {
+        email: String(values.get("email")).trim(),
+        password: values.get("password"),
+        redirect: false,
+        redirectTo: "/dashboard",
+      })
+      if (!result?.ok || result.error) {
+        setError(result?.error === "CredentialsSignin"
+          ? "邮箱或密码不匹配。请确认当前站点已注册该账号。"
+          : "登录暂时失败，请刷新页面后重试。")
+        return
+      }
+      // Stay on the origin that received the authentication cookie.
+      const path = new URLSearchParams(window.location.search).get("callbackUrl") || ""
+      window.location.assign(/^\/dashboard(?:\/|$)/.test(path) ? path : "/dashboard")
+    } catch {
+      setError("无法连接登录服务，请稍后重试。")
+    } finally {
+      setLoading(false)
+    }
+  }
 
   return (
     <div className="w-full max-w-sm animate-scale-in">
@@ -37,11 +60,10 @@ export default function LoginPage() {
         <form
           action="/api/auth/callback/credentials"
           method="POST"
-          onSubmit={() => setLoading(true)}
+          onSubmit={login}
           className="space-y-5"
         >
-          <input name="csrfToken" type="hidden" value={csrfToken} />
-          <input name="callbackUrl" type="hidden" value="/dashboard" />
+          {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
 
           <div className="space-y-2">
             <Label htmlFor="email">邮箱</Label>
