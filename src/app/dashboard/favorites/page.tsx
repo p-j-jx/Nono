@@ -32,7 +32,7 @@ export default async function FavoritesPage({
       contentType: { in: currentGroup.types },
     },
     include: {
-      project: { select: { productName: true, platform: true } },
+      project: { select: { id: true, productName: true, platform: true } },
     },
     orderBy: { createdAt: "desc" },
   })

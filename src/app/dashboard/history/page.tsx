@@ -32,6 +32,7 @@ import {
   Calculator,
 } from "lucide-react"
 import { Highlight } from "@/components/highlight"
+import { platformLabels } from "@/types"
 
 const PAGE_SIZE = 20
 
@@ -41,10 +42,16 @@ const contentTypeConfig: Record<
 > = {
   title: { label: "商品标题", icon: FileText, color: "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300" },
   bulletPoints: { label: "要点描述", icon: ListOrdered, color: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300" },
-  shortDesc: { label: "短描述", icon: AlignLeft, color: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300" },
+  shortDesc: { label: "短描述", icon: AlignLeft, color: "bg-indigo-100 text-indigo-700 dark:bg-indigo-900/40 dark:text-indigo-300" },
   longDesc: { label: "长描述", icon: BookOpen, color: "bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300" },
+  adCopy: { label: "广告文案", icon: FileText, color: "bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300" },
+  seoKeywords: { label: "SEO 关键词", icon: ListOrdered, color: "bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300" },
+  brandStory: { label: "品牌故事", icon: BookOpen, color: "bg-teal-100 text-teal-700 dark:bg-teal-900/40 dark:text-teal-300" },
   mainImage: { label: "商品主图", icon: ImageIcon, color: "bg-pink-100 text-pink-700 dark:bg-pink-900/40 dark:text-pink-300" },
   sceneImage: { label: "场景图", icon: ImagePlus, color: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300" },
+  banner: { label: "Banner 图", icon: ImageIcon, color: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300" },
+  socialMediaImage: { label: "社媒图", icon: ImagePlus, color: "bg-cyan-100 text-cyan-700 dark:bg-cyan-900/40 dark:text-cyan-300" },
+  promoPoster: { label: "促销海报", icon: ImageIcon, color: "bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300" },
 }
 
 const analysisTypeConfig: Record<
@@ -69,12 +76,6 @@ const analysisTypeConfig: Record<
     color: "bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300",
     href: "/dashboard/tax",
   },
-}
-
-const platformLabels: Record<string, string> = {
-  amazon: "Amazon",
-  shopify: "Shopify",
-  tiktok: "TikTok Shop",
 }
 
 function formatDate(date: Date): string {
@@ -374,6 +375,9 @@ export default async function HistoryPage({
             <SelectItem value="bulletPoints">要点描述</SelectItem>
             <SelectItem value="shortDesc">短描述</SelectItem>
             <SelectItem value="longDesc">长描述</SelectItem>
+            <SelectItem value="adCopy">广告文案</SelectItem>
+            <SelectItem value="seoKeywords">SEO 关键词</SelectItem>
+            <SelectItem value="brandStory">品牌故事</SelectItem>
             <SelectItem value="mainImage">商品主图</SelectItem>
             <SelectItem value="sceneImage">场景图</SelectItem>
           </SelectContent>
@@ -384,9 +388,11 @@ export default async function HistoryPage({
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="">全部平台</SelectItem>
-            <SelectItem value="amazon">Amazon</SelectItem>
-            <SelectItem value="shopify">Shopify</SelectItem>
-            <SelectItem value="tiktok">TikTok Shop</SelectItem>
+            {Object.entries(platformLabels).map(([val, label]) => (
+              <SelectItem key={val} value={val}>
+                {label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
         <input type="hidden" name="favorited" value={favorited ? "true" : ""} />
@@ -466,7 +472,7 @@ export default async function HistoryPage({
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 mb-1">
                           <Link
-                            href={`/results?projectId=${record.projectId}`}
+                            href={`/dashboard/${record.projectId}`}
                             className="text-sm font-medium hover:text-primary transition-colors truncate"
                           >
                             <Highlight text={record.projectName} query={q || undefined} />
@@ -501,7 +507,7 @@ export default async function HistoryPage({
                             {formatDate(new Date(record.createdAt))}
                           </span>
                           <Link
-                            href={`/results?projectId=${record.projectId}`}
+                            href={`/dashboard/${record.projectId}`}
                             className="flex items-center gap-1 text-[11px] text-primary/70 hover:text-primary transition-colors"
                           >
                             <ExternalLink className="size-3" />

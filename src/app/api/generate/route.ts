@@ -333,6 +333,8 @@ export async function POST(req: Request) {
     }
 
     let content: string
+    let isFallback = false
+    let fallbackReason: string | undefined
 
     // Resolve unified AI client (supports DeepSeek, OpenAI, Gemini, Qwen, SiliconFlow, OpenRouter)
     const resolved = await resolveUserAIClient(session.user.id)
@@ -350,12 +352,16 @@ export async function POST(req: Request) {
         content = result.content
       } catch (aiError) {
         console.error("AI API 调用失败，使用模拟数据:", aiError)
+        isFallback = true
+        fallbackReason = "AI 接口调用失败，已返回示例模板内容，请检查模型配置或 API Key"
         const generateFn = sampleContents[contentType]
         content = generateFn
           ? generateFn(project.productName)
           : `已生成${contentTypeLabels[contentType] || contentType}内容`
       }
     } else {
+      isFallback = true
+      fallbackReason = "尚未配置 AI API Key，已返回示例模板内容，请在「模型与设置」中配置"
       const generateFn = sampleContents[contentType]
       content = generateFn
         ? generateFn(project.productName)
@@ -400,7 +406,7 @@ export async function POST(req: Request) {
       },
     })
 
-    return NextResponse.json({ record })
+    return NextResponse.json({ record, isFallback, fallbackReason })
   } catch (err) {
     console.error("[Generate]", err)
     return NextResponse.json({ error: "生成失败" }, { status: 500 })

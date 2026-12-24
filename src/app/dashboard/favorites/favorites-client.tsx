@@ -22,6 +22,7 @@ type FavoriteRecord = {
   imageUrl: string | null
   createdAt: Date
   project: {
+    id: string
     productName: string
     platform: string
   }
@@ -104,9 +105,12 @@ export function FavoritesClient({
                   <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[11px] font-medium text-primary shrink-0">
                     {contentTypeLabels[record.contentType] || record.contentType}
                   </span>
-                  <span className="text-xs text-muted-foreground truncate">
+                  <Link
+                    href={`/dashboard/${record.project.id}`}
+                    className="text-xs text-muted-foreground hover:text-primary transition-colors truncate"
+                  >
                     {record.project.productName}
-                  </span>
+                  </Link>
                   <span className="text-[10px] text-muted-foreground shrink-0">
                     {new Date(record.createdAt).toLocaleDateString("zh-CN")}
                   </span>

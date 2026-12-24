@@ -359,6 +359,8 @@ export default function ImageStudioPage() {
                 setBgColor("#FFFFFF")
                 setBrightness(100)
                 setContrast(100)
+                setWhitenBg(false)
+                setWhitenThreshold(232)
                 setBadgeText("")
                 setSpecBarText("")
                 setBrandWatermark("")
@@ -675,18 +677,43 @@ export default function ImageStudioPage() {
                 </Button>
               </div>
             </CardHeader>
-            <CardContent className="flex-1 flex items-center justify-center p-6 bg-muted/20 min-h-[420px]">
+            <CardContent className="flex-1 flex flex-col items-center justify-center p-6 bg-muted/20 min-h-[420px] gap-4">
               {sourceImg ? (
-                <div className="relative max-w-full flex items-center justify-center">
-                  <canvas
-                    ref={canvasRef}
-                    className="max-h-[520px] max-w-full rounded-xl border border-border shadow-lg object-contain"
-                    style={{
-                      background:
-                        "repeating-conic-gradient(#e2e8f0 0% 25%, #fff 0% 50%) 50% / 14px 14px",
-                    }}
-                  />
-                </div>
+                <>
+                  <div className="relative max-w-full flex items-center justify-center">
+                    <canvas
+                      ref={canvasRef}
+                      className="max-h-[500px] max-w-full rounded-xl border border-border shadow-md object-contain"
+                      style={{
+                        background:
+                          "repeating-conic-gradient(#e2e8f0 0% 25%, #fff 0% 50%) 50% / 14px 14px",
+                      }}
+                    />
+                  </div>
+                  <div className="w-full pt-3 border-t border-border/50 flex items-center justify-between gap-2 flex-wrap">
+                    <span className="text-[11px] text-muted-foreground">
+                      单平台快速导出：
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {PRESETS.slice(0, 4).map((p) => (
+                        <Button
+                          key={p.id}
+                          type="button"
+                          variant="outline"
+                          size="xs"
+                          onClick={() => {
+                            downloadSingle(p)
+                            toast.success(`已导出 ${p.label} (${p.width}×${p.height})`)
+                          }}
+                          className="h-7 gap-1 text-[11px]"
+                        >
+                          <Download className="size-3" />
+                          {p.label}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                </>
               ) : (
                 <div className="text-center space-y-3 py-12">
                   <ImageIcon className="size-12 text-muted-foreground/25 mx-auto" />

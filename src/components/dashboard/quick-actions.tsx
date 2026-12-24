@@ -69,38 +69,54 @@ const actions = [
 
 export function QuickActions() {
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-      {actions.map((action) => {
-        const Icon = action.icon
-        return (
-          <Link key={action.title} href={action.href}>
-            <Card className="group relative overflow-hidden transition-all duration-200 hover:border-primary/35 hover:shadow-md h-full cursor-pointer">
-              <CardContent className="p-5 relative flex flex-col h-full">
-                <div className="flex items-start justify-between gap-2 mb-3">
-                  <div
-                    className={`flex size-10 items-center justify-center rounded-xl ${action.iconBg}`}
-                  >
-                    <Icon className={`size-5 ${action.iconColor}`} />
+    <div>
+      <div className="flex items-center justify-between gap-2 mb-3.5">
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-foreground">高频效率工具</h2>
+          <span className="text-[11px] text-muted-foreground hidden sm:inline">
+            本地引擎零额度，打开即用
+          </span>
+        </div>
+        <Link
+          href="/dashboard/tools"
+          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
+        >
+          全部工具 & 大促日历 <ArrowRight className="size-3" />
+        </Link>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+        {actions.map((action) => {
+          const Icon = action.icon
+          return (
+            <Link key={action.title} href={action.href}>
+              <Card className="group relative overflow-hidden transition-all duration-150 hover:border-primary/35 hover:shadow-sm h-full cursor-pointer">
+                <CardContent className="p-5 relative flex flex-col h-full">
+                  <div className="flex items-start justify-between gap-2 mb-3">
+                    <div
+                      className={`flex size-9 items-center justify-center rounded-lg ${action.iconBg}`}
+                    >
+                      <Icon className={`size-4.5 ${action.iconColor}`} />
+                    </div>
+                    <span className="rounded-md bg-muted px-2 py-0.5 text-[10px] font-medium text-muted-foreground">
+                      {action.tag}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
-                    {action.tag}
-                  </span>
-                </div>
-                <h3 className="text-sm font-bold mb-1 group-hover:text-primary transition-colors">
-                  {action.title}
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed flex-1">
-                  {action.desc}
-                </p>
-                <div className="flex items-center gap-1 mt-3.5 text-xs font-semibold text-primary/80 group-hover:text-primary transition-colors">
-                  打开工具
-                  <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        )
-      })}
+                  <h3 className="text-sm font-semibold mb-1 group-hover:text-primary transition-colors">
+                    {action.title}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed flex-1">
+                    {action.desc}
+                  </p>
+                  <div className="flex items-center gap-1 mt-3.5 text-xs font-medium text-primary/80 group-hover:text-primary transition-colors">
+                    打开工具
+                    <ArrowRight className="size-3 transition-transform duration-150 group-hover:translate-x-0.5" />
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          )
+        })}
+      </div>
     </div>
   )
 }

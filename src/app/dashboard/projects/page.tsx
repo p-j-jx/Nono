@@ -56,7 +56,7 @@ export default async function ProjectsPage({
               共 {projects.length} 个项目
             </p>
           </div>
-          <Button render={<a href="/dashboard/new" />} className="gap-2 shadow-lg shadow-primary/20">
+          <Button render={<a href="/dashboard/new" />} className="gap-2">
             <Plus className="size-4" />
             新建项目
           </Button>
@@ -101,6 +101,14 @@ export default async function ProjectsPage({
           <Search className="size-3.5" />
           搜索
         </Button>
+        {(q || platform || (sort && sort !== "updated")) && (
+          <Link
+            href="/dashboard/projects"
+            className="inline-flex items-center h-9 px-2.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+          >
+            重置筛选
+          </Link>
+        )}
       </form>
 
       {projects.length === 0 ? (

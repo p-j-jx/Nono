@@ -151,7 +151,11 @@ export function ProjectDetail({ project }: { project: Project }) {
   async function handleGenerate(contentType: string) {
     setGenerating(contentType)
 
-    const [data, err] = await safeFetch<{ record: GenerationRecord }>("/api/generate", {
+    const [data, err] = await safeFetch<{
+      record: GenerationRecord
+      isFallback?: boolean
+      fallbackReason?: string
+    }>("/api/generate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
@@ -172,7 +176,13 @@ export function ProjectDetail({ project }: { project: Project }) {
 
     if (data?.record) {
       setRecords((prev) => [data.record, ...prev])
-      toast.success(`${contentTypeLabels[contentType] || contentType} 生成成功！`)
+      if (data.isFallback) {
+        toast.warning(
+          data.fallbackReason || "当前返回的是示例模板内容，请先在「模型与设置」中配置 AI API Key"
+        )
+      } else {
+        toast.success(`${contentTypeLabels[contentType] || contentType} 生成成功！`)
+      }
       trackEvent("content_generated", {
         content_type: contentType,
         platform: project.platform,

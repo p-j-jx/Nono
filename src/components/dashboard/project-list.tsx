@@ -2,7 +2,7 @@ import Link from "next/link"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ProjectCard } from "./project-card"
-import { Package, Plus, LayoutTemplate } from "lucide-react"
+import { Package, Plus, LayoutTemplate, ArrowRight } from "lucide-react"
 
 type ProjectListProject = {
   id: string
@@ -13,7 +13,13 @@ type ProjectListProject = {
   updatedAt: Date
 }
 
-export function ProjectList({ projects }: { projects: ProjectListProject[] }) {
+export function ProjectList({
+  projects,
+  limit,
+}: {
+  projects: ProjectListProject[]
+  limit?: number
+}) {
   if (projects.length === 0) {
     return (
       <Card className="border-dashed">
@@ -40,20 +46,32 @@ export function ProjectList({ projects }: { projects: ProjectListProject[] }) {
     )
   }
 
+  const visibleProjects = limit ? projects.slice(0, limit) : projects
+
   return (
     <div>
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-3.5 gap-2">
         <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold">项目列表</h2>
-          <span className="text-[11px] text-muted-foreground">共 {projects.length} 个</span>
+          <h2 className="text-sm font-semibold">最近项目</h2>
+          <span className="text-[11px] text-muted-foreground tabular-nums">共 {projects.length} 个</span>
         </div>
-        <Button variant="outline" size="sm" className="gap-1.5 h-8 text-xs" render={<a href="/dashboard/new" />}>
-          <Plus className="size-3.5" />
-          新建项目
-        </Button>
+        <div className="flex items-center gap-2">
+          {limit && projects.length > limit && (
+            <Link
+              href="/dashboard/projects"
+              className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
+            >
+              全部项目 <ArrowRight className="size-3" />
+            </Link>
+          )}
+          <Button variant="outline" size="sm" className="gap-1.5 h-8 text-xs" render={<a href="/dashboard/new" />}>
+            <Plus className="size-3.5" />
+            新建项目
+          </Button>
+        </div>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
+      <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {visibleProjects.map((project) => (
           <ProjectCard
             key={project.id}
             id={project.id}

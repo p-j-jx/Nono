@@ -23,6 +23,11 @@ import {
   decryptSecret,
   isEncryptedSecret,
 } from "../src/lib/crypto.ts"
+import {
+  parseCsvLine,
+  splitCsvLines,
+  escapeCsvCell,
+} from "../src/lib/csv-utils.ts"
 
 test("profit calculator: net profit, break-even, and reverse target margin pricing", () => {
   const input = {
@@ -135,4 +140,19 @@ test("crypto: AES-256-GCM round-trip encryption & legacy plaintext compatibility
 
   // Legacy plaintext compatibility
   assert.equal(decryptSecret("sk-legacy-plaintext"), "sk-legacy-plaintext")
+})
+
+test("csv-utils: RFC 4180 quoted commas, escaped quotes, BOM & CRLF handling", () => {
+  const sample =
+    '\uFEFF商品名称,目标平台,语言,产品特点,核心卖点\r\n"Headphones, Pro ""Max""",amazon,en,"ANC, 40H Battery",Fast Charge\r\nYoga Set,shopify,zh,高弹面料,轻盈透气'
+  const lines = splitCsvLines(sample)
+  assert.equal(lines.length, 3)
+
+  const row1 = parseCsvLine(lines[1])
+  assert.equal(row1[0], 'Headphones, Pro "Max"')
+  assert.equal(row1[1], "amazon")
+  assert.equal(row1[3], "ANC, 40H Battery")
+
+  assert.equal(escapeCsvCell('A, "B"'), '"A, ""B"""')
+  assert.equal(escapeCsvCell("plain"), "plain")
 })

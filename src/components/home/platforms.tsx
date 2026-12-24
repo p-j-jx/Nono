@@ -4,33 +4,36 @@ import { Package, Store, Music2, ArrowRight } from "lucide-react"
 const platforms = [
   {
     name: "Amazon",
-    tag: "Listing 优化",
-    description: "符合 A9 算法的标题、五点描述、Backend Keywords，直接提升搜索排名",
+    tag: "A9 算法 & FBA",
+    description: "2000px 纯白主图、250-Byte Search Terms 去重、PPC 广告否词与 FBA 抛重利润一站搞定",
     icon: Package,
     color: "text-platform-amazon",
     bg: "bg-platform-amazon",
     bgMuted: "bg-platform-amazon-muted",
-    href: "/dashboard/templates/amazon",
+    href: "/tools/keywords",
+    cta: "免费体验 250-Byte 工具",
   },
   {
     name: "Shopify",
     tag: "品牌独立站",
-    description: "品牌故事、SEO Meta 三件套、邮件营销序列，建立品牌心智",
+    description: "4:5 商品图 WebP 压缩、品牌故事、Google SEO Meta 三件套与实时汇率英文报价单",
     icon: Store,
     color: "text-platform-shopify",
     bg: "bg-platform-shopify",
     bgMuted: "bg-platform-shopify-muted",
-    href: "/dashboard/templates/shopify",
+    href: "/tools/image-studio",
+    cta: "免费体验商品图工坊",
   },
   {
     name: "TikTok Shop",
     tag: "短视频带货",
-    description: "3 秒钩子口播脚本、爆款 Hashtag 组合、信息流广告文案",
+    description: "9:16 竖版封面套裁、3 秒钩子口播分镜脚本、爆款 Hashtag 组合与利润定价核算",
     icon: Music2,
     color: "text-platform-tiktok",
     bg: "bg-platform-tiktok",
     bgMuted: "bg-platform-tiktok-muted",
-    href: "/dashboard/templates/tiktok",
+    href: "/tools/profit",
+    cta: "免费体验利润计算器",
   },
 ]
 
@@ -41,10 +44,10 @@ export function Platforms() {
         <ScrollAnimate>
           <div className="mx-auto max-w-2xl text-center mb-14">
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              三大平台，各有打法
+              多平台规则适配，打开即用
             </h2>
-            <p className="mt-4 text-muted-foreground text-lg">
-              针对每个平台的算法和用户特点，生成最适合的内容
+            <p className="mt-4 text-muted-foreground text-base sm:text-lg">
+              深度适配 Amazon、Shopify、TikTok Shop，同时覆盖 eBay、Etsy、Walmart 与 AliExpress 共 7 大跨境渠道
             </p>
           </div>
         </ScrollAnimate>
@@ -75,7 +78,7 @@ export function Platforms() {
                       {platform.description}
                     </p>
                     <div className="mt-4 flex items-center gap-1 text-xs font-medium text-primary group-hover:gap-2 transition-all duration-200">
-                      查看模板 <ArrowRight className="size-3" />
+                      {platform.cta} <ArrowRight className="size-3" />
                     </div>
                   </div>
                 </a>
