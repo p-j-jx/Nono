@@ -30,6 +30,7 @@ const navSections = [
   {
     label: "总览",
     items: [
+      { label: "本地经营台", href: "/", icon: Wrench },
       { label: "仪表盘", href: "/dashboard", icon: LayoutDashboard },
     ],
   },
@@ -142,7 +143,7 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
 
   const isActive = (href: string) => {
     if (href === "/dashboard") return pathname === "/dashboard"
-    return pathname.startsWith(href)
+    return href === "/" ? pathname === "/" : pathname.startsWith(href)
   }
 
   // Mobile drawer always shows expanded view regardless of desktop collapsed state

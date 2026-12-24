@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 250" fill="none">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#a8deda"/><stop offset=".72" stop-color="#fff0cf"/></linearGradient>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#78c5be"/><stop offset="1" stop-color="#258e90"/></linearGradient>
+ <linearGradient id="mist"><stop stop-color="#edf6ee"/><stop offset="1" stop-color="#edf6ee" stop-opacity="0"/></linearGradient>
+ <pattern id="rib" width="6" height="24" patternUnits="userSpaceOnUse"><path stroke="#173842" opacity=".22" stroke-width="2" d="M2 0v24"/></pattern>
+ <g id="box"><rect width="56" height="21" rx="1"/><rect width="56" height="21" fill="url(#rib)"/><path d="M0 1h56" stroke="#fff" opacity=".6"/></g>
+ <g id="bird" stroke="#235061" stroke-width="2" stroke-linecap="round"><path d="M0 0q7 0 10 6 1-5 9-7"/></g>
+ <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h820v250H0z"/>
+<circle cx="576" cy="95" r="66" fill="#ffb365"/>
+<path fill="#fff8df" opacity=".82" d="M159 93q58-5 74-17t46-5q24-25 55 1 21-4 30 7l94 7zm447-34q34-1 47-13t36-8q21-31 54-8 13-4 32 11l45 6v5zM392 119l93-8 33 4 88 3z"/>
+<path fill="#9ec4b3" d="M75 161l124-36 37 6 54-21 43 23 64-12 67 30 113-9 86-32 44 4 74-34 39 12v90H75z"/>
+<path fill="#5eaaa6" d="M70 179l175-40 50 4 31-8 86 36 193-16 89-19 26 2 100-28v79H70z"/>
+<path fill="url(#sea)" d="M0 171h820v79H0z"/>
+<path fill="#fff1bf" opacity=".7" d="M560 175h95l-49 4 79 3-96 4 44 3-102 8 45-15zM232 197l146-7-19 5zM621 224l104-7-21 6z"/>
+<path fill="#24636c" d="M625 178l40-8 14-8 41-8 31-17 69 9v32z"/>
+<path fill="#133e50" d="M690 182l34-11 17 1 41-22 38-2v34z"/>
+<g transform="translate(734 53)">
+<path fill="#fff4da" d="M-9 30H9l7 77h-32z"/><path fill="#e65c37" d="M-10 39h20l2 17h-24zm-3 36h26l2 17h-30z"/>
+<path fill="#163f4a" d="M-16 30h32l-4 5h-24zm5-2V12h22v16zM-15 12L0 2l15 10zm14-3V-4h2V9zM-3 100h6v7h-6z"/>
+<path fill="#ffe3a1" d="M-8 15H7v10H-8z"/><path stroke="#153848" d="M0 15v11m-16 4v-6h32v6"/>
+</g>
+<g transform="translate(295 69)">
+<path stroke="#244455" stroke-width="2" d="M45 51V7m-7 10h15m-9-6h6M20 35h52M26 96V33"/>
+<path fill="#ff6935" d="M46 7l18 4-18 5zM8 53h15v42H8z"/>
+<path fill="#16354a" d="M8 53h15v7H8zM16 33h61v5H16z"/>
+<path fill="#fff6da" d="M20 38h52v14h-6v44H25V52h-5z"/>
+<path stroke="#215568" stroke-width="5" stroke-dasharray="7 3" d="M23 44h46M31 61h31M31 73h31M31 85h31"/>
+<use href="#box" x="73" y="49" fill="#e56736"/><use href="#box" x="130" y="49" fill="#196474"/><use href="#box" x="187" y="49" fill="#ffc35a"/><use href="#box" x="244" y="49" fill="#ef6835"/>
+<use href="#box" x="130" y="27" fill="#f59848"/><use href="#box" x="187" y="27" fill="#f05c2c"/>
+<use href="#box" x="73" y="71" fill="#ffb133"/><use href="#box" x="130" y="71" fill="#f47d38"/><use href="#box" x="187" y="71" fill="#198794"/><use href="#box" x="244" y="71" fill="#ffb84c"/>
+<path stroke="#173949" stroke-width="2" d="M321 84V55m-6 8h12"/>
+<path fill="#112f43" d="M-7 89h291l13-11 61-4-40 51H11z"/>
+<path fill="#224b59" d="M-7 89h291l-13 36H11z"/>
+<path fill="#eb5d31" d="M6 116h320l-8 12H12z"/>
+<path stroke="#fff6da" stroke-width="3" stroke-dasharray="4 6" d="M22 99h43m239-8h21"/>
+<text x="96" y="109" font-family="Arial,sans-serif" font-size="13" letter-spacing="4" font-weight="bold" fill="#ffedd1">NONO</text>
+</g>
+<path fill="#ecffed" d="M145 200l144-8 40 6 93 1-99 5zm367 0l83-4 24-10-3 6 33-9-19 12 35 2-41 4zM267 224l130-7-32 6z"/>
+<path fill="#116372" opacity=".65" d="M315 202h291l-89 7 49 4-150 3 23-5-119-2 67-3zM441 226l143-4-24 4-96 4zM217 243l103-10 49 3-42 4z"/>
+<use href="#bird" x="443" y="44"/><use href="#bird" transform="translate(474 30) scale(.7)"/><use href="#bird" transform="translate(488 61) scale(.54)"/>
+<path fill="#154656" d="M657 250l49-14 23 1 20-15 36-9 35-21v58z"/>
+<path filter="url(#grain)" opacity=".09" d="M0 0h820v250H0z"/>
+<path fill="url(#mist)" d="M0 0h315v250H0z"/>
+</svg>

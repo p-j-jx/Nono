@@ -10,7 +10,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 const navLinks = [
   { label: "经营工具", href: "/lab" },
   { label: "商品运营台", href: "/" },
-  { label: "常见问题", href: "/#faq" },
+  { label: "常见问题", href: "/simulation#faq" },
 ]
 
 export function Navbar({ signedIn = false }: { signedIn?: boolean }) {

@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.next-preview/
 /src/.next/
 /out/
 
