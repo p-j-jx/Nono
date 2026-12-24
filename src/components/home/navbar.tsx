@@ -9,7 +9,7 @@ import { Button, buttonVariants } from "@/components/ui/button"
 
 const navLinks = [
   { label: "经营工具", href: "/lab" },
-  { label: "平台示例", href: "/#platforms" },
+  { label: "商品运营台", href: "/" },
   { label: "常见问题", href: "/#faq" },
 ]
 

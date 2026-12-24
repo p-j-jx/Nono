@@ -11,7 +11,7 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
   if (!session?.user?.id || typeof project !== "string") notFound()
   const item = await prisma.productProject.findFirst({
     where: { id: project, userId: session.user.id },
-    select: { productName: true, keywords: true, bannedWords: true, platform: true, priceRange: true },
+    select: { productName: true, keywords: true, bannedWords: true, platform: true },
   })
   if (!item) notFound()
   const latest = (types: string[]) => prisma.generationRecord.findFirst({
@@ -19,10 +19,8 @@ export default async function ToolsPage({ searchParams }: { searchParams: Promis
     orderBy: { createdAt: "desc" },
     select: { content: true },
   })
-  const [title, description] = await Promise.all([latest(["title"]), latest(["longDesc", "shortDesc", "bulletPoints"])])
-  const priceValues = (item.priceRange ?? "").match(/\d+(?:\.\d+)?/g)?.map(Number) ?? []
-  const suggestedPrice = priceValues.find(value => value > 0)
-  return <Toolkit key={project} tool={tool} productName={item.productName} suggestedPrice={suggestedPrice} draft={{
+  const [title, description] = await Promise.all([latest(["title"]), latest(item.platform==="tiktok"?["adCopy","shortDesc"]:["longDesc", "shortDesc", "bulletPoints"])])
+  return <Toolkit key={project} tool={tool} draft={{
     ...item, id: project, title: title?.content ?? "", description: description?.content ?? "",
   }}/>
 }

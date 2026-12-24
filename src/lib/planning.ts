@@ -17,7 +17,7 @@ export function planStock(s: StockInputs) {
   const beforeArrival = s.onHand - s.dailySales * Math.min(s.arrival, s.lead)
   const beforeNext = s.onHand - s.dailySales * Math.min(s.arrival, horizon)
   const atEnd = s.onHand + (s.arrival <= horizon ? s.incoming : 0) - s.dailySales * horizon
-  const gap = Math.ceil(Math.max(0, -beforeArrival) - 1e-8)
+  const gap = Math.ceil(Math.max(0, -beforeArrival, s.dailySales * s.lead - s.onHand - (s.arrival <= s.lead ? s.incoming : 0)) - 1e-8)
   const required = Math.max(0, -atEnd, -beforeNext)
   const cartons = Math.max(0, Math.ceil(required / s.carton - 1e-8))
   const units = cartons * s.carton

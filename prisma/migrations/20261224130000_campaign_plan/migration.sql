@@ -1,0 +1,4 @@
+CREATE TABLE IF NOT EXISTS CampaignPlan (
+    seq INTEGER PRIMARY KEY AUTOINCREMENT, projectId TEXT NOT NULL REFERENCES ProductProject(id) ON DELETE CASCADE ON UPDATE CASCADE,
+    data TEXT NOT NULL, saved TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS CampaignPlan_projectId_seq_idx ON CampaignPlan(projectId, seq);

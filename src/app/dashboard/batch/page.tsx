@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { toast } from "sonner"
 import {
+  platformContentTypes, contentTypeLabels,
   platformLabels,
   languageLabels,
 } from "@/types"
@@ -133,6 +134,11 @@ export default function BatchPage() {
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [parsedData, setParsedData] = useState<ParseResult | null>(null)
   const [rawCsv, setRawCsv] = useState("")
+  type Job={projectId:string;contentType:string;name:string}
+  const stop=useRef(false)
+  const [jobs,queue]=useState<Job[]>([])
+  const [issues,report]=useState<string[]>([])
+  const [count,progress]=useState(0)
   const [importing, setImporting] = useState(false)
   const [importResults, setImportResults] = useState<{
     success: number
@@ -184,6 +190,9 @@ export default function BatchPage() {
     if (!parsedData || parsedData.rows.length === 0) return
 
     setImporting(true)
+    progress(0)
+    const tasks:Job[]=[]
+    const errors:string[]=[]
     let success = 0
     let failed = 0
     const projectIds: string[] = []
@@ -205,13 +214,21 @@ export default function BatchPage() {
         if (res.ok) {
           success++
           projectIds.push(data.project.id)
+          const allowed=platformContentTypes[row.platform]??[]
+          const types=["title","shortDesc",allowed.includes("bulletPoints")?"bulletPoints":allowed.includes("longDesc")?"longDesc":"adCopy"]
+          for(const contentType of types.filter(t=>allowed.includes(t))) tasks.push({contentType,projectId:data.project.id,name:row.productName})
         } else {
+          errors.push(row.productName+" · "+(data.error||"未能建品"))
           failed++
         }
       } catch {
+        errors.push(row.productName+" · 网络异常，请核对项目列表后再导入")
         failed++
       }
+      progress(success+failed)
     }
+    report(errors)
+    queue(tasks)
 
     setImportResults({ success, failed, projectIds })
     setImporting(false)
@@ -221,39 +238,37 @@ export default function BatchPage() {
   async function handleBatchGenerate() {
     if (!importResults || importResults.projectIds.length === 0) return
 
-    const basicTypes = ["title", "bulletPoints", "shortDesc"]
-    const total = importResults.projectIds.length * basicTypes.length
+    if(!jobs.length||batchGenerating||!window.confirm(`即将请求 ${jobs.length} 项文案，可能消耗额度。请保持本页打开。继续吗？`)) return
+    stop.current=false
     setBatchGenerating(true)
-    setBatchGenProgress({ completed: 0, total })
-
-    let completed = 0
-    let genFailed = 0
-
-    for (const projectId of importResults.projectIds) {
-      for (const contentType of basicTypes) {
-        try {
-          const res = await fetch("/api/generate", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ projectId, contentType }),
-          })
-          if (!res.ok) genFailed++
-        } catch {
-          genFailed++
+    const pending:Job[]=[]
+    const failures:string[]=[]
+    const total=jobs.length
+    setBatchGenProgress({completed:0,total})
+    for(const [i,job] of jobs.entries()){
+      if(stop.current){pending.push(...jobs.slice(i));break}
+      const {projectId,contentType,name}=job
+      try{
+        const res=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({projectId,contentType})})
+        const body=await res.json()
+        if(!res.ok || !body.record){
+          failures.push(name+" · "+contentTypeLabels[contentType]+" · "+(body.error||"生成失败"))
+          pending.push(job)
+          if([401,402,403,429,503].includes(res.status)) stop.current=true
         }
-        completed++
-        setBatchGenProgress({ completed, total })
+      }catch{
+        pending.push(job)
+        failures.push(name+" · 响应异常，请先核对生成记录")
+        stop.current=true
       }
+      setBatchGenProgress({completed:i+1,total})
     }
-
+    report(previous=>[...previous.slice(0,importResults.failed),...failures])
+    queue(pending)
     setBatchGenerating(false)
     setBatchGenProgress(null)
-
-    if (genFailed === 0) {
-      toast.success(`已为 ${importResults.projectIds.length} 个项目生成基础文案`)
-    } else {
-      toast.warning(`生成完成，${genFailed} 项失败`)
-    }
+    if(pending.length) toast.warning(`已完成 ${total-pending.length} 项，剩余 ${pending.length} 项可继续`)
+    else toast.success("基础文案全部完成")
   }
 
   function resetAll() {
@@ -291,7 +306,7 @@ export default function BatchPage() {
 
             <Card
               className="cursor-pointer hover:bg-muted/20 transition-colors"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => !importing && fileInputRef.current?.click()}
             >
               <CardContent className="p-5 flex items-center gap-4">
                 <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-muted/50">
@@ -317,7 +332,7 @@ export default function BatchPage() {
             <CardContent className="p-5">
               <h3 className="text-sm font-semibold mb-2">或直接粘贴 CSV 数据</h3>
               <textarea
-                value={rawCsv}
+                disabled={importing} value={rawCsv}
                 onChange={(e) => {
                   setRawCsv(e.target.value)
                   if (e.target.value.trim()) {
@@ -346,7 +361,7 @@ export default function BatchPage() {
                     </span>
                   </h3>
                   <div className="flex gap-2">
-                    <Button size="sm" variant="outline" onClick={resetAll} className="h-8 text-xs">
+                    <Button disabled={importing} size="sm" variant="outline" onClick={resetAll} className="h-8 text-xs">
                       <Trash2 className="size-3" />
                       清空
                     </Button>
@@ -356,7 +371,7 @@ export default function BatchPage() {
                       ) : (
                         <Check className="size-3" />
                       )}
-                      {importing ? "导入中..." : `导入 ${parsedData.rows.length} 个项目`}
+                      {importing ? `导入中 ${count}/${parsedData.rows.length}` : `导入 ${parsedData.rows.length} 个项目`}
                     </Button>
                   </div>
                 </div>
@@ -450,7 +465,9 @@ export default function BatchPage() {
               成功 {importResults.success} 个，失败 {importResults.failed} 个
             </p>
 
-            {/* Batch generate progress */}
+            {issues.length>0&&<div role="status" className="mb-5 max-h-52 w-full max-w-xl overflow-auto rounded-xl border p-4 text-left text-sm">{issues.map((issue,i)=><p key={i}>{issue}</p>)}</div>}
+            {batchGenerating&&<Button variant="outline" onClick={()=>{stop.current=true;toast.info("当前任务结束后暂停")}}>暂停队列</Button>}
+            {importResults.success>0&&<p className="mb-4 text-sm text-muted-foreground">{jobs.length?"按平台生成标题、短描述与要点、长描述或广告文案。队列仅在当前页面保留。":"生成完成，已保存至各商品项目。"}</p>}
             {batchGenProgress && (
               <div className="w-full max-w-xs mb-5">
                 <div className="flex items-center justify-between mb-1.5">
@@ -471,14 +488,14 @@ export default function BatchPage() {
             )}
 
             <div className="flex gap-3 flex-wrap justify-center">
-              {importResults.success > 0 && !batchGenerating && (
+              {jobs.length > 0 && !batchGenerating && (
                 <Button
                   variant="default"
                   onClick={handleBatchGenerate}
                   className="gap-2 shadow-lg shadow-primary/20"
                 >
                   <Loader2 className="size-4" />
-                  为全部项目生成基础文案
+                  生成剩余 {jobs.length} 项文案
                 </Button>
               )}
               <Button

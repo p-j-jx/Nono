@@ -24,7 +24,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
     <section className="overflow-hidden rounded-2xl border bg-card">
       <div className="flex items-center justify-between border-b p-5">
         <h2 className="font-bold">最近更新的项目</h2>
-        <Link href="/dashboard/projects" className="flex items-center gap-1 text-xs text-primary">全部项目 <ArrowRight className="size-4"/></Link>
+        <Link href="/dashboard/projects" className="flex items-center gap-1 text-xs text-primary">商品任务中心 <ArrowRight className="size-4"/></Link>
       </div>
       <div className="divide-y">
         {projects.map(p => {

@@ -5,7 +5,8 @@ import { ArrowRight, Check, CircleDashed, CircleHelp, Sparkles } from "lucide-re
 import { getProjectReadiness } from "@/lib/project-readiness"
 import type { GenerationRecord, Project } from "@/types"
 
-export function ProjectReadinessCard({ project, records, onGenerate }: {
+export function ProjectReadinessCard({ project, records, busy, onGenerate }: {
+  busy: boolean
   project: Project
   records: GenerationRecord[]
   onGenerate: (contentType: string) => void
@@ -13,7 +14,7 @@ export function ProjectReadinessCard({ project, records, onGenerate }: {
   const readiness = getProjectReadiness(project, records)
   const next = readiness.next
   return (
-    <section className="mb-7 overflow-hidden rounded-2xl border bg-card" aria-labelledby="project-readiness-title">
+    <section className="mt-4 mb-7 overflow-hidden rounded-2xl border bg-card" aria-labelledby="project-readiness-title">
       <div className="grid gap-5 p-5 sm:p-6 lg:grid-cols-[minmax(0,1fr)_minmax(250px,.72fr)] lg:items-center">
         <div>
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -29,7 +30,7 @@ export function ProjectReadinessCard({ project, records, onGenerate }: {
         <aside className="rounded-xl border bg-muted/35 p-4 sm:p-5">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">建议下一步</p>
           {next ? <><h3 className="mt-2 text-base font-bold">{next.label}</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">{next.detail}。完成后，工作台会根据项目已保存的资料继续更新进度。</p>
-            {next.kind === "generate" && next.contentType ? <button onClick={() => onGenerate(next.contentType!)} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"><Sparkles className="size-4"/>生成{next.label}<ArrowRight className="size-4"/></button> : <Link href={`/dashboard/${project.id}/edit`} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">补充商品资料<ArrowRight className="size-4"/></Link>}
+            {next.kind === "generate" && next.contentType ? <button disabled={busy} onClick={() => onGenerate(next.contentType!)} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90"><Sparkles className="size-4"/>生成{next.label}<ArrowRight className="size-4"/></button> : <Link href={`/dashboard/${project.id}/edit`} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-primary px-3.5 text-sm font-semibold text-primary-foreground transition hover:bg-primary/90">补充商品资料<ArrowRight className="size-4"/></Link>}
           </> : <><h3 className="mt-2 text-base font-bold">基础内容已备齐</h3><p className="mt-1 text-xs leading-5 text-muted-foreground">最后用目标平台设置复核标题、描述、关键词和自定义风险词。检查结果仍需要人工判断。</p><Link href={readiness.reviewHref} className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-lg border bg-background px-3.5 text-sm font-semibold transition hover:border-primary hover:text-primary">打开发布前检查<ArrowRight className="size-4"/></Link></>}
         </aside>
       </div>

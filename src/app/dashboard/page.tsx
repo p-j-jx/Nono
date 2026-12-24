@@ -1,3 +1,4 @@
+import { preparedTypes } from "@/lib/portfolio"
 import { auth } from "@/lib/auth"
 import { prisma } from "@/db/prisma"
 import { DashboardBackground } from "@/components/dashboard/dashboard-background"
@@ -41,7 +42,7 @@ export default async function DashboardPage() {
 
   const effectiveQuota = isAdmin ? Infinity : MONTHLY_QUOTA + userBonus
 
-  const [projects, todayRecords, monthGenerations, monthAnalyses, projectCount, totalGenerations] = await Promise.all([
+  const [projects, todayRecords, monthGenerations, monthAnalyses, projectCount, totalGenerations, types] = await Promise.all([
     prisma.productProject.findMany({
       where: { userId: session.user.id },
       orderBy: { updatedAt: "desc" },
@@ -50,7 +51,7 @@ export default async function DashboardPage() {
         id: true, productName: true, platform: true, language: true,
         features: true, sellingPoints: true, specifications: true,
         targetCountry: true, targetAudience: true, useScenario: true, keywords: true,
-        records: { select: { contentType: true, content: true, imageUrl: true }, orderBy: { createdAt: "desc" }, take: 30 },
+
         _count: { select: { records: true } },
       },
     }),
@@ -76,6 +77,7 @@ export default async function DashboardPage() {
     }).catch(() => 0), // AnalysisRecord table may not exist on fresh DB
     prisma.productProject.count({ where: { userId: session.user.id } }),
     prisma.generationRecord.count({ where: { project: { userId: session.user.id } } }),
+    preparedTypes(session.user.id),
   ])
 
   return (
@@ -85,7 +87,7 @@ export default async function DashboardPage() {
         <WelcomeHeader userName={session.user.name || "用户"} projectCount={projectCount}
           todayRecords={todayRecords} totalGenerations={totalGenerations} />
         <QuickActions />
-        {projectCount > 0 ? <ProjectList projects={projects} /> : <OnboardingBanner hasProjects={false} />}
+        {projectCount > 0 ? <ProjectList projects={projects.map(p=>({...p,records:types.get(p.id)??[]}))} /> : <OnboardingBanner hasProjects={false} />}
         {!isAdmin && <UsageBar used={monthGenerations + monthAnalyses} quota={effectiveQuota}
           breakdown={{ generations: monthGenerations, analyses: monthAnalyses }} />}
       </div>

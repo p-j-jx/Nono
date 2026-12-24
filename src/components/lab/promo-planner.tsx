@@ -13,13 +13,12 @@ function Field({ label, value, suffix, min = 0, max, step = 0.01, onChange }: { 
   return <label className="block text-sm"><span className="mb-2 block font-medium">{label}</span><span className="flex items-center rounded-lg border bg-background px-3 focus-within:ring-2 focus-within:ring-primary/30"><input aria-label={label} type="number" min={min} max={max} step={step} value={value} onChange={e => onChange(Number(e.target.value))} className="h-10 w-full bg-transparent font-mono outline-none"/>{suffix && <span className="text-xs text-muted-foreground">{suffix}</span>}</span></label>
 }
 
-export function PromoPlanner({ productName, suggestedPrice }: { productName?: string; suggestedPrice?: number }) {
-  const seeded = { ...initial, name: productName?.trim() ? `${productName.trim()} 活动方案` : initial.name, price: suggestedPrice && Number.isFinite(suggestedPrice) && suggestedPrice > 0 ? suggestedPrice : initial.price }
-  const [data, setData] = useState(seeded)
+export function PromoPlanner() {
+  const [data, setData] = useState(initial)
   const [saved, setSaved] = useState<Scenario[]>([])
   const [ready, setReady] = useState(false)
   useEffect(() => {
-    try { const stored = JSON.parse(localStorage.getItem(storeKey) || "{}"); if (stored.data) setData({ ...seeded, ...stored.data }); if (Array.isArray(stored.saved)) setSaved(stored.saved) } catch { /* Ignore unavailable or malformed local storage. */ }
+    try { const stored = JSON.parse(localStorage.getItem(storeKey) || "{}"); if (stored.data) setData({ ...initial, ...stored.data }); if (Array.isArray(stored.saved)) setSaved(stored.saved) } catch { /* Ignore unavailable or malformed local storage. */ }
     setReady(true)
   }, [])
   useEffect(() => { if (ready) localStorage.setItem(storeKey, JSON.stringify({ data, saved })) }, [data, saved, ready])

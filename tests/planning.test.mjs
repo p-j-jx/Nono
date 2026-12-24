@@ -59,3 +59,29 @@ test("project readiness adapts the required copy to the chosen sales channel", (
   assert.equal(withCopy.steps.find(step => step.key === "body").contentType, "adCopy")
   assert.equal(withCopy.score, 35)
 })
+import { forecast, sample, validPlan } from "../src/lib/campaign.ts"
+
+test("campaign compares like periods and counts stock needed before delivery",()=>{
+  const f=forecast(sample)
+  assert.equal(f.price,42.42)
+  assert.equal(f.first,10)
+  assert.equal(f.series[10],-10)
+  assert.equal(f.series[11],37)
+  assert.equal(f.gap,10)
+  assert.equal(f.units,216)
+  assert.equal(f.lift,39)
+  assert.ok(f.total<f.base)
+  assert.ok(forecast({...sample,growth:String(f.lift)}).total>=f.base)
+})
+test("a late inbound cannot erase the earlier shortfall",()=>{
+  const f=forecast({...sample,transit:"800",eta:"20",lead:"5"})
+  assert.equal(f.units,144)
+  assert.equal(f.gap,0)
+  assert.equal(forecast({...sample,transit:"800",eta:"0"}).first,0)
+  assert.equal(planStock({...stock,incoming:0,arrival:0}).gap,36)
+})
+test("reject incomplete or malformed snapshots and unreachable margins",()=>{
+  assert.ok(validPlan(sample))
+  for(const patch of [{price:""},{carton:"0"},{stock:"1.1"},{ads:"NaN"},{discount:"99"}]) assert.ok(!validPlan({...sample,...patch}))
+  assert.equal(forecast({...sample,target:"85"}).floor,null)
+})

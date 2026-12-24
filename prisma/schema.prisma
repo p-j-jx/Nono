@@ -128,6 +128,7 @@ model ProductProject {
   createdAt             DateTime           @default(now())
   updatedAt             DateTime           @updatedAt
   records               GenerationRecord[]
+  plans                 CampaignPlan[]
   user                  User               @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId, updatedAt(sort: Desc)])
@@ -148,4 +149,14 @@ model GenerationRecord {
   @@index([projectId, contentType])
   @@index([projectId, createdAt(sort: Desc)])
   @@index([favorited])
+}
+
+model CampaignPlan {
+  seq       Int            @id @default(autoincrement())
+  projectId String
+  data      String
+  saved     String
+  project   ProductProject @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@index([projectId, seq])
 }
