@@ -65,6 +65,7 @@ import {
   platformContentTypes,
 } from "@/types"
 import ListingChecker from "@/components/dashboard/listing-checker"
+import { ProjectReadinessCard } from "@/components/dashboard/project-readiness-card"
 import {
   exportForPlatform,
   downloadExport,
@@ -452,6 +453,7 @@ export function ProjectDetail({ project }: { project: Project }) {
             </CardContent>
           </Card>
         )}
+        <ProjectReadinessCard project={project} records={records} onGenerate={handleGenerate}/>
       </div>
 
       {/* Batch Generate */}

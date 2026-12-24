@@ -1,6 +1,7 @@
 import Link from "next/link"
-import { ArrowRight, Package, ScanText } from "lucide-react"
+import { ArrowRight, Package } from "lucide-react"
 import { platformLabels, languageLabels } from "@/types"
+import { getProjectReadiness } from "@/lib/project-readiness"
 
 type Project = {
   id: string
@@ -8,6 +9,14 @@ type Project = {
   platform: string
   language: string
   _count: { records: number }
+  features: string | null
+  sellingPoints: string | null
+  specifications: string | null
+  targetCountry: string | null
+  targetAudience: string | null
+  useScenario: string | null
+  keywords: string | null
+  records: Array<{ contentType: string; content: string | null; imageUrl: string | null }>
 }
 
 export function ProjectList({ projects }: { projects: Project[] }) {
@@ -18,20 +27,21 @@ export function ProjectList({ projects }: { projects: Project[] }) {
         <Link href="/dashboard/projects" className="flex items-center gap-1 text-xs text-primary">全部项目 <ArrowRight className="size-4"/></Link>
       </div>
       <div className="divide-y">
-        {projects.map(p => (
-          <div key={p.id} className="flex items-center justify-between gap-3 px-4 py-4 hover:bg-muted/50 sm:px-6">
+        {projects.map(p => {
+          const readiness = getProjectReadiness(p, p.records)
+          return (
+            <div key={p.id} className="flex items-center justify-between gap-3 px-4 py-4 hover:bg-muted/50 sm:px-6">
             <Link className="flex min-w-0 flex-1 items-center gap-3" href={`/dashboard/${p.id}`}>
               <span className="hidden size-10 shrink-0 place-items-center rounded-xl bg-muted sm:grid"><Package className="size-5"/></span>
               <div className="min-w-0">
                 <h3 className="truncate text-sm font-semibold">{p.productName}</h3>
-                <p className="mt-1 text-xs text-muted-foreground">{platformLabels[p.platform] || p.platform} · {languageLabels[p.language] || p.language} · {p._count.records} 条内容</p>
+                <p className="mt-1 text-xs text-muted-foreground">{platformLabels[p.platform] || p.platform} · {languageLabels[p.language] || p.language} · 准备度 {readiness.score}% · {readiness.next ? `下一步 ${readiness.next.label}` : "可进入发布前复核"}</p>
               </div>
             </Link>
-            {p._count.records ?
-              <Link href={`/dashboard/tools?tool=listing&project=${p.id}`} className="flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs hover:border-primary"><ScanText className="size-4"/>检查文案</Link> :
-              <Link href={`/dashboard/${p.id}`} className="flex shrink-0 items-center gap-1 text-xs text-primary">开始生成 <ArrowRight className="size-4"/></Link>}
-          </div>
-        ))}
+            <Link href={`/dashboard/${p.id}`} className="flex shrink-0 items-center gap-1 text-xs text-primary">继续 <ArrowRight className="size-4"/></Link>
+            </div>
+          )
+        })}
       </div>
     </section>
   )

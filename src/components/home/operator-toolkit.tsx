@@ -52,12 +52,12 @@ export function OperatorToolkit() {
               <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">把运营中的判断也做得更顺手</h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">从生成内容、发布前检查到成本测算，把常用的跨境运营辅助工具放进同一个工作台。</p>
             </div>
-            <Link href="/dashboard/tools" className="inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary">
-              打开运营工具箱 <ArrowRight className="size-4" />
+            <Link href="/lab" className="inline-flex min-h-10 w-fit items-center gap-2 rounded-lg border border-border bg-card px-4 text-sm font-medium transition-colors hover:border-primary/40 hover:text-primary">
+              打开免登录工具箱 <ArrowRight className="size-4" />
             </Link>
           </div>
         </ScrollAnimate>
-        <div className="grid gap-4 md:grid-cols-3">
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {tools.map((tool, index) => {
             const Icon = tool.icon
             return (

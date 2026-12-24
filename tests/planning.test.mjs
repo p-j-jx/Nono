@@ -2,6 +2,7 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { planStock, promotion } from "../src/lib/planning.ts"
 import { calculateUnitEconomics, countCharacters, parseTermList, simulatePromotion } from "../src/lib/market-tools.ts"
+import { getProjectReadiness } from "../src/lib/project-readiness.ts"
 
 const stock = { onHand: 180, dailySales: 12, incoming: 60, arrival: 8, lead: 18, safety: 7, cycle: 21, carton: 24 }
 
@@ -42,4 +43,19 @@ test("promotion simulation identifies target-margin and break-even discount limi
   assert.equal(result.current.marginPercent, 25)
   assert.equal(result.targetDiscountLimit, 27.27272727272728)
   assert.equal(result.breakEvenDiscountLimit, 46.666666666666664)
+})
+test("project readiness adapts the required copy to the chosen sales channel", () => {
+  const project = { id: "p1", platform: "tiktok", features: "", sellingPoints: "", specifications: "", targetCountry: "", targetAudience: "", useScenario: "", keywords: "" }
+  const empty = getProjectReadiness(project, [])
+  assert.equal(empty.score, 0)
+  assert.equal(empty.next.key, "facts")
+  const records = [
+    { contentType: "title", content: "Product name", imageUrl: null },
+    { contentType: "shortDesc", content: "Description", imageUrl: null },
+  ]
+  const withCopy = getProjectReadiness(project, records)
+  assert.equal(withCopy.steps.find(step => step.key === "title").complete, true)
+  assert.equal(withCopy.steps.find(step => step.key === "body").complete, true)
+  assert.equal(withCopy.steps.find(step => step.key === "body").contentType, "adCopy")
+  assert.equal(withCopy.score, 35)
 })

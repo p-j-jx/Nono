@@ -46,7 +46,13 @@ export default async function DashboardPage() {
       where: { userId: session.user.id },
       orderBy: { updatedAt: "desc" },
       take: 6,
-      select: { id: true, productName: true, platform: true, language: true, _count: { select: { records: true } } },
+      select: {
+        id: true, productName: true, platform: true, language: true,
+        features: true, sellingPoints: true, specifications: true,
+        targetCountry: true, targetAudience: true, useScenario: true, keywords: true,
+        records: { select: { contentType: true, content: true, imageUrl: true }, orderBy: { createdAt: "desc" }, take: 30 },
+        _count: { select: { records: true } },
+      },
     }),
     prisma.generationRecord.count({
       where: {
