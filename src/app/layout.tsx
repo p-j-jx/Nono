@@ -8,12 +8,12 @@ import "./globals.css"
 const siteUrl = "https://www.ai-cea.com"
 const siteName = "AI跨境通"
 const siteDescription =
-  "一站式生成亚马逊、Shopify、TikTok Shop多平台商品文案与营销图片，支持中/英/西三语，助力中国品牌高效出海。"
+  "免登录试算折扣、单品利润和补货量，检查上架文案。登录后可用 AI 生成多平台商品内容并管理项目。"
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "AI跨境通 - AI跨境电商文案与营销图片生成助手",
+    default: "AI跨境通 · 定价、补货与商品内容工作台",
     template: "%s | AI跨境通",
   },
   description: siteDescription,
@@ -43,12 +43,12 @@ export const metadata: Metadata = {
     locale: "zh_CN",
     url: siteUrl,
     siteName,
-    title: "AI跨境通 - AI跨境电商文案与营销图片生成助手",
+    title: "AI跨境通 · 定价、补货与商品内容工作台",
     description: siteDescription,
   },
   twitter: {
     card: "summary_large_image",
-    title: "AI跨境通 - AI跨境电商文案与营销图片生成助手",
+    title: "AI跨境通 · 定价、补货与商品内容工作台",
     description: siteDescription,
   },
   robots: {

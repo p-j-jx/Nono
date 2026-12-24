@@ -68,13 +68,13 @@
 }
 
 :root {
-  --background: oklch(0.965 0.012 94);
+  --background: oklch(0.978 0.006 94);
   --foreground: oklch(0.18 0.018 258);
   --card: oklch(0.99 0.004 94);
   --card-foreground: oklch(0.18 0.018 258);
   --popover: oklch(0.99 0.004 94);
   --popover-foreground: oklch(0.18 0.018 258);
-  --primary: oklch(0.57 0.16 153);
+  --primary: oklch(0.50 0.205 267);
   --primary-foreground: oklch(0.98 0.01 94);
   --secondary: oklch(0.925 0.015 93);
   --secondary-foreground: oklch(0.26 0.02 258);
@@ -87,7 +87,7 @@
   --conversion-foreground: oklch(0.98 0 0);
   --border: oklch(0.86 0.018 94);
   --input: oklch(0.86 0.018 94);
-  --ring: oklch(0.57 0.16 153);
+  --ring: oklch(0.50 0.205 267);
   --chart-1: oklch(0.45 0.12 165);
   --chart-2: oklch(0.55 0.01 250);
   --chart-3: oklch(0.43 0.01 250);
@@ -101,24 +101,24 @@
   --platform-tiktok-muted: oklch(0.93 0.03 200);
   --platform-shopify: oklch(0.60 0.14 155);
   --platform-shopify-muted: oklch(0.93 0.04 155);
-  --sidebar: oklch(0.205 0.025 258);
+  --sidebar: oklch(0.225 0.045 270);
   --sidebar-foreground: oklch(0.93 0.012 94);
-  --sidebar-primary: oklch(0.76 0.17 153);
+  --sidebar-primary: oklch(0.925 0.17 118);
   --sidebar-primary-foreground: oklch(0.18 0.02 258);
   --sidebar-accent: oklch(0.28 0.03 258);
   --sidebar-accent-foreground: oklch(0.98 0.01 94);
   --sidebar-border: oklch(0.32 0.028 258);
-  --sidebar-ring: oklch(0.76 0.17 153);
+  --sidebar-ring: oklch(0.925 0.17 118);
 }
 
 .dark {
   --background: oklch(0.16 0.02 258);
   --foreground: oklch(0.94 0.012 94);
-  --card: oklch(0.205 0.025 258);
+  --card: oklch(0.225 0.045 270);
   --card-foreground: oklch(0.94 0.012 94);
-  --popover: oklch(0.205 0.025 258);
+  --popover: oklch(0.225 0.045 270);
   --popover-foreground: oklch(0.94 0.012 94);
-  --primary: oklch(0.75 0.17 153);
+  --primary: oklch(0.79 0.11 269);
   --primary-foreground: oklch(0.16 0.02 258);
   --secondary: oklch(0.255 0.025 258);
   --secondary-foreground: oklch(0.94 0.012 94);
@@ -131,7 +131,7 @@
   --conversion-foreground: oklch(0.15 0 0);
   --border: oklch(0.31 0.025 258);
   --input: oklch(0.34 0.025 258);
-  --ring: oklch(0.75 0.17 153);
+  --ring: oklch(0.79 0.11 269);
   --chart-1: oklch(0.62 0.13 165);
   --chart-2: oklch(0.65 0.01 250);
   --chart-3: oklch(0.55 0.01 250);
@@ -305,4 +305,15 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+@keyframes parcel-drift {
+  50% { transform: translateY(-7px) rotate(-2deg); }
+}
+@keyframes fly-around { to { stroke-dashoffset: -100; } }
+@keyframes draw-line { from { stroke-dashoffset: 340; } to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .parcel-float { transform-origin: center; animation: parcel-drift 6s ease-in-out infinite; }
+  .route-orbit { animation: fly-around 14s linear infinite; }
+  .ink-stroke { stroke-dasharray: 340; animation: draw-line .8s .35s both; }
 }

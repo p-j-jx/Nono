@@ -245,7 +245,7 @@ export async function POST(req: Request) {
   }
 
   // Rate limit: 30 requests per minute per user
-  const { success, remaining, retryAfterMs } = rateLimit(
+  const { success, retryAfterMs } = rateLimit(
     `generate:${session.user.id}`,
     30,
     60_000
@@ -321,7 +321,7 @@ export async function POST(req: Request) {
       const response = await openai.chat.completions.create({
         model: "deepseek-chat",
         messages: [
-          { role: "system", content: system },
+          { role: "system", content: system + "\n只使用产品资料中明确提供的事实。不得虚构技术参数、检测认证、销量、评论、配件、折扣或保修承诺。未提供的事实请省略。遵守禁用词要求。" },
           { role: "user", content: user },
         ],
         temperature: 0.7,

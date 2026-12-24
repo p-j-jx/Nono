@@ -45,11 +45,12 @@ export function countCharacters(value: string) {
 }
 
 export function parseTermList(value: string) {
-  return value.split(/[\n,，;；]+/).map((term) => term.trim()).filter(Boolean)
+  const terms = value.split(/[\n,，;；]+/).map(term => term.trim()).filter(Boolean)
+  return [...new Map(terms.map(term => [term.toLowerCase(), term])).values()]
 }
 
 export function evaluateTextCoverage(text: string, terms: string[]) {
-  const normalizedText = text.toLocaleLowerCase()
-  const matched = terms.filter((term) => normalizedText.includes(term.toLocaleLowerCase()))
-  return { matched, missing: terms.filter((term) => !normalizedText.includes(term.toLocaleLowerCase())) }
+  const normalizedText = text.toLowerCase()
+  const matched = terms.filter((term) => normalizedText.includes(term.toLowerCase()))
+  return { matched, missing: terms.filter((term) => !normalizedText.includes(term.toLowerCase())) }
 }

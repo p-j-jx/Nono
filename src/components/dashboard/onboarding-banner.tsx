@@ -175,16 +175,8 @@ export function OnboardingBanner({ hasProjects }: { hasProjects: boolean }) {
             )}
           </Button>
 
-          <Link href="/dashboard/new" className="sm:order-2">
-            <Button
-              type="button"
-              variant="outline"
-              size="lg"
-              className="gap-2 h-11 w-full sm:w-auto"
-            >
-              <Plus className="size-4" />
-              创建第一个项目
-            </Button>
+          <Link href="/dashboard/new" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border bg-card px-4 text-sm hover:bg-muted">
+            <Plus className="size-4" />创建第一个项目
           </Link>
 
           <p className="hidden sm:block text-xs text-muted-foreground ml-auto self-center">

@@ -127,7 +127,7 @@ function NavSection({
   return (
     <div>
       {!collapsed && (
-        <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground/50">
+        <p className="px-3 pb-1 text-[10px] font-semibold uppercase tracking-widest text-sidebar-foreground/60">
           {label}
         </p>
       )}
@@ -242,7 +242,7 @@ export function DashboardSidebar({ isAdmin = false }: { isAdmin?: boolean }) {
       {/* Desktop sidebar */}
       <aside
         className={cn(
-          "hidden lg:flex lg:flex-col lg:shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200",
+          "hidden lg:flex lg:flex-col lg:sticky lg:top-0 lg:h-screen lg:shrink-0 border-r border-sidebar-border bg-sidebar text-sidebar-foreground transition-[width] duration-200",
           collapsed ? "lg:w-16" : "lg:w-56"
         )}
       >

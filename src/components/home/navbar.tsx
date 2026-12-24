@@ -1,34 +1,27 @@
-﻿"use client"
+"use client"
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, Moon, Sparkles, Sun, X, LayoutDashboard } from "lucide-react"
+import { Menu, Moon, Sun, X, LayoutDashboard } from "lucide-react"
 import { useTheme } from "next-themes"
-import { useSession } from "next-auth/react"
+import { Brand } from "@/components/brand"
 import { Button, buttonVariants } from "@/components/ui/button"
 
 const navLinks = [
-  { label: "功能", href: "/#features" },
-  { label: "平台", href: "/#platforms" },
-  // { label: "价格", href: "/#pricing" }, // 备案期间隐藏
+  { label: "经营工具", href: "/lab" },
+  { label: "平台示例", href: "/#platforms" },
   { label: "常见问题", href: "/#faq" },
 ]
 
-export function Navbar() {
+export function Navbar({ signedIn = false }: { signedIn?: boolean }) {
   const [open, setOpen] = useState(false)
-  const { theme, setTheme } = useTheme()
-  const { data: session } = useSession()
+  const { resolvedTheme, setTheme } = useTheme()
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-2xl supports-[backdrop-filter]:bg-background/65">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2">
-          <div className="flex size-8 items-center justify-center rounded-lg bg-foreground text-background shadow-sm">
-            <Sparkles className="size-4" />
-          </div>
-          <span className="text-lg font-semibold tracking-[-0.03em]">
-            AI<span className="text-primary">跨境通</span>
-          </span>
+          <Brand />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1">
@@ -47,13 +40,13 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label="Toggle theme"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            aria-label="切换主题"
           >
             <Sun className="size-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
             <Moon className="absolute size-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
           </Button>
-          {session ? (
+          {signedIn ? (
             <Link href="/dashboard" className={buttonVariants({ className: "gap-2" })}>
               <LayoutDashboard className="size-4" />
               进入工作台
@@ -63,7 +56,7 @@ export function Navbar() {
               <Link href="/login" className={buttonVariants({ variant: "outline" })}>
                 登录
               </Link>
-              <Link href="/register" className={buttonVariants({})}>
+              <Link href="/register" className="rounded-lg bg-foreground px-4 py-2 text-sm font-semibold text-background">
                 免费注册
               </Link>
             </>
@@ -74,8 +67,8 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-            aria-label="Toggle theme"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            aria-label="切换主题"
           >
             <Sun className="size-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
             <Moon className="absolute size-4 scale-0 rotate-90 transition-all dark:scale-100 dark:rotate-0" />
@@ -106,7 +99,7 @@ export function Navbar() {
               </Link>
             ))}
             <div className="mt-2 flex flex-col gap-2 border-t border-border/40 pt-2">
-              {session ? (
+              {signedIn ? (
                 <Link href="/dashboard" onClick={() => setOpen(false)} className={buttonVariants({ className: "w-full gap-2" })}>
                   <LayoutDashboard className="size-4" />
                   进入工作台

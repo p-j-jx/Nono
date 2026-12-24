@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react"
+import { Brand } from "@/components/brand"
 import Link from "next/link"
 
 const footerLinks = [
@@ -33,12 +33,7 @@ export function Footer() {
         <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-1">
             <Link href="/" className="mb-4 flex items-center gap-2 group">
-              <div className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <Sparkles className="size-4" />
-              </div>
-              <span className="text-base font-bold">
-                AI<span className="text-primary">跨境通</span>
-              </span>
+              <Brand />
             </Link>
             <p className="max-w-xs text-sm leading-relaxed text-muted-foreground">
               AI 驱动的跨境电商运营助手，帮助中国品牌更高效地完成商品内容生成与营销素材制作。

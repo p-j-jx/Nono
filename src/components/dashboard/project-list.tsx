@@ -1,70 +1,38 @@
 import Link from "next/link"
-import { Card, CardContent } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { ProjectCard } from "./project-card"
-import { Package, Plus, LayoutTemplate } from "lucide-react"
+import { ArrowRight, Package, ScanText } from "lucide-react"
+import { platformLabels, languageLabels } from "@/types"
 
-type ProjectListProject = {
+type Project = {
   id: string
   productName: string
   platform: string
   language: string
   _count: { records: number }
-  updatedAt: Date
 }
 
-export function ProjectList({ projects }: { projects: ProjectListProject[] }) {
-  if (projects.length === 0) {
-    return (
-      <Card className="border-dashed">
-        <CardContent className="flex flex-col items-center justify-center text-center py-16">
-          <div className="size-16 rounded-2xl bg-primary/8 flex items-center justify-center mb-6">
-            <Package className="size-8 text-primary/50" />
-          </div>
-          <h3 className="text-base font-semibold mb-1">开始你的跨境之旅</h3>
-          <p className="text-sm text-muted-foreground mb-6 max-w-sm">
-            创建第一个项目，AI 将为你生成适配多平台的商品文案和营销图片
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3">
-            <Button render={<a href="/dashboard/new" />} className="gap-2">
-              <Plus className="size-4" />
-              创建项目
-            </Button>
-            <Button variant="outline" render={<a href="/dashboard/templates" />} className="gap-2">
-              <LayoutTemplate className="size-4" />
-              使用模板
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
-    )
-  }
-
+export function ProjectList({ projects }: { projects: Project[] }) {
   return (
-    <div>
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <h2 className="text-sm font-semibold">项目列表</h2>
-          <span className="text-[11px] text-muted-foreground">共 {projects.length} 个</span>
-        </div>
-        <Button variant="outline" size="sm" className="gap-1.5 h-8 text-xs" render={<a href="/dashboard/new" />}>
-          <Plus className="size-3.5" />
-          新建项目
-        </Button>
+    <section className="overflow-hidden rounded-2xl border bg-card">
+      <div className="flex items-center justify-between border-b p-5">
+        <h2 className="font-bold">最近更新的项目</h2>
+        <Link href="/dashboard/projects" className="flex items-center gap-1 text-xs text-primary">全部项目 <ArrowRight className="size-4"/></Link>
       </div>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((project) => (
-          <ProjectCard
-            key={project.id}
-            id={project.id}
-            productName={project.productName}
-            platform={project.platform}
-            language={project.language}
-            recordCount={project._count.records}
-            updatedAt={project.updatedAt}
-          />
+      <div className="divide-y">
+        {projects.map(p => (
+          <div key={p.id} className="flex items-center justify-between gap-3 px-4 py-4 hover:bg-muted/50 sm:px-6">
+            <Link className="flex min-w-0 flex-1 items-center gap-3" href={`/dashboard/${p.id}`}>
+              <span className="hidden size-10 shrink-0 place-items-center rounded-xl bg-muted sm:grid"><Package className="size-5"/></span>
+              <div className="min-w-0">
+                <h3 className="truncate text-sm font-semibold">{p.productName}</h3>
+                <p className="mt-1 text-xs text-muted-foreground">{platformLabels[p.platform] || p.platform} · {languageLabels[p.language] || p.language} · {p._count.records} 条内容</p>
+              </div>
+            </Link>
+            {p._count.records ?
+              <Link href={`/dashboard/tools?tool=listing&project=${p.id}`} className="flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-2 text-xs hover:border-primary"><ScanText className="size-4"/>检查文案</Link> :
+              <Link href={`/dashboard/${p.id}`} className="flex shrink-0 items-center gap-1 text-xs text-primary">开始生成 <ArrowRight className="size-4"/></Link>}
+          </div>
         ))}
       </div>
-    </div>
+    </section>
   )
 }

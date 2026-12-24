@@ -55,6 +55,9 @@ const commands: CommandItem[] = [
   // Tools
   { id: "competitor", label: "竞品分析", description: "对比竞品关键词缺口", icon: Swords, href: "/dashboard/competitor", keywords: ["competitor", "竞品", "分析"], group: "tool" },
   { id: "quality", label: "质量检查", description: "Listing 合规性检测", icon: ShieldCheck, href: "/dashboard/quality", keywords: ["quality", "质量", "检查", "合规"], group: "tool" },
+  { id: "tools", label: "单品利润测算", description: "成本与广告保本线", icon: Calculator, href: "/dashboard/tools", keywords: ["利润", "成本", "ROAS"], group: "tool" },
+  { id: "stock", label: "补货计划", description: "在途库存与缺口", icon: Wrench, href: "/dashboard/tools?tool=stock", keywords: ["备货", "库存", "补货"], group: "tool" },
+  { id: "listing", label: "上架自检", description: "检查标题和关键词", icon: ShieldCheck, href: "/dashboard/tools?tool=listing", keywords: ["关键词", "listing"], group: "tool" },
   { id: "tax", label: "税务计算", description: "跨境税率查询", icon: Calculator, href: "/dashboard/tax", keywords: ["tax", "税", "税务", "vat"], group: "tool" },
 ]
 

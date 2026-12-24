@@ -1,74 +1,23 @@
 import Link from "next/link"
-import { Card, CardContent } from "@/components/ui/card"
-import { Plus, Upload, History, LayoutTemplate, ArrowRight, Calculator } from "lucide-react"
+import { ArrowUpRight, Upload, ScanText, Boxes, Calculator } from "lucide-react"
 
 const actions = [
-  {
-    href: "/dashboard/new",
-    icon: Plus,
-    title: "新建项目",
-    desc: "AI 自动生成多平台商品文案与图片",
-    iconBg: "bg-primary/10",
-    iconColor: "text-primary",
-  },
-  {
-    href: "/dashboard/batch",
-    icon: Upload,
-    title: "批量导入",
-    desc: "批量导入商品，快速生成多平台内容",
-    iconBg: "bg-platform-amazon-muted",
-    iconColor: "text-platform-amazon",
-  },
-  {
-    href: "/dashboard/history",
-    icon: History,
-    title: "查看历史",
-    desc: "浏览所有生成记录和收藏内容",
-    iconBg: "bg-platform-shopify-muted",
-    iconColor: "text-platform-shopify",
-  },
-  {
-    href: "/dashboard/templates",
-    icon: LayoutTemplate,
-    title: "智能模板",
-    desc: "基于场景模板快速开始，推荐最佳配置",
-    iconBg: "bg-sky-500/10",
-    iconColor: "text-sky-600 dark:text-sky-400",
-  },
-  {
-    href: "/dashboard/tools",
-    icon: Calculator,
-    title: "经营工具箱",
-    desc: "试算单品利润，检查上架文案",
-    iconBg: "bg-emerald-500/10",
-    iconColor: "text-emerald-700 dark:text-emerald-400",
-  },
-]
+  ["/dashboard/tools", Calculator, "核算利润", "保本价与广告预算", "bg-[#dce4ff]"],
+  ["/dashboard/tools?tool=stock", Boxes, "补货计划", "在途缺口与箱数", "bg-[#e0f7a5]"],
+  ["/dashboard/tools?tool=listing", ScanText, "上架自检", "标题与关键词", "bg-[#ffddbd]"],
+  ["/dashboard/batch", Upload, "批量建品", "导入 CSV 文件", "bg-[#e9dcff]"],
+] as const
 
 export function QuickActions() {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:gap-4">
-      {actions.map((action) => {
-        const Icon = action.icon
-        return (
-          <Link key={action.title} href={action.href}>
-            <Card className="group relative overflow-hidden transition-colors duration-200 hover:border-primary/20 h-full cursor-pointer">
-              <CardContent className="p-5 relative">
-                <div
-                  className={`flex size-10 items-center justify-center rounded-xl ${action.iconBg} mb-3`}
-                >
-                  <Icon className={`size-5 ${action.iconColor}`} />
-                </div>
-                <h3 className="text-sm font-semibold mb-0.5">{action.title}</h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">{action.desc}</p>
-                <div className="flex items-center gap-1 mt-3 text-xs font-medium text-primary/70 group-hover:text-primary transition-colors">
-                  开始 <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-0.5" />
-                </div>
-              </CardContent>
-            </Card>
-          </Link>
-        )
-      })}
+    <div className="grid grid-cols-2 gap-3 xl:grid-cols-4">
+      {actions.map(([href, Icon, title, desc, color]) => (
+        <Link key={href} href={href} className="group flex flex-wrap items-center gap-3 rounded-2xl border bg-card p-4 transition-transform hover:-translate-y-1">
+          <span className={`grid size-10 place-items-center rounded-xl text-slate-900 ${color}`}><Icon className="size-5"/></span>
+          <div><h2 className="text-sm font-semibold">{title}</h2><p className="mt-1 text-xs text-muted-foreground">{desc}</p></div>
+          <ArrowUpRight className="ml-auto hidden size-4 text-muted-foreground group-hover:text-primary sm:block"/>
+        </Link>
+      ))}
     </div>
   )
 }
