@@ -1,0 +1,33 @@
+name: Bug 反馈 / Bug Report
+description: 反馈功能异常、计算误差或页面报错
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述 / What happened?
+      description: 请清晰描述你遇到的问题，以及期望的正常表现。
+      placeholder: 例如：在商品图工坊上传 PNG 后点击下载，提示……
+    validations:
+      required: true
+  - type: input
+    id: route
+    attributes:
+      label: 出错页面路径 / Page URL
+      placeholder: 例如：/tools/ads-analyzer 或 /dashboard/tax
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      placeholder: |
+        1. 打开 ...
+        2. 输入 / 上传 ...
+        3. 点击 ...
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 浏览器与设备 / Browser & OS
+      placeholder: 例如：Chrome 131 / Windows 11

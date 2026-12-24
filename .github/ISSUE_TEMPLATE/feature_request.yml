@@ -1,0 +1,30 @@
+name: 新功能建议 / Feature Request
+description: 提出跨境运营新工具、平台适配或体验优化建议
+title: "[Feat]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 你想解决什么跨境运营痛点？ / Problem statement
+      description: 描述日常运营中重复耗时或需要切换多个软件的环节。
+      placeholder: 例如：欧洲站 FBA 尺寸与本地配送费测算……
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: 你期望的功能形态 / Proposed solution
+      placeholder: 描述输入、计算/生成逻辑和输出格式。
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 所属模块 / Area
+      options:
+        - 免登录本地工具 (/tools/*)
+        - AI 创作与分析 (/dashboard/*)
+        - 平台规则 / 导出模板
+        - 部署 / 安全 / 性能
+        - 其他
