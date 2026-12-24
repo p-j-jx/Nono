@@ -1,106 +1,98 @@
 <div align="center">
 
-# AI 跨境通 · AI Cross-border E-commerce Assistant
+# AI 跨境通 · AI-CEA
 
-**一站式 AI 内容引擎，让中国卖家高效出海**
+**开源跨境电商卖家全能工作台 — 纯本地硬核效率工具 + 多模型 AI 运营引擎**
 
-为跨境电商卖家自动生成多平台商品文案与营销内容
-覆盖 Amazon · Shopify · TikTok Shop，支持中英西等 8 种语言
+*Open-Source Cross-Border E-Commerce Seller Workbench: Local Zero-Quota Utilities + Multi-LLM Listing Studio*
 
-[English](#english) · [在线体验 Live Demo](https://ai-cea.com) · [反馈问题](https://github.com/p-j-jx/Nono/issues)
+[![CI](https://github.com/p-j-jx/Nono/actions/workflows/ci.yml/badge.svg)](https://github.com/p-j-jx/Nono/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Next.js 16](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs)](https://nextjs.org/)
+[![React 19](https://img.shields.io/badge/React-19-20232A?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS 4](https://img.shields.io/badge/Tailwind-4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Next.js](https://img.shields.io/badge/Next.js-16-black.svg)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue.svg)](https://www.typescriptlang.org/)
-[![Tailwind](https://img.shields.io/badge/Tailwind-4-38B2AC.svg)](https://tailwindcss.com/)
-[![Deploy on Vercel](https://img.shields.io/badge/Deploy-Vercel-black?logo=vercel)](https://vercel.com/)
-
-如果这个项目对你有帮助，欢迎点一个 ⭐ Star 支持！
+[🌐 在线体验 Live Demo](https://ai-cea.com) · [🧰 免登录免费工具箱](https://ai-cea.com/tools) · [🇬🇧 English README](#english) · [💬 Discussions](https://github.com/p-j-jx/Nono/discussions) · [🐛 反馈问题](https://github.com/p-j-jx/Nono/issues)
 
 </div>
 
 ---
 
-## ✨ 核心功能（V3.0 全能跨境工具助手 + AI 副驾驶）
+## 💡 为什么做这个项目？
 
-### 🤖 全局流式 AI 跨境副驾驶（Sidekick · `⌘J`）
-在工作台任意页面随时唤起流式对话副驾驶，实时解答 Amazon PPC 降 ACOS、德国/欧盟 EPR 合规、TikTok 爆款钩子、海外差评回复等实战难题，内置一键快捷提问模板。
+很多跨境卖家每天要同时开 **7~8 个付费插件和 Excel 表格**：做白底主图用 PS / Canva、算 FBA 抛重和利润用表格、筛 Amazon 广告否定词用几十美金/月的 SaaS、去重 250-Byte Search Terms 用网页小工具、写多语种 Listing 和差评回复又切去 ChatGPT……
 
-### 🎬 TikTok / Reels 短视频带货分镜脚本工作室
-一键生成包含 **3 组备选 3 秒黄金钩子、逐秒时间轴分镜表、画面运镜指导、母语口播台词、中文对照翻译、BGM 与爆款 Hashtag** 的实拍脚本。
-
-### 📦 FBA 尺寸分段 & 国际头程抛重/装箱计算器（零额度 · 实时）
-支持公制 (`cm/kg`) / 英制 (`in/lb`) 一键换算，自动判定 Amazon US FBA 尺寸档位与预估尾程费，实时计算国际快递 (÷5000) / 空派 (÷6000) 抛重、海运 CBM 方数、50 lb 超重与 63.5cm 超长预警以及 20GP/40GP/40HQ 装柜数。
-
-### 🎯 多平台文案生成 & 6 大 AI 引擎自由切换
-支持 **DeepSeek / OpenAI / Google Gemini / 通义千问 / 硅基流动 / OpenRouter**，支持在线一键测试连接。针对 Amazon、Shopify、TikTok Shop、eBay、Etsy、Walmart、AliExpress 7 大平台优化，支持**一键多站点本地化出海**与**平台前台所见即所得预览（Amazon PDP / Google SERP / TikTok 移动端）**。
-
-### 💰 跨境利润与定价计算器（零额度 · 实时核算）
-内置 Amazon FBA / Shopify / TikTok / Walmart / eBay 费率预设与 6 大币种，实时测算单件净利、净利率、货款 ROI、保本售价、保本 ACOS、目标利润率反推建议定价与多梯队敏感度矩阵。
-
-### 🔍 关键词 & 250-Byte Search Terms 工具箱
-- **Amazon 250-Byte Search Terms 优化器**：UTF-8 精准字节计数、自动去重、剔除标题已有词与违禁词；
-- **竞品词根词频分析器**：中英文混合分词统计 TOP 30 高频词根；
-- **违禁词 & EPA/FDA 敏感词极速扫描**：提前拦截高危医疗/极限/促销词；
-- **AI 智能拓词**：自动分组生成核心词、长尾词、场景词、PPC 否定词及 249-byte 后台词。
-
-### 💬 多语言客服与差评回复助手
-粘贴海外买家站内信或差评，一键生成母语级礼貌回复 + 中文对照翻译 + 平台合规避坑提醒，内置免费常用合规模板库。
-
-### 🗓️ 全球跨境营销节点日历
-实时追踪 Prime Day、黑五网一（BFCM）、返校季、圣诞节等全年大促倒计时、FBA 入仓备货窗口，一键带入节日场景创建促销项目。
-
-### 🛡️ 规则化质量检查 → AI 一键合规修复闭环
-检测违禁词、字数限制、关键词覆盖与品牌一致性后，支持 **AI 一键合规重写**并自动保存为新版本。
-
-### ⚔️ 竞品分析 → 一键吸收优势反超
-中英文混合分词分析关键词缺口与卖点差异，支持 **AI 一键融合竞品高价值词根重写标题/五点**。
-
-### 🌍 12 国跨境税务与落地成本测算
-覆盖德/法/意/西/荷/比/波/英/美/加/日/澳 12 大市场，结合基准税率与运价估算关税、VAT 及落地成本，并输出供应链策略报告。
-
-### 📦 多平台格式导出
-支持 Amazon Flat File TSV、Shopify CSV、TikTok Shop CSV、eBay CSV、Markdown 完整运营文档及通用 TXT 一键导出（带 BOM 兼容 Excel）。
+**AI 跨境通 (AI-CEA)** 把这些最高频的跨境运营动作收进了一个**完全开源、可私有化部署**的工作台：
+- **非套壳 · 硬核本地工具**：6 款高频工具全部免登录、浏览器本地运行、零 API 消耗、不限次数、草稿自动防丢失。
+- **多模型自由切换**：内置 6 大主流 AI 模型引擎（DeepSeek / OpenAI / Gemini / 通义千问 / 硅基流动 / OpenRouter），用户自带 Key 且采用 **AES-256-GCM 静态加密存储**。
+- **真正跑通业务闭环**：工具之间数据互通（FBA 抛重费 → 一键带入利润计算器；12 国关税落地成本 → 一键带入定价；PPC 广告报表 → 一键发给流式 AI 副驾驶诊断）。
 
 ---
 
-## 📸 界面预览
+## 🧰 6 款免登录免费工具（点击即用，零额度）
 
-### 着陆页
-![Landing](docs/screenshots/landing.png)
+无需注册、数据完全保留在本地浏览器，点开链接直接干活：
 
-### 工作台 · Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
+| 工具 | 在线直达 | 解决的真实痛点 |
+|---|---|---|
+| **🖼️ 商品图合规精修工坊** | [打开工坊 →](https://ai-cea.com/tools/image-studio) | HTML5 Canvas 本地引擎：2000×2000 纯白底主图、**像素级浅灰棚拍底提纯 `#FFFFFF`**、85% 占比居中、卖点角标、WebP 压缩、4 平台（Amazon/Shopify/TikTok/Meta）一键套裁 |
+| **📊 Amazon PPC 广告报表诊断仪** | [打开诊断仪 →](https://ai-cea.com/tools/ads-analyzer) | 上传 Seller Central 搜索词 CSV（中英文表头均支持），秒算 ACOS/ROAS/CTR/CVR，自动抓出**烧钱零转化流血词**与**高转化黄金词**，一键导出精确否定词表 CSV |
+| **💰 跨境利润与定价计算器** | [打开计算器 →](https://ai-cea.com/tools/profit) | 覆盖 Amazon FBA / Shopify / TikTok / Walmart / eBay 费率与 6 币种**实时牌价汇率**，核算净利、ROI、保本 ACOS、目标利润率反推建议售价与价格梯队矩阵 |
+| **📦 FBA 尺寸分段 & 抛重装箱** | [打开计算器 →](https://ai-cea.com/tools/logistics) | 公/英制一键切换，自动判定 Amazon US FBA 尺寸档位与预估尾程费，算清快递(÷5000)/空派(÷6000)抛重、海运 CBM、50 lb 超重与 63.5cm 超长预警、装柜数 |
+| **📄 实时汇率英文商业报价单 (PI)** | [打开报价单 →](https://ai-cea.com/tools/quote) | 自动拉取实时汇率，填人民币采购成本与目标毛利率，一键生成 FOB / CIF / DDP 英文 Proforma Invoice（支持干净打印 PDF / 导出 CSV） |
+| **🔑 250-Byte Search Terms & 违禁词扫描** | [打开工具箱 →](https://ai-cea.com/tools/keywords) | Amazon 后台词 **UTF-8 精准字节去重**（自动剔除标题已有词与停用词）、竞品词根词频 TOP 30 分析、**EPA 杀菌 / FDA 医疗高危违禁词**毫秒级扫描 |
 
-### 项目列表 · 一目了然管理多个 SKU
-![Projects](docs/screenshots/projects.png)
+> 所有计算器工具均内置 **多方案本地保存 & 自动草稿恢复（`ScenarioBar`）**，刷新不丢数据。
 
-### 模板中心 · 平台 + 行业双维度模板
-![Templates](docs/screenshots/templates.png)
+---
+
+## ✨ 完整工作台 AI 能力（注册免费使用 / 自带 API Key）
+
+- **🤖 全局流式 AI 跨境副驾驶（Sidekick · `⌘J`）**：任意页面随时唤起，支持从 PPC 广告诊断结果一键发送完整数据让 AI 出下周调优方案。
+- **✍️ 7 大平台 Listing 创作 + 前台所见即所得预览**：覆盖 Amazon / Shopify / TikTok Shop / eBay / Etsy / Walmart / AliExpress，8 种语言（中/英/德/法/西/日/葡/阿）一键多站点本地化出海，内置 Amazon PDP / Google SERP / TikTok 移动端预览。
+- **🎬 TikTok / Reels 短视频分镜工作室**：生成 3 组 3 秒黄金钩子、逐秒镜头景别、母语口播、中文对照译文、BGM 与爆款 Hashtag。
+- **⚔️ 竞品链接真实抓取 & AI 优势反超**：粘贴 Shopify / 独立站商品 URL 自动提取标题、价格与卖点，做中英文词根缺口对比并一键 AI 融合重写。
+- **🛡️ 规则质检 → AI 一键合规修复闭环**：可解释规则引擎先查违禁词/长度/关键词覆盖，不合规项直接调用 AI 重写并存为新版本。
+- **💬 多语言客服与差评回复助手**：粘贴买家站内信或 1 星差评，输出母语级回复 + 中文译文 + 平台合规避坑提醒。
+- **🌍 12 国跨境税务与落地成本测算**：覆盖美/英/德/法/意/西/荷/比/波/加/日/澳，估算关税、VAT/GST 与整批落地成本，结果一键带入利润计算器。
+- **📅 全球跨境营销节点日历 & CSV 批量建项目**：实时倒计时 Prime Day / 黑五网一 / 返校季等大促与 FBA 备货窗口；支持 RFC 4180 规范 CSV 批量导入 SKU 并生成文案。
+- **📦 平台格式一键导出**：Amazon Flat File TSV、Shopify CSV、TikTok Shop CSV、eBay CSV、Markdown 文档与全量项目台账 CSV。
+
+---
+
+## 🏗️ 系统架构
+
+```mermaid
+flowchart LR
+  User["Browser / Seller"] --> PublicTools["Public Free Tools (/tools/*)<br/>Canvas · CSV · Profit · FBA · PI · 250-Byte"]
+  User --> Dashboard["Authenticated Workbench (/dashboard/*)<br/>Projects · Copilot SSE · Scraper · Localize"]
+  Dashboard --> Auth["NextAuth v5 (JWT)"]
+  Dashboard --> Crypto["AES-256-GCM Key Vault"]
+  Dashboard --> AI["Unified 6-Provider AI Client<br/>DeepSeek / OpenAI / Gemini / Qwen / SiliconFlow / OpenRouter"]
+  Dashboard --> DB["Prisma 7 + Turso (libSQL)"]
+  PublicTools --> FX["Live FX Proxy (/api/tools/fx)"]
+```
 
 ---
 
 ## 🛠️ 技术栈
 
-| 类别 | 技术 |
-|------|------|
-| **框架** | Next.js 16 (App Router) · React 19 |
-| **样式** | Tailwind CSS 4 · shadcn/ui · OKLCH 颜色 |
-| **认证** | NextAuth v5 (JWT 策略) |
-| **数据库** | Prisma 7 · Turso (libSQL) · SQLite (本地开发) |
-| **AI** | DeepSeek · OpenAI (可切换) |
-| **部署** | Vercel · Cloudflare CDN |
+| 类别 | 技术选型 |
+|---|---|
+| **前端框架** | Next.js 16 (App Router) · React 19 · TypeScript 5 |
+| **UI 与视觉** | Tailwind CSS 4 · shadcn/ui (`@base-ui/react`) · OKLCH 语义色彩系统 |
+| **本地引擎** | HTML5 Canvas 2D API · 零依赖 RFC 4180 CSV 解析器 · UTF-8 Byte 引擎 |
+| **认证与安全** | NextAuth v5 (JWT) · bcryptjs · AES-256-GCM 静态加密用户 API Key |
+| **数据库** | Prisma 7 · Turso (libSQL) / SQLite（本地开发零配置） |
+| **AI 模型接入** | OpenAI SDK 兼容多引擎（DeepSeek / OpenAI / Gemini / Qwen / SiliconFlow / OpenRouter） |
+| **质量保障** | Node 原生单元测试 (`node --test`) · GitHub Actions CI (`tsc` + `test` + `build`) |
 
 ---
 
-## 🚀 本地启动
+## 🚀 5 分钟本地启动 / 私有化部署
 
-### 前置要求
-
-- Node.js 20+
-- npm / pnpm / yarn
-
-### 5 步上手
+### 本地开发
 
 ```bash
 # 1. 克隆仓库
@@ -110,118 +102,78 @@ cd Nono
 # 2. 安装依赖
 npm install
 
-# 3. 复制环境变量
+# 3. 初始化环境变量（至少填写 AUTH_SECRET）
 cp .env.example .env
-# 然后编辑 .env，至少填入 AUTH_SECRET 和 DEEPSEEK_API_KEY
 
-# 4. 初始化数据库
+# 4. 同步本地 SQLite 数据库
 npx prisma generate
 npx prisma db push
 
-# 5. 启动开发服务器
+# 5. 运行核心引擎测试 & 启动开发服务器
+npm test
 npm run dev
 ```
 
-打开 [http://localhost:3000](http://localhost:3000) 查看效果。
+访问 `http://localhost:3000`（免登录工具箱位于 `http://localhost:3000/tools`）。
 
-### 必备环境变量
+### 环境变量说明
 
-| 变量 | 必填 | 说明 |
-|------|------|------|
-| `AUTH_SECRET` | ✅ | NextAuth 加密密钥（用 `openssl rand -base64 32` 生成）|
-| `AUTH_URL` | ✅ | 本地填 `http://localhost:3000`，生产填实际域名 |
-| `DATABASE_URL` | ✅ | 本地 `file:./prisma/dev.db`，生产用 Turso URL |
-| `DEEPSEEK_API_KEY` | ⭕ | DeepSeek API Key（[申请](https://platform.deepseek.com)）|
-| `OPENAI_API_KEY` | ⭕ | OpenAI API Key（用于图片生成）|
-| `TURSO_AUTH_TOKEN` | ⭕ | 仅生产环境（Turso 数据库认证）|
+| 变量名 | 必填 | 说明 |
+|---|---|---|
+| `AUTH_SECRET` | ✅ | NextAuth 签名与 API Key 加密主密钥（`openssl rand -base64 32`） |
+| `AUTH_URL` | ✅ | 本地 `http://localhost:3000`，生产填实际域名（如 `https://ai-cea.com`） |
+| `DATABASE_URL` | ✅ | 本地 `file:./prisma/dev.db`，生产填 Turso `libsql://...` |
+| `TURSO_AUTH_TOKEN` | 生产必填 | Turso 数据库访问令牌 |
+| `DEEPSEEK_API_KEY` | 可选 | 系统默认 AI Key（不填也完全可启动，用户可在「模型与设置」中配置自己的 Key） |
+| `OPENAI_API_KEY` | 可选 | 用于可选的 AI 图像生成接口 |
 
-⭕ 表示可选；不填则相关功能不可用，但应用能正常启动。
-
----
-
-## 📦 部署
-
-### Vercel 一键部署（推荐）
+### 一键部署到 Vercel
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/p-j-jx/Nono)
 
-1. 点上方按钮 fork 仓库到你的 Vercel 账户
-2. 在 Vercel Dashboard → Settings → Environment Variables 中配置必备变量
-3. 数据库建议用 [Turso](https://turso.tech)（免费 9GB 流量）
-4. 部署完成
-
-### 其他部署方式
-
-- **Docker**：项目根目录运行 `docker-compose up`（即将提供）
-- **自托管 VPS**：参考 [部署文档](docs/DEPLOYMENT.md)（即将提供）
+1. 点击上方按钮导入仓库至你的 Vercel 账号；
+2. 免费申请一个 [Turso](https://turso.tech) 数据库并填入 `DATABASE_URL` 与 `TURSO_AUTH_TOKEN`；
+3. 在 Vercel 环境变量中设置 `AUTH_SECRET` 和 `AUTH_URL`，点击 Deploy 即可上线。
 
 ---
 
-## 📂 项目结构
+## 📸 界面预览
 
-```
-src/
-├── app/                    # Next.js App Router 页面
-│   ├── (auth)/             # 登录注册
-│   ├── dashboard/          # 工作台主功能
-│   │   ├── [id]/           # 项目详情
-│   │   ├── competitor/     # 竞品分析
-│   │   ├── quality/        # 质量检查
-│   │   ├── tax/            # 税务计算
-│   │   ├── templates/      # 模板中心
-│   │   └── history/        # 历史记录
-│   ├── api/                # API 路由
-│   └── page.tsx            # 着陆页
-├── components/             # React 组件
-│   ├── home/               # 着陆页区块
-│   ├── dashboard/          # 工作台组件
-│   └── ui/                 # shadcn/ui 基础组件
-├── lib/                    # 业务逻辑
-│   ├── listing-checker.ts  # 质量检查规则引擎
-│   ├── competitor-analysis.ts  # 竞品分析引擎
-│   └── platform-export.ts  # 平台格式导出
-└── proxy.ts                # 中间件（认证守卫）
+> 建议直接打开线上版本体验完整交互：**[https://ai-cea.com](https://ai-cea.com)** · **[免登录工具箱](https://ai-cea.com/tools)**
 
-prisma/
-└── schema.prisma           # 数据库 schema
-```
+| 着陆页 | 工作台总览 |
+|---|---|
+| ![Landing](docs/screenshots/landing.png) | ![Dashboard](docs/screenshots/dashboard.png) |
 
 ---
 
-## 🤝 贡献
+## 🤝 参与贡献
 
-欢迎提交 Issue 和 Pull Request！
-
-1. Fork 本仓库
-2. 创建特性分支（`git checkout -b feat/your-feature`）
-3. 提交改动（`git commit -m 'feat: add some feature'`）
-4. 推送到分支（`git push origin feat/your-feature`）
-5. 开 Pull Request
-
-提交信息建议遵循 [Conventional Commits](https://www.conventionalcommits.org/zh-hans/) 规范。
-
----
-
-## 📄 协议
-
-本项目采用 [MIT 协议](LICENSE) 开源。
+非常欢迎跨境卖家、独立开发者和开源社区贡献代码、平台规则预设、新市场税率基准或 Bug 反馈！请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 ---
 
 <a id="english"></a>
 
-## English
+## 🇬🇧 English Overview
 
-**AI Cross-border E-commerce Assistant** is an open-source AI content engine that helps Chinese sellers expand overseas efficiently. It generates platform-optimized product listings for Amazon, Shopify, and TikTok Shop in 8 languages.
+**AI-CEA (AI Cross-Border E-Commerce Assistant)** is an open-source, self-hostable all-in-one seller workbench built with **Next.js 16, React 19, Tailwind CSS 4, Prisma 7, and Turso**.
 
-### Key Features
+Instead of being yet another thin ChatGPT wrapper, AI-CEA pairs **6 zero-quota, browser-local seller utilities** (usable immediately without signing up) with a **multi-LLM e-commerce studio** supporting 6 AI providers.
 
-- 🎯 **Multi-platform content generation** — Amazon A9, Shopify branding, TikTok hooks
-- 🖼️ **AI product image generation** — Hero shots, lifestyle scenes
-- 🛡️ **Rule-based quality checker** — Banned words, length limits, keyword coverage (no AI needed, fully explainable)
-- ⚔️ **Competitor analysis** — Keyword gaps, title comparison, selling point diffs
-- 💰 **Tax calculator** — EU VAT, US Sales Tax, UK UKCA with live AI-powered lookup
-- 📦 **Platform export** — Amazon TSV, Shopify CSV, generic TXT
+### Free No-Login Seller Utilities ([Try Live →](https://ai-cea.com/tools))
+
+1. **E-Commerce Image Compliance & Resizer Studio** (`/tools/image-studio`) — Pure HTML5 Canvas engine for 2000×2000 Amazon pure-white hero images, pixel-level off-white background purification (`#FFFFFF` / transparent), 85% product framing, promotional badges, WebP compression, and 1-click resizing for Amazon / Shopify / TikTok / Meta.
+2. **Amazon PPC Search Term CSV Analyzer** (`/tools/ads-analyzer`) — Upload Seller Central Search Term CSVs (English or Chinese headers) to instantly compute ACOS/ROAS/CTR/CVR, surface zero-order bleeders & high-converting winners, and export ready-to-upload Negative Exact & Exact Match CSVs.
+3. **Cross-Border Profit & Pricing Calculator** (`/tools/profit`) — Live FX rates, 5 marketplace fee presets, net margin, ROI, break-even ACOS, reverse target-margin pricing, and multi-scenario local persistence.
+4. **Amazon US FBA Size Tier & Dimensional Weight Calculator** (`/tools/logistics`) — Metric/Imperial toggle, automatic FBA size tier & fulfillment fee estimate, courier/air dimensional weight, sea CBM, 50 lb / 63.5 cm carton compliance warnings, and 1-click handoff to the Profit Calculator.
+5. **Live-FX Commercial Proforma Invoice Generator** (`/tools/quote`) — Real-time FX rates with CNY cost + margin auto-conversion to printable PDF / CSV FOB/CIF/DDP quotes.
+6. **250-Byte Amazon Search Terms & EPA/FDA Compliance Scanner** (`/tools/keywords`) — Exact UTF-8 byte deduplication (auto-excluding existing title tokens), bilingual root-frequency analysis, and EPA/FDA banned-term scanning.
+
+### Multi-LLM AI Workbench (`/dashboard`)
+
+- **6 Swappable AI Providers** (DeepSeek, OpenAI, Google Gemini, Qwen, SiliconFlow, OpenRouter) with **AES-256-GCM encryption at rest** for user API keys.
+- **Global Streaming AI Copilot (`⌘J`)**, **7-Platform Listing Studio + Live Storefront Preview**, **1-Click Multi-Site Localization (8 languages)**, **TikTok/Reels Video Storyboard Studio**, **Competitor URL Scraper & Gap Rewriter**, **12-Country Landed Tax Estimator**, **Multilingual Customer Support Assistant**, and **RFC 4180 Batch CSV Import**.
 
 ### Quick Start
 
@@ -229,26 +181,12 @@ prisma/
 git clone https://github.com/p-j-jx/Nono.git
 cd Nono
 npm install
-cp .env.example .env  # Fill in AUTH_SECRET and DEEPSEEK_API_KEY at minimum
+cp .env.example .env
 npx prisma generate && npx prisma db push
+npm test
 npm run dev
 ```
 
-Visit [http://localhost:3000](http://localhost:3000).
-
-### Tech Stack
-
-Next.js 16 · React 19 · Tailwind CSS 4 · NextAuth v5 · Prisma 7 · Turso · DeepSeek / OpenAI
-
 ### License
 
-[MIT](LICENSE)
-
----
-
-<div align="center">
-
-**如果觉得有用，请给个 ⭐ Star 支持开源！**
-**Made with ❤️ for Chinese cross-border sellers**
-
-</div>
+Released under the [MIT License](LICENSE). If this project saves you time or SaaS fees, please consider giving it a ⭐ Star!
