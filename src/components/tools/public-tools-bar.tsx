@@ -30,11 +30,11 @@ export function PublicToolsBar() {
   const { data: session } = useSession()
 
   return (
-    <div className="border-b border-border/60 bg-muted/35 pt-20 print:hidden">
+    <div className="border-b border-border/60 bg-muted/35 pt-15 print:hidden">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-3 space-y-2.5">
         <div className="flex items-center justify-between gap-3 flex-wrap">
           <div className="flex items-center gap-2 text-xs">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 px-2.5 py-0.5 font-semibold text-emerald-700 dark:text-emerald-300">
+            <span className="inline-flex items-center gap-1 rounded-md border border-primary/20 bg-primary/8 px-2 py-0.5 font-semibold text-primary">
               免登录免费使用
             </span>
             <span className="text-muted-foreground hidden sm:inline">

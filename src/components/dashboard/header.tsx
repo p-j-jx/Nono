@@ -106,11 +106,11 @@ export function DashboardHeader() {
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent("open-ai-copilot"))}
             aria-label="打开 AI 副驾驶 (Ctrl+J)"
-            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-primary/30 bg-primary/10 hover:bg-primary/15 h-8 pl-2.5 pr-2 text-xs font-semibold text-primary transition-colors cursor-pointer"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-border bg-card hover:bg-muted/60 h-8 pl-2.5 pr-2 text-xs font-medium text-foreground transition-colors cursor-pointer shadow-2xs"
           >
-            <Bot className="size-3.5" />
+            <Bot className="size-3.5 text-primary" />
             <span>AI 副驾驶</span>
-            <kbd className="hidden md:inline-flex items-center gap-0.5 rounded border border-primary/25 bg-background/80 px-1.5 py-0.5 font-mono text-[10px] text-primary/80">
+            <kbd className="hidden md:inline-flex items-center gap-0.5 rounded border border-border bg-muted/60 px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
               ⌘J
             </kbd>
           </button>
@@ -161,7 +161,7 @@ export function DashboardHeader() {
               className="flex size-9 items-center justify-center rounded-full hover:bg-muted transition-colors outline-none cursor-pointer"
               aria-label="用户菜单"
             >
-              <div className="flex size-8 items-center justify-center rounded-full bg-gradient-to-br from-emerald-500 to-teal-600 text-white text-xs font-bold shadow-xs">
+              <div className="flex size-8 items-center justify-center rounded-full bg-foreground text-background text-xs font-semibold shadow-xs">
                 {session?.user?.name?.charAt(0)?.toUpperCase() || "U"}
               </div>
             </DropdownMenuTrigger>
