@@ -15,6 +15,7 @@ import {
   Swords,
   ShieldCheck,
   Calculator,
+  Wrench,
   FileText,
   ImageIcon,
   Upload,

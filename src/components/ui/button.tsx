@@ -50,6 +50,7 @@ function Button({
 }: ButtonPrimitive.Props & VariantProps<typeof buttonVariants>) {
   return (
     <ButtonPrimitive
+      nativeButton={!(typeof props.render === "object" && props.render && "type" in props.render && props.render.type === "a")}
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
